@@ -1,0 +1,86 @@
+@import "../../styles/variables.css";
+
+.collapsible-item {
+    cursor: pointer;
+    .collapsible-item__title {
+        font-size: $font-size-pt22;
+        font-weight: $font-weight-normal;
+        line-height: normal;
+        letter-spacing: normal;
+        color: #323232;
+    }
+
+    .collapsible-item__title-arrow {
+        float: right;
+        margin: 0 8px 8px 8px;
+        width: 10%;
+        position: relative;
+        right: 70px;
+        top: 5px;
+        transform: rotateX(0deg);
+        transition: all 0.3s ease;
+    }
+
+    .open-up-arrow {
+        transform: rotateX(180deg);
+        transition: all 0.3s ease;
+    }
+
+    .title-open-style {
+        font-weight: $font-weight-bold;
+        letter-spacing: -0.33px;
+        color: #6739b7;
+    }
+
+    .collapsible-item__content {
+        font-size: $font-size-pt14;
+        font-weight: $font-weight-normal;
+        line-height: 2.14;
+        letter-spacing: 0;
+        color: #333333;
+        width: 100%;
+        margin: 0 auto;
+        p {
+            width: 80%;
+        }
+    }
+}
+
+.collapsible-item__hr::after {
+    content: " ";
+    display: block;
+    margin: 35px 0;
+    border-bottom: 2px solid #b4b4b4;
+    width: 85%;
+}
+
+.collapsible-item__hr-clrChange::after {
+    border-color: #23c4da;
+}
+
+@media screen and (max-width: 600px) {
+    .collapsible-item {
+        .collapsible-item__title {
+            font-size: $font-size-pt18;
+            width: 95%;
+            margin: 16px auto;
+        }
+        .collapsible-item__title-arrow {
+            right: 0px;
+            width: 3%;
+        }
+        .collapsible-item__content {
+            width: 100%;
+            margin: 0 auto;
+
+            p {
+                width: 95%;
+                margin: 0 auto;
+            }
+        }
+    }
+
+    .collapsible-item__hr::after {
+        width: 97%;
+    }
+}

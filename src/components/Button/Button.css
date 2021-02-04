@@ -1,0 +1,67 @@
+@import url("../../styles/variables.css");
+
+a.btn-container {
+    text-align: center;
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    span.btn-container__btn {
+        margin: 0 auto;
+        min-width: max-content;
+        padding: 0px 16px;
+        height: 60px;
+        line-height: 57px;
+        border-radius: 33px;
+        border: none;
+        background-color: #07c3de;
+        color: #ffffff;
+        cursor: pointer;
+        display: block;
+        user-select: none;
+    }
+
+    span:first-child {
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+    }
+    span.btn-container__btn span {
+        font-size: $font-size-pt16;
+        vertical-align: middle;
+    }
+    span.btn-container__btn span.arrow {
+        margin-left: 18px;
+        font-size: $font-size-pt24;
+        position: relative;
+        transition: all 0.2s ease 0s;
+        left: 0px;
+    }
+
+    span.btn-container__btn:hover {
+        box-shadow: 0 17px 24px 0 rgba(162, 224, 217, 0),
+            0 5px 12px 0 rgba(48, 229, 252, 0.5);
+        background-color: #10d6f2;
+
+        span.arrow {
+            left: 10px;
+        }
+    }
+}
+
+a.btn-container:active,
+a.btn-container:focus {
+    outline: 0;
+    border: none;
+    -moz-outline-style: none;
+}
+
+@media screen and (max-width: 600px) {
+    a.btn-container {
+        span.btn-container__btn {
+            width: 220px;
+            height: 48px;
+            line-height: 45px;
+        }
+    }
+}

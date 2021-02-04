@@ -1,0 +1,24 @@
+
+.full-width-container{
+	width: 100%;
+	min-width: max-content;
+	.content {
+		width: 1268px;
+		height: 100%;
+		margin-left: auto;
+		margin-right: auto;
+
+	}
+	
+}
+
+@media only screen and (max-width: 600px){
+	/* For mobile phones: */
+	.full-width-container{
+		width: 100%;
+		min-width: min-content;
+		.content {
+			width: 100%;
+		}
+	}
+}

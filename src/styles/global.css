@@ -1,0 +1,35 @@
+/* @import "./_fonts.scss"; */
+@import "normalize.css";
+@import "variables.css";
+
+@font-face {
+    font-family: "UniNeue";
+    font-style: normal;
+    font-weight: 500;
+    src: local("Uni Neue Regular"), local("UniNeue-Regular"),
+      url("../fonts/UniNeueRegular.otf") format("truetype");
+  }
+  @font-face {
+    font-family: "UniNeue";
+    font-style: bold;
+    font-weight: 700;
+    src: local("Uni Neue Bold"), local("UniNeue-Bold"),
+      url("../fonts/UniNeueBold.otf") format("truetype");
+  }
+  @font-face {
+    font-family: "UniNeue";
+    font-style: bolder;
+    font-weight: 800;
+    src: local("Uni Neue Heavy"), local("UniNeue-Heavy"),
+      url("../fonts/UniNeueHeavy.otf") format("truetype");
+  }
+  
+:root,
+body,
+html {
+    font-size: 16px;
+    font-family: "UniNeue", sans-serif, Helvetica, Arial;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-backface-visibility: hidden;
+    -moz-backface-visibility: hidden;
+}

@@ -1,0 +1,73 @@
+$font-weight-normal: normal;
+$font-weight-medium: 500;
+$font-weight-bold: bold;
+$font-weight-bolder: 900;
+
+/* Font Sizes */
+$font-size-pt10: 0.625rem;
+$font-size-pt11: 0.6875rem;
+$font-size-pt12: 0.75rem;
+$font-size-pt13: 0.8125rem;
+$font-size-pt14: 0.875rem;
+$font-size-pt15: 0.9375rem;
+$font-size-pt16: 1rem;
+$font-size-pt18: 1.125rem;
+$font-size-pt20: 1.25rem;
+$font-size-pt22: 1.375rem;
+$font-size-pt24: 1.45rem;
+$font-size-pt25: 1.5625rem;
+$font-size-pt26: 1.625rem;
+$font-size-pt28: 1.75rem;
+$font-size-pt30: 1.875rem;
+$font-size-pt32: 2rem;
+$font-size-pt35: 2.1875rem;
+$font-size-pt36: 2.25rem;
+$font-size-pt38: 2.375rem;
+$font-size-pt40: 2.5rem;
+$font-size-pt42: 2.625rem;
+$font-size-pt44: 2.75rem;
+$font-size-pt46: 2.875rem;
+$font-size-pt48: 3rem;
+$font-size-pt50: 3.125rem;
+
+/* Color : purple shades*/
+$primary-color: #6739b7;
+$primary-color-medium: #743bc3;
+$primary-color-light: #967edd;
+$primary-color-dark: #361968;
+$primary-color-darker: #361969;
+
+/* text Colour : shades of brown*/
+$text-color: #7c4bd2;
+$text-color-light: #634aad;
+$text-color-medium: #5f269f;
+$text-color-dark: #6e24ae;
+$text-color-darker: #4c287f;
+$text-color-tax: #2b2b2b;
+
+$secondary-text-color: #333333;
+$secondary-text-color-medium: #353535;
+$secondary-text-color-light: #323232;
+$secondary-text-color-dark: #858585;
+$secondary-text-color-darker: #363636;
+
+/* Fs Page Colours */
+$blue-color-light: #ddd8ff;
+$cyan-color-lighter: #a3f0f0;
+$violet-color-light: #f4d5ff;
+$pink-color-light: #ffcedb;
+
+$red-color-light: #ffb3a7;
+$blue-color-lighter: #b4a8ff;
+$cyan-color-dark: #22c4da;
+$violet-color-dark: #eccdf7;
+$pink-color-lighter: #fdb7ca;
+$cyan-color-dark: #22c4da;
+$violet-color-medium: #bb89cd;
+$orange-color-lighter: #fce4a1;
+
+$taf-one-color: #8276d8;
+$taf-two-color: #2ebbd1;
+$taf-three-color: #ff85cf;
+$taf-four-color: #ffa74d;
+$taf-amount-color: #505050;

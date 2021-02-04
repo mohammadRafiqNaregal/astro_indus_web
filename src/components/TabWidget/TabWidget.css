@@ -1,0 +1,91 @@
+@import "../../styles/variables.css";
+
+.tabs {
+    h2 {
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        font-size: $font-size-pt32;
+        font-weight: $font-weight-bold;
+        line-height: 1.41;
+        letter-spacing: -0.48px;
+        color: #361968;
+        text-align: center;
+        margin-bottom: 70px;
+        margin-top: 70px;
+    }
+    .tab-list {
+        list-style: none;
+        padding: 0px;
+        margin: 0 auto;
+        max-width: 50%;
+        display: flex;
+        justify-content: space-evenly;
+
+        li {
+            min-width: 25%;
+            height: 40px;
+            line-height: 40px;
+            padding: 5px;
+            border-radius: 15px;
+            font-size: $font-size-pt16;
+            font-weight: $font-weight-normal;
+            letter-spacing: -0.3px;
+            text-align: center;
+            color: #000000;
+            cursor: pointer;
+            border: 1px solid #e5e5e5;
+            background: #fff;
+            margin-right: 12px;
+        }
+
+        li.tab-list-active {
+            background-color: #967edd;
+            color: #ffffff;
+        }
+    }
+
+    .tab-content {
+        max-width: 60%;
+        display: flex;
+        justify-content: space-evenly;
+        flex-wrap: wrap;
+        margin: 50px auto 0px auto;
+        padding-bottom: 50px;
+
+        img {
+            width: 116px;
+            height: 111px;
+        }
+    }
+}
+
+@media screen and (max-width: 600px) {
+    .tabs {
+        .tab-list {
+            max-width: 100%;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+
+            li {
+                font-size: $font-size-pt14;
+                line-height: 1.75;
+                letter-spacing: -0.24px;
+                text-align: center;
+                height: unset;
+                padding: 3px;
+                border-radius: 15px;
+                margin-bottom: 7px;
+                margin-right: 6px;
+            }
+        }
+
+        .tab-content {
+            max-width: 100%;
+            justify-content: space-around;
+            img {
+                width: 79px;
+                height: 75px;
+            }
+        }
+    }
+}

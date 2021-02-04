@@ -1,0 +1,75 @@
+@import url("../styles/variables.css");
+
+.not_found_container {
+    border-bottom: #7962be 10px solid;
+}
+.not_found {
+    width: 100%;
+    padding-top: 70px;
+    padding-bottom: 50px;
+    margin: 0 auto;
+
+    .not_found__video {
+        text-align: center;
+
+        video {
+            width: 475px;
+            height: 385px;
+        }
+    }
+
+    .not_found__content {
+        margin: 0 auto;
+        h1 {
+            font-size: $font-size-pt48;
+            font-weight: $font-weight-bolder;
+            line-height: 1.35;
+            letter-spacing: -0.74px;
+            color: #743dd3;
+            text-align: center;
+            margin-bottom: 13px;
+        }
+
+        p {
+            width: 43%;
+            font-size: $font-size-pt18;
+            font-weight: $font-weight-normal;
+            line-height: 1.67;
+            letter-spacing: 0;
+            color: #333333;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        p a {
+            text-decoration: none;
+            color: #743dd3;
+            cursor: pointer;
+            margin-right: 3px;
+            margin-left: 3px;
+        }
+    }
+}
+
+@media screen and (max-width: 600px) {
+    .not_found {
+        .not_found__video {
+            video {
+                width: 330px;
+                height: 267px;
+            }
+        }
+        .not_found__content {
+            h1 {
+                font-size: $font-size-pt30;
+                line-height: 2.2;
+                letter-spacing: -0.45px;
+            }
+            p {
+                font-size: $font-size-pt14;
+                line-height: 1.86;
+                width: 78%;
+            }
+        }
+    }
+}
