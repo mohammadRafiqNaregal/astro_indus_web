@@ -1,0 +1,1 @@
+mv ./public/sitemap-0.xml ./public/sitemap.xml

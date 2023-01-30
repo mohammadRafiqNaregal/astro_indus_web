@@ -1,0 +1,220 @@
+@import "styles/variables.css";
+
+.explore-fun-fact {
+  position: absolute;
+  bottom: -85px;
+  left: 0;
+  height: 50px;
+  transition: all $explore-funfact-animation-time ease-in-out;
+  transition-property: left, height, transform;
+
+  &.visible {
+    height: 200px;
+  }
+
+  &-toggle {
+    position: absolute;
+    width: 350px;
+    height: 60px;
+    left: 0;
+    bottom: 0;
+    border: 3px solid $light-blue-color;
+    border-radius: 30px;
+    display: flex;
+    align-items: center;
+    padding: 0 25px;
+    font-weight: $font-weight-bold;
+    font-size: 16px;
+    line-height: 20px;
+    justify-content: space-between;
+    cursor: pointer;
+
+    img {
+      height: 25px;
+      width: 20px;
+      transform: rotate(0deg);
+      transition: transform $explore-funfact-animation-time ease-in-out;
+    }
+
+    &.visible {
+      width: 60px;
+      border-radius: 50%;
+      left: unset;
+      right: 45px;
+      bottom: 80px;
+      justify-content: center;
+      background-color: $black-current-color;
+
+      span {
+        display: none;
+      }
+
+      img {
+        transform: rotate(180deg);
+      }
+    }
+  }
+
+  &-slider {
+    width: calc(97vw - $right-pane-desktop-width);
+    min-height: 180px;
+    background-color: $jagger-purple-color;
+    border-radius: 12px;
+    padding: 20px 8%;
+    position: relative;
+    bottom: -240px;
+    transition: bottom $explore-funfact-animation-time ease-in-out;
+    left: -40px;
+
+    &-slide {
+      padding: 0 4%;
+
+      &-content {
+        min-height: 150px;
+        background: $shining-jagger-purple-color;
+        border-radius: 15px;
+        padding: 8px 8%;
+        display: flex;
+        justify-content: center;
+        flex-direction: column;
+
+        &-title {
+          font-weight: $font-weight-bold;
+          font-size: 11px;
+          line-height: 14px;
+          color: $light-blue-color;
+          margin-bottom: 10px;
+        }
+
+        &-text {
+          font-size: 14px;
+          line-height: 17px;
+          margin-bottom: 20px;
+        }
+
+        &-cta {
+          font-weight: $font-weight-bold;
+          font-size: 15px;
+          line-height: 19px;
+          color: $chalk-purple-color;
+          text-decoration: none;
+        }
+      }
+    }
+
+    .slick-arrow {
+      width: 32px;
+      height: 32px;
+      z-index: 1;
+
+      &.slick-next {
+        right: -5.5%;
+      }
+
+      &.slick-prev {
+        left: -5.5%;
+      }
+    }
+
+    &.visible {
+      bottom: -140px;
+      background-color: $jagger-purple-color-60;
+    }
+  }
+
+  &.slide-clicked {
+    left: 65%;
+  }
+
+  @mixin medium-and-down-screen {
+    // position: fixed;
+    bottom: 0;
+    left: unset;
+    width: 100%;
+    height: 20px;
+
+    &.slide-clicked {
+      left: unset;
+    }
+
+    &.visible {
+      height: 20px;
+    }
+
+    &.hide {
+      display: none;
+    }
+
+    &-toggle {
+      width: 48%;
+      min-height: 44px;
+      height: auto;
+      font-size: 12px;
+      line-height: 15px;
+      padding: 8px 16px;
+      border-radius: 30px;
+      border-width: 2px;
+      background-color: $black-current-color;
+
+      span {
+        text-align: center;
+        margin-right: 15px;
+      }
+
+      img {
+        height: 20px;
+        width: 15px;
+      }
+
+      &.visible {
+        bottom: 0;
+        left: 0;
+        width: 42px;
+        height: 42px;
+      }
+    }
+
+    &-slider {
+      width: 92%;
+      margin: 0 auto;
+      padding: 20px 0;
+      min-height: 235px;
+      left: -24px;
+
+      &-slide {
+        padding: 0 18px;
+
+        &-content {
+          &-title {
+            margin-bottom: 10px;
+          }
+
+          &-text {
+            margin-bottom: 10px;
+          }
+        }
+      }
+
+      .slick-arrow {
+        position: absolute;
+        bottom: -55px;
+        top: unset;
+        transition: bottom $explore-funfact-animation-time ease-in-out;
+
+        &.slick-next {
+          left: 54%;
+          right: unset;
+        }
+
+        &.slick-prev {
+          right: 54%;
+          left: unset;
+        }
+      }
+
+      &.visible {
+        bottom: -28px;
+      }
+    }
+  }
+}

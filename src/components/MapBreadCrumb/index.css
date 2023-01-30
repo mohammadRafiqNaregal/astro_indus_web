@@ -1,0 +1,71 @@
+@import "styles/variables.css";
+
+.breadcrumb {
+  align-items: center;
+  align-content: space-between;
+  display: flex;
+  flex-direction: row;
+  height: 48px;
+  color: $light-yellow-color;
+  padding: 0;
+  width: fit-content;
+  background-color: $black-current-color;
+  padding: 0 25px;
+  border-radius: 12px;
+  border: 2px solid $jagger-purple-color;
+
+  button,
+  span {
+    align-items: center;
+    background: transparent;
+    border: 0;
+    color: $light-yellow-color;
+    font-weight: bold;
+    display: flex;
+    font-size: 14px;
+    line-height: 16px;
+    margin: 0;
+    padding: 0;
+    text-transform: capitalize;
+    outline: none;
+    white-space: nowrap;
+    width: 100%;
+  }
+
+  span {
+    color: $light-purple-color;
+    font-size: 20px;
+    line-height: 28px;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  .separator {
+    background: url("images/circle.svg") no-repeat center center;
+    background-size: contain;
+    height: 4px;
+    margin: 2px 12px 0 10px;
+    width: 8px;
+  }
+
+  @mixin medium-and-down-screen {
+    padding: 0 15px;
+    height: 35px;
+    line-height: 40px;
+
+    button,
+    span {
+      font-size: 12px;
+      line-height: 16px;
+      height: 16px;
+    }
+
+    span {
+      font-size: 16px;
+      line-height: 20px;
+      height: 16px;
+    }
+  }
+}

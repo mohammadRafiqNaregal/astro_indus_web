@@ -1,0 +1,1630 @@
+@import "styles/variables.css";
+
+.fun-facts-container {
+  padding-top: 30px;
+
+  @media screen and (max-width: 768px) {
+    min-height: calc(100vh - 54px);
+  }
+
+  @media screen and (max-width: 768px) and (max-height: 840px) {
+    min-height: calc(max(100vh, 800px) + var(--footer-height) - 100px);
+  }
+
+  @media screen and (max-width: 599px) {
+    min-height: 100vh;
+  }
+
+  @media screen and (max-width: 599px) and (max-height: 890px) {
+    min-height: calc(min(100vh, 668px) + var(--footer-height));
+  }
+
+  @media screen and (min-width: 769px) {
+    min-height: calc(100vh - var(--footer-height));
+  }
+
+  @media screen and (min-width: 769px) and (max-height: 800px) {
+    min-height: 100vh;
+  }
+
+  &-dotsSquare {
+    left: 24px;
+    bottom: -30%;
+  }
+
+  @mixin medium-and-down-screen {
+    &-dotsSquare {
+      left: 5%;
+      bottom: -105%;
+    }
+  }
+
+  .randomise-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 145px;
+    height: 45px;
+    border: 4px solid $light-blue-color;
+    border-radius: 100px;
+    background-color: transparent;
+    color: $white-color;
+    cursor: pointer;
+
+    &.randomise-button-desk {
+      margin-right: 45px;
+
+      @media screen and (max-width: 599px) {
+        display: none;
+      }
+    }
+
+    &.randomise-button-mob {
+      margin: 0 auto;
+      margin-bottom: 30px;
+      border-width: 2px;
+      display: none;
+
+      @media screen and (max-width: 599px) {
+        display: flex;
+      }
+    }
+  }
+
+  .page-top {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+
+    .page-title {
+      margin-right: auto;
+      background-color: $header-bg-color;
+      border-radius: 0 55px 55px 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: $light-blue-color;
+      font-size: 32px;
+      line-height: 40px;
+      height: 70px;
+      width: 368px;
+      font-weight: $font-weight-bold;
+
+      @media screen and (max-width: 599px) {
+        width: 200px;
+        height: 56px;
+        font-size: 24px;
+        line-height: 30px;
+      }
+    }
+  }
+
+  .cards {
+    width: 100%;
+    max-width: 1920px;
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    padding: 250px 0;
+    margin: 0 auto;
+
+    &-section-dotsSquare {
+      right: 28px;
+      bottom: 0;
+    }
+
+    @media screen and (max-width: 1599px) {
+      padding: 200px 0;
+    }
+
+    @mixin medium-and-down-screen {
+      padding: 150px 0;
+
+      &-section-dotsSquare {
+        right: 5%;
+        bottom: 30px;
+      }
+    }
+
+    .cards-origin {
+      width: 0;
+      height: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .card {
+      justify-content: center;
+      align-items: center;
+      width: 350px;
+      height: 350px;
+      border-radius: 15px;
+      background-color: transparent;
+      padding: 0;
+      position: absolute;
+      font-size: 18px;
+      display: flex;
+      transition: all 0.5s ease-out;
+      box-shadow: 0 8px 35px rgba(0, 0, 0, 0.45);
+      animation-duration: 0.5s;
+      animation-timing-function: ease-in;
+      animation-iteration-count: 1;
+      animation-delay: 0;
+      animation-fill-mode: forwards;
+
+      &-image {
+        border-radius: 15px;
+      }
+
+      @media screen and (max-width: 1599px) {
+        width: 300px;
+        height: 300px;
+      }
+
+      @media screen and (max-width: 1366px) and (min-width: 600px) {
+        width: 22vw;
+        min-width: 270px;
+        height: 22vw;
+        min-height: 270px;
+      }
+
+      @media screen and (max-width: 599px) {
+        width: 45vw;
+        height: 45vw;
+        min-width: 240px;
+        min-height: 240px;
+        font-size: 16px;
+
+        &.l1,
+        &.r1 {
+          min-width: 240px;
+          min-height: 240px;
+        }
+
+        &.l2,
+        &.r2 {
+          min-width: 200px;
+          min-height: 200px;
+        }
+
+        &.l3,
+        &.r3 {
+          min-width: 150px;
+          min-height: 150px;
+        }
+      }
+
+      &.l6 {
+        z-index: 4;
+        animation-name: l4load;
+        opacity: var(--l4-opacity);
+      }
+
+      &.r6 {
+        z-index: 4;
+        animation-name: r4load;
+        opacity: var(--l4-opacity);
+      }
+
+      &.l5 {
+        z-index: 5;
+        animation-name: l4load;
+        opacity: var(--l4-opacity);
+      }
+
+      &.r5 {
+        z-index: 5;
+        animation-name: r4load;
+        opacity: var(--l4-opacity);
+      }
+
+      &.l4 {
+        z-index: 6;
+        animation-name: l4load;
+        opacity: var(--l4-opacity);
+      }
+
+      &.r4 {
+        z-index: 6;
+        animation-name: r4load;
+        opacity: var(--l4-opacity);
+      }
+
+      &.l3 {
+        z-index: 7;
+        animation-name: l3load;
+        opacity: var(--l3-opacity);
+      }
+
+      &.r3 {
+        z-index: 7;
+        animation-name: r3load;
+        opacity: var(--l3-opacity);
+      }
+
+      &.l2 {
+        z-index: 8;
+        animation-name: l2load;
+        opacity: var(--l2-opacity);
+      }
+
+      &.r2 {
+        z-index: 8;
+        animation-name: r2load;
+        opacity: var(--l2-opacity);
+      }
+
+      &.l1 {
+        z-index: 9;
+        animation-name: l1load;
+        opacity: var(--l1-opacity);
+      }
+
+      &.r1 {
+        z-index: 9;
+        animation-name: r1load;
+        opacity: var(--l1-opacity);
+      }
+
+      &.m {
+        z-index: 10;
+        animation-name: mload;
+        opacity: var(--m-opacity);
+      }
+    }
+
+    .card-link {
+      position: absolute;
+      right: 16px;
+      bottom: 16px;
+      width: 100px;
+      height: 30px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-radius: 50px;
+      background-color: $phonepe-logo-color;
+      color: $white-color;
+      font-size: 12px;
+      text-decoration: none;
+      opacity: 0;
+      transition: all 0.5s ease-in;
+      pointer-events: none;
+
+      &.visible {
+        opacity: 1;
+        pointer-events: all;
+      }
+    }
+  }
+
+  .card-info {
+    margin: 0 auto 20px;
+    width: 370px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 200px;
+    overflow: hidden;
+    padding: 10px;
+
+    @media screen and (max-width: 599px) {
+      width: 370px !important;
+      min-width: 340px;
+      height: 150px;
+    }
+
+    .heading {
+      color: $light-blue-color;
+      font-size: 14px;
+      line-height: 17px;
+      text-align: center;
+      margin-top: 0;
+      animation: 0.5s ease-out 0s anim-info-head;
+    }
+
+    .title {
+      font-weight: $font-weight-bold;
+      font-size: 20px;
+      line-height: 25px;
+      text-align: center;
+      margin-top: 10px;
+      animation: 0.5s ease-out 0s anim-info-title;
+    }
+
+    .description {
+      text-align: center;
+      font-size: 14px;
+      line-height: 17px;
+      margin-top: 20px;
+      animation: 0.5s ease-out 0s anim-info-desc;
+      width: 100%;
+
+      @media screen and (max-width: 599px) {
+        width: auto;
+      }
+    }
+  }
+}
+
+/** ===================== **/
+:root {
+  --transL1: -345px;
+  --transR1: 345px;
+  --transL2: -625px;
+  --transR2: 625px;
+  --transL3: -850px;
+  --transR3: 850px;
+  --transL4: -850px;
+  --transR4: 850px;
+
+  --m-opacity: 1;
+  --l1-opacity: 1;
+  --l2-opacity: 1;
+  --l3-opacity: 1;
+  --l4-opacity: 0;
+}
+
+@media screen and (max-width: 1599px) {
+  :root {
+    --transL1: -296px;
+    --transR1: 296px;
+    --transL2: -536px;
+    --transR2: 536px;
+    --transL3: -729px;
+    --transR3: 729px;
+    --transL4: -729px;
+    --transR4: 729px;
+  }
+}
+
+@media screen and (max-width: 1366px) and (min-width: 600px) {
+  :root {
+    --transL1: calc(-36px - (100vw / 5.25));
+    --transR1: calc(36px + (100vw / 5.25)); // 296-150
+    --transL2: calc(-26px - (100vw / 2.68));
+    --transR2: calc(26px + (100vw / 2.68)); // 536-250
+    --transL3: calc(-50px - (100vw / 2.68));
+    --transR3: calc(50px + (100vw / 2.68));
+    --transL4: -250px;
+    --transR4: 250px;
+    --l3-opacity: 0;
+  }
+
+  .card.l3,
+  .card.r3 {
+    pointer-events: none;
+  }
+}
+
+@media screen and (max-width: 599px) {
+  :root {
+    --transL1: calc(25px - (100vw / 3.43));
+    --transR1: calc(-25px + (100vw / 3.43)); // 296-150
+    --transL2: calc(0px - (100vw / 2.4));
+    --transR2: calc(0px + (100vw / 2.4)); // 536-250
+    --transL3: calc(-50px - (100vw / 2.4));
+    --transR3: calc(50px + (100vw / 2.4));
+    --transL4: -100px;
+    --transR4: 100px;
+    --l3-opacity: 0;
+  }
+
+  .card.l3,
+  .card.r3 {
+    pointer-events: none;
+  }
+}
+
+$transm: perspective(none) translate3d(0, 0, 0) rotateY(0) scale(1);
+$trans0: perspective(none) translate3d(0, 0, 0) rotateY(0) scale(1);
+
+$transl1: perspective(600px) translate3d(var(--transL1), 0, -100px) rotateY(50deg) scale(0.85);
+$transr1: perspective(600px) translate3d(var(--transR1), 0, -100px) rotateY(-50deg) scale(0.85);
+
+$transl2: perspective(700px) translate3d(var(--transL2), 0, -150px) rotateY(75deg) scale(0.8);
+$transr2: perspective(700px) translate3d(var(--transR2), 0, -150px) rotateY(-75deg) scale(0.8);
+
+$transl3: perspective(800px) translate3d(var(--transL3), 0, -200px) rotateY(90deg) scale(0.7);
+$transr3: perspective(800px) translate3d(var(--transR3), 0, -200px) rotateY(-90deg) scale(0.7);
+
+$transl4: perspective(800px) translate3d(var(--transL4), 0, -205px) rotateY(90deg) scale(0.5);
+$transr4: perspective(800px) translate3d(var(--transR4), 0, -205px) rotateY(-90deg) scale(0.5);
+/** ===================== **/
+
+@keyframes anim-info-head {
+  0% {
+    margin-top: 30px;
+    opacity: 0;
+  }
+
+  100% {
+    margin-top: 0;
+    opacity: 1;
+  }
+}
+
+@keyframes anim-info-title {
+  0% {
+    margin-top: 80px;
+    opacity: 0;
+  }
+
+  100% {
+    margin-top: 10px;
+    opacity: 1;
+  }
+}
+
+@keyframes anim-info-desc {
+  0% {
+    margin-top: 180px;
+    opacity: 0;
+  }
+
+  100% {
+    margin-top: 20px;
+    opacity: 1;
+  }
+}
+
+/**
+* Initial loading animations
+*/
+@keyframes mload {
+  0% {
+    transform: scale(0.85);
+  }
+
+  100% {
+    transform: $trans0;
+  }
+}
+
+@keyframes l1load {
+  0% {
+    transform: $trans0;
+  }
+
+  100% {
+    transform: $transl1;
+    opacity: var(--l1-opacity);
+  }
+}
+
+@keyframes r1load {
+  0% {
+    transform: $trans0;
+  }
+
+  100% {
+    transform: $transr1;
+    opacity: var(--l1-opacity);
+  }
+}
+
+@keyframes l2load {
+  0% {
+    transform: $trans0;
+  }
+
+  100% {
+    transform: $transl2;
+    opacity: var(--l2-opacity);
+  }
+}
+
+@keyframes r2load {
+  0% {
+    transform: $trans0;
+  }
+
+  100% {
+    transform: $transr2;
+    opacity: var(--l2-opacity);
+  }
+}
+
+@keyframes l3load {
+  0% {
+    transform: $trans0;
+    opacity: var(--l3-opacity);
+  }
+
+  100% {
+    transform: $transl3;
+    opacity: var(--l3-opacity);
+  }
+}
+
+@keyframes r3load {
+  0% {
+    transform: $trans0;
+    opacity: var(--l3-opacity);
+  }
+
+  100% {
+    transform: $transr3;
+    opacity: var(--l3-opacity);
+  }
+}
+
+@keyframes l4load {
+  0% {
+    transform: $trans0;
+    opacity: var(--l4-opacity);
+  }
+
+  100% {
+    opacity: var(--l4-opacity);
+    transform: $transl4;
+  }
+}
+
+@keyframes r4load {
+  0% {
+    transform: $trans0;
+    opacity: var(--l4-opacity);
+  }
+
+  100% {
+    opacity: var(--l4-opacity);
+    transform: $transr4;
+  }
+}
+
+/** 
+ * 1-step animations
+ */
+@keyframes anim_l5_l6 {
+  0% {
+    transform: $transl4;
+  }
+
+  100% {
+    transform: $transl4;
+  }
+}
+
+@keyframes anim_l4_l5 {
+  0% {
+    transform: $transl4;
+    opacity: var(--l4-opacity);
+  }
+
+  100% {
+    transform: $transl4;
+  }
+}
+
+@keyframes anim_l3_l4 {
+  0% {
+    transform: $transl3;
+    opacity: var(--l3-opacity);
+  }
+
+  100% {
+    transform: $transl4;
+    opacity: var(--l4-opacity);
+  }
+}
+
+@keyframes anim_l2_l3 {
+  0% {
+    transform: $transl2;
+    opacity: var(--l2-opacity);
+  }
+
+  100% {
+    transform: $transl3;
+    opacity: var(--l3-opacity);
+  }
+}
+
+@keyframes anim_l1_l2 {
+  0% {
+    transform: $transl1;
+    opacity: var(--l1-opacity);
+  }
+
+  100% {
+    transform: $transl2;
+    opacity: var(--l2-opacity);
+  }
+}
+
+@keyframes anim_m_l1 {
+  0% {
+    transform: $transm;
+  }
+
+  100% {
+    transform: $transl1;
+    opacity: var(--l1-opacity);
+  }
+}
+
+@keyframes anim_r1_m {
+  0% {
+    transform: $transr1;
+    opacity: var(--l1-opacity);
+  }
+
+  100% {
+    transform: $transm;
+  }
+}
+
+@keyframes anim_r2_r1 {
+  0% {
+    transform: $transr2;
+    opacity: var(--l2-opacity);
+  }
+
+  100% {
+    transform: $transr1;
+    opacity: var(--l1-opacity);
+  }
+}
+
+@keyframes anim_r3_r2 {
+  0% {
+    transform: $transr3;
+    opacity: var(--l3-opacity);
+  }
+
+  100% {
+    transform: $transr2;
+    opacity: var(--l2-opacity);
+  }
+}
+
+@keyframes anim_r4_r3 {
+  0% {
+    transform: $transr4;
+    opacity: var(--l4-opacity);
+  }
+
+  100% {
+    transform: $transr3;
+    opacity: var(--l3-opacity);
+  }
+}
+
+@keyframes anim_r5_r4 {
+  0% {
+    transform: $transr4;
+  }
+
+  100% {
+    transform: $transr4;
+    opacity: var(--l4-opacity);
+  }
+}
+
+@keyframes anim_r6_r5 {
+  0% {
+    transform: $transr4;
+  }
+
+  100% {
+    transform: $transr4;
+  }
+}
+
+@keyframes anim_r5_r6 {
+  0% {
+    transform: $transr4;
+  }
+
+  100% {
+    transform: $transr4;
+  }
+}
+
+@keyframes anim_r4_r5 {
+  0% {
+    transform: $transr4;
+    opacity: var(--l4-opacity);
+  }
+
+  100% {
+    transform: $transr4;
+  }
+}
+
+@keyframes anim_r3_r4 {
+  0% {
+    transform: $transr3;
+    opacity: var(--l3-opacity);
+  }
+
+  100% {
+    transform: $transr4;
+    opacity: var(--l4-opacity);
+  }
+}
+
+@keyframes anim_r2_r3 {
+  0% {
+    transform: $transr2;
+    opacity: var(--l2-opacity);
+  }
+
+  100% {
+    transform: $transr3;
+    opacity: var(--l3-opacity);
+  }
+}
+
+@keyframes anim_r1_r2 {
+  0% {
+    transform: $transr1;
+    opacity: var(--l1-opacity);
+  }
+
+  100% {
+    transform: $transr2;
+    opacity: var(--l2-opacity);
+  }
+}
+
+@keyframes anim_m_r1 {
+  0% {
+    transform: $transm;
+  }
+
+  100% {
+    transform: $transr1;
+    opacity: var(--l1-opacity);
+  }
+}
+
+@keyframes anim_l1_m {
+  0% {
+    transform: $transl1;
+    opacity: var(--l1-opacity);
+  }
+
+  100% {
+    transform: $transm;
+  }
+}
+
+@keyframes anim_l2_l1 {
+  0% {
+    transform: $transl2;
+    opacity: var(--l2-opacity);
+  }
+
+  100% {
+    transform: $transl1;
+    opacity: var(--l1-opacity);
+  }
+}
+
+@keyframes anim_l3_l2 {
+  0% {
+    transform: $transl3;
+    opacity: var(--l3-opacity);
+  }
+
+  100% {
+    transform: $transl2;
+    opacity: var(--l2-opacity);
+  }
+}
+
+@keyframes anim_l4_l3 {
+  0% {
+    transform: $transl4;
+    opacity: var(--l4-opacity);
+  }
+
+  100% {
+    transform: $transl3;
+    opacity: var(--l3-opacity);
+  }
+}
+
+@keyframes anim_l5_l4 {
+  0% {
+    transform: $transl4;
+  }
+
+  100% {
+    transform: $transl4;
+    opacity: var(--l4-opacity);
+  }
+}
+
+@keyframes anim_l6_l5 {
+  0% {
+    transform: $transl4;
+  }
+
+  100% {
+    transform: $transl4;
+  }
+}
+
+// 2-step animations
+@keyframes anim_l6_l4 {
+  0% {
+    transform: $transl4;
+  }
+
+  50% {
+    transform: $transl4;
+  }
+
+  100% {
+    transform: $transl4;
+    opacity: var(--l4-opacity);
+  }
+}
+
+@keyframes anim_l5_l3 {
+  0% {
+    transform: $transl4;
+  }
+
+  50% {
+    transform: $transl4;
+    opacity: var(--l4-opacity);
+  }
+
+  100% {
+    transform: $transl3;
+    opacity: var(--l3-opacity);
+  }
+}
+
+@keyframes anim_l4_l2 {
+  0% {
+    transform: $transl4;
+    opacity: var(--l4-opacity);
+  }
+
+  50% {
+    transform: $transl3;
+    opacity: var(--l3-opacity);
+  }
+
+  100% {
+    transform: $transl2;
+    opacity: var(--l2-opacity);
+  }
+}
+
+@keyframes anim_l3_l1 {
+  0% {
+    transform: $transl3;
+    opacity: var(--l3-opacity);
+  }
+
+  50% {
+    transform: $transl2;
+    opacity: var(--l2-opacity);
+  }
+
+  100% {
+    transform: $transl1;
+    opacity: var(--l1-opacity);
+  }
+}
+
+@keyframes anim_l2_m {
+  0% {
+    transform: $transl2;
+    opacity: var(--l2-opacity);
+  }
+
+  50% {
+    transform: $transl1;
+    opacity: var(--l1-opacity);
+  }
+
+  100% {
+    transform: $transm;
+  }
+}
+
+@keyframes anim_l1_r1 {
+  0% {
+    transform: $transl1;
+    opacity: var(--l1-opacity);
+  }
+
+  50% {
+    transform: $transm;
+  }
+
+  100% {
+    transform: $transr1;
+    opacity: var(--l1-opacity);
+  }
+}
+
+@keyframes anim_m_r2 {
+  0% {
+    transform: $transm;
+  }
+
+  50% {
+    transform: $transr1;
+    opacity: var(--l1-opacity);
+  }
+
+  100% {
+    transform: $transr2;
+    opacity: var(--l2-opacity);
+  }
+}
+
+@keyframes anim_r1_r3 {
+  0% {
+    transform: $transr1;
+    opacity: var(--l1-opacity);
+  }
+
+  50% {
+    transform: $transr2;
+    opacity: var(--l2-opacity);
+  }
+
+  100% {
+    transform: $transr3;
+    opacity: var(--l3-opacity);
+  }
+}
+
+@keyframes anim_r2_r4 {
+  0% {
+    transform: $transr2;
+    opacity: var(--l2-opacity);
+  }
+
+  50% {
+    transform: $transr3;
+    opacity: var(--l3-opacity);
+  }
+
+  100% {
+    transform: $transr4;
+    opacity: var(--l4-opacity);
+  }
+}
+
+@keyframes anim_r3_r5 {
+  0% {
+    transform: $transr3;
+    opacity: var(--l3-opacity);
+  }
+
+  50% {
+    transform: $transr4;
+    opacity: var(--l4-opacity);
+  }
+
+  100% {
+    transform: $transr4;
+  }
+}
+
+@keyframes anim_r4_r6 {
+  0% {
+    transform: $transr4;
+    opacity: var(--l4-opacity);
+  }
+
+  50% {
+    transform: $transr4;
+  }
+
+  100% {
+    transform: $transr4;
+  }
+}
+
+@keyframes anim_r6_r4 {
+  0% {
+    transform: $transr4;
+  }
+
+  50% {
+    transform: $transr4;
+  }
+
+  100% {
+    transform: $transr4;
+    opacity: var(--l4-opacity);
+  }
+}
+
+@keyframes anim_r5_r3 {
+  0% {
+    transform: $transr4;
+  }
+
+  50% {
+    transform: $transr4;
+  }
+
+  100% {
+    transform: $transr3;
+    opacity: var(--l3-opacity);
+  }
+}
+
+@keyframes anim_r4_r2 {
+  0% {
+    transform: $transr4;
+    opacity: var(--l4-opacity);
+  }
+
+  50% {
+    transform: $transr3;
+    opacity: var(--l3-opacity);
+  }
+
+  100% {
+    transform: $transr2;
+    opacity: var(--l2-opacity);
+  }
+}
+
+@keyframes anim_r3_r1 {
+  0% {
+    transform: $transr3;
+    opacity: var(--l3-opacity);
+  }
+
+  50% {
+    transform: $transr2;
+    opacity: var(--l2-opacity);
+  }
+
+  100% {
+    transform: $transr1;
+    opacity: var(--l1-opacity);
+  }
+}
+
+@keyframes anim_r2_m {
+  0% {
+    transform: $transr2;
+    opacity: var(--l2-opacity);
+  }
+
+  50% {
+    transform: $transr1;
+    opacity: var(--l1-opacity);
+  }
+
+  100% {
+    transform: $transm;
+  }
+}
+
+@keyframes anim_r1_l1 {
+  0% {
+    transform: $transr1;
+    opacity: var(--l1-opacity);
+  }
+
+  50% {
+    transform: $transm;
+  }
+
+  100% {
+    transform: $transl1;
+    opacity: var(--l1-opacity);
+  }
+}
+
+@keyframes anim_m_l2 {
+  0% {
+    transform: $transm;
+  }
+
+  50% {
+    transform: $transl1;
+    opacity: var(--l1-opacity);
+  }
+
+  100% {
+    transform: $transl2;
+    opacity: var(--l2-opacity);
+  }
+}
+
+@keyframes anim_l1_l3 {
+  0% {
+    transform: $transl1;
+    opacity: var(--l1-opacity);
+  }
+
+  50% {
+    transform: $transl2;
+    opacity: var(--l2-opacity);
+  }
+
+  100% {
+    transform: $transl3;
+    opacity: var(--l3-opacity);
+  }
+}
+
+@keyframes anim_l2_l4 {
+  0% {
+    transform: $transl2;
+    opacity: var(--l2-opacity);
+  }
+
+  50% {
+    transform: $transl3;
+    opacity: var(--l3-opacity);
+  }
+
+  100% {
+    transform: $transl4;
+    opacity: var(--l4-opacity);
+  }
+}
+
+@keyframes anim_l3_l5 {
+  0% {
+    transform: $transl3;
+    opacity: var(--l3-opacity);
+  }
+
+  50% {
+    transform: $transl4;
+    opacity: var(--l4-opacity);
+  }
+
+  100% {
+    transform: $transl4;
+  }
+}
+
+@keyframes anim_l4_l6 {
+  0% {
+    transform: $transl4;
+    opacity: var(--l4-opacity);
+  }
+
+  50% {
+    transform: $transl4;
+  }
+
+  100% {
+    transform: $transl4;
+  }
+}
+
+// 3-step animations
+@keyframes anim_l6_l3 {
+  0% {
+    transform: $transl4;
+  }
+
+  33% {
+    transform: $transl4;
+  }
+
+  67% {
+    transform: $transl4;
+    opacity: var(--l4-opacity);
+  }
+
+  100% {
+    transform: $transl3;
+    opacity: var(--l3-opacity);
+  }
+}
+
+@keyframes anim_l5_l2 {
+  0% {
+    transform: $transl4;
+  }
+
+  33% {
+    transform: $transl4;
+    opacity: var(--l4-opacity);
+  }
+
+  67% {
+    transform: $transl3;
+    opacity: var(--l3-opacity);
+  }
+
+  100% {
+    transform: $transl2;
+    opacity: var(--l2-opacity);
+  }
+}
+
+@keyframes anim_l4_l1 {
+  0% {
+    transform: $transl4;
+    opacity: var(--l4-opacity);
+  }
+
+  33% {
+    transform: $transl3;
+    opacity: var(--l3-opacity);
+  }
+
+  67% {
+    transform: $transl2;
+    opacity: var(--l2-opacity);
+  }
+
+  100% {
+    transform: $transl1;
+    opacity: var(--l1-opacity);
+  }
+}
+
+@keyframes anim_l3_m {
+  0% {
+    transform: $transl3;
+    opacity: var(--l3-opacity);
+  }
+
+  33% {
+    transform: $transl2;
+    opacity: var(--l2-opacity);
+  }
+
+  67% {
+    transform: $transl1;
+    opacity: var(--l1-opacity);
+  }
+
+  100% {
+    transform: $transm;
+  }
+}
+
+@keyframes anim_l2_r1 {
+  0% {
+    transform: $transl2;
+    opacity: var(--l2-opacity);
+  }
+
+  33% {
+    transform: $transl1;
+    opacity: var(--l1-opacity);
+  }
+
+  67% {
+    transform: $transm;
+  }
+
+  100% {
+    transform: $transr1;
+    opacity: var(--l1-opacity);
+  }
+}
+
+@keyframes anim_l1_r2 {
+  0% {
+    transform: $transl1;
+    opacity: var(--l1-opacity);
+  }
+
+  33% {
+    transform: $transm;
+  }
+
+  67% {
+    transform: $transr1;
+    opacity: var(--l1-opacity);
+  }
+
+  100% {
+    transform: $transr2;
+    opacity: var(--l2-opacity);
+  }
+}
+
+@keyframes anim_m_r3 {
+  0% {
+    transform: $transm;
+  }
+
+  33% {
+    transform: $transr1;
+    opacity: var(--l1-opacity);
+  }
+
+  67% {
+    transform: $transr2;
+    opacity: var(--l2-opacity);
+  }
+
+  100% {
+    transform: $transr3;
+    opacity: var(--l3-opacity);
+  }
+}
+
+@keyframes anim_r1_r4 {
+  0% {
+    transform: $transr1;
+    opacity: var(--l1-opacity);
+  }
+
+  33% {
+    transform: $transr2;
+    opacity: var(--l2-opacity);
+  }
+
+  67% {
+    transform: $transr3;
+    opacity: var(--l3-opacity);
+  }
+
+  100% {
+    transform: $transr4;
+    opacity: var(--l4-opacity);
+  }
+}
+
+@keyframes anim_r2_r5 {
+  0% {
+    transform: $transr2;
+    opacity: var(--l2-opacity);
+  }
+
+  33% {
+    transform: $transr3;
+    opacity: var(--l3-opacity);
+  }
+
+  67% {
+    transform: $transr4;
+    opacity: var(--l4-opacity);
+  }
+
+  100% {
+    transform: $transr4;
+  }
+}
+
+@keyframes anim_r3_r6 {
+  0% {
+    transform: $transr3;
+    opacity: var(--l3-opacity);
+  }
+
+  33% {
+    transform: $transr4;
+    opacity: var(--l4-opacity);
+  }
+
+  67% {
+    transform: $transr4;
+  }
+
+  100% {
+    transform: $transr4;
+  }
+}
+
+@keyframes anim_r6_r3 {
+  0% {
+    transform: $transr4;
+  }
+
+  33% {
+    transform: $transr4;
+  }
+
+  67% {
+    transform: $transr4;
+    opacity: var(--l4-opacity);
+  }
+
+  100% {
+    transform: $transr3;
+    opacity: var(--l3-opacity);
+  }
+}
+
+@keyframes anim_r5_r2 {
+  0% {
+    transform: $transr4;
+  }
+
+  33% {
+    transform: $transr4;
+    opacity: var(--l4-opacity);
+  }
+
+  67% {
+    transform: $transr3;
+    opacity: var(--l3-opacity);
+  }
+
+  100% {
+    transform: $transr2;
+    opacity: var(--l2-opacity);
+  }
+}
+
+@keyframes anim_r4_r1 {
+  0% {
+    transform: $transr4;
+    opacity: var(--l4-opacity);
+  }
+
+  33% {
+    transform: $transr3;
+    opacity: var(--l3-opacity);
+  }
+
+  67% {
+    transform: $transr2;
+    opacity: var(--l2-opacity);
+  }
+
+  100% {
+    transform: $transr1;
+    opacity: var(--l1-opacity);
+  }
+}
+
+@keyframes anim_r3_m {
+  0% {
+    transform: $transr3;
+    opacity: var(--l3-opacity);
+  }
+
+  33% {
+    transform: $transr2;
+    opacity: var(--l2-opacity);
+  }
+
+  67% {
+    transform: $transr1;
+    opacity: var(--l1-opacity);
+  }
+
+  100% {
+    transform: $transm;
+  }
+}
+
+@keyframes anim_r2_l1 {
+  0% {
+    transform: $transr2;
+    opacity: var(--l2-opacity);
+  }
+
+  33% {
+    transform: $transr1;
+    opacity: var(--l1-opacity);
+  }
+
+  67% {
+    transform: $transm;
+  }
+
+  100% {
+    transform: $transl1;
+    opacity: var(--l1-opacity);
+  }
+}
+
+@keyframes anim_r1_l2 {
+  0% {
+    transform: $transr1;
+    opacity: var(--l1-opacity);
+  }
+
+  33% {
+    transform: $transm;
+  }
+
+  67% {
+    transform: $transl1;
+    opacity: var(--l1-opacity);
+  }
+
+  100% {
+    transform: $transl2;
+    opacity: var(--l2-opacity);
+  }
+}
+
+@keyframes anim_m_l3 {
+  0% {
+    transform: $transm;
+  }
+
+  33% {
+    transform: $transl1;
+    opacity: var(--l1-opacity);
+  }
+
+  67% {
+    transform: $transl2;
+    opacity: var(--l2-opacity);
+  }
+
+  100% {
+    transform: $transl3;
+    opacity: var(--l3-opacity);
+  }
+}
+
+@keyframes anim_l1_l4 {
+  0% {
+    transform: $transl1;
+    opacity: var(--l1-opacity);
+  }
+
+  33% {
+    transform: $transl2;
+    opacity: var(--l2-opacity);
+  }
+
+  67% {
+    transform: $transl3;
+    opacity: var(--l3-opacity);
+  }
+
+  100% {
+    transform: $transl4;
+    opacity: var(--l4-opacity);
+  }
+}
+
+@keyframes anim_l2_l5 {
+  0% {
+    transform: $transl2;
+    opacity: var(--l2-opacity);
+  }
+
+  33% {
+    transform: $transl3;
+    opacity: var(--l3-opacity);
+  }
+
+  67% {
+    transform: $transl4;
+    opacity: var(--l4-opacity);
+  }
+
+  100% {
+    transform: $transl4;
+  }
+}
+
+@keyframes anim_l3_l6 {
+  0% {
+    transform: $transl3;
+    opacity: var(--l3-opacity);
+  }
+
+  33% {
+    transform: $transl4;
+    opacity: var(--l4-opacity);
+  }
+
+  67% {
+    transform: $transl4;
+  }
+
+  100% {
+    transform: $transl4;
+  }
+}

@@ -1,0 +1,57 @@
+@import "styles/mixin.css";
+
+$font-weight-light: 300;
+$font-weight-normal: 400;
+$font-weight-medium: 500;
+$font-weight-bold: 700;
+
+$primary-bg-color: #2c1942;
+$secondary-bg-color: #1d0f36;
+$primary-text-color: #ffffff;
+$header-bg-color: #391c59;
+$light-gray-color: #efefef;
+$black-current-color: #210d38;
+$turquoise-color: #05c3de;
+$christalle-color: #392353;
+$white-color: #ffffff;
+$meteorite-color: #513f66;
+$light-purple-color: #f3eafe;
+$medium-purple-color: #c98bdb;
+$jagger-purple-color: #38254d;
+$shining-jagger-purple-color: #503277;
+$jagger-purple-color-60: rgba(56, 37, 77, 0.6);
+$light-yellow-color: #ffe680;
+$yellow-color: #f8cd47;
+$dark-yellow-color: #ffcd00;
+$chalk-purple-color: #e9d6ff;
+$chalk-purple-color-50: #e9d6ff80;
+$dim-gray-color: #666666;
+$bush-purple-color: #6d5984;
+$black-color: #000000;
+$light-blue-color: #55c0da;
+$ligh-green-color: #26d07c;
+$faded-purple-color: #7b6694;
+$phonepe-logo-color: #5f249f;
+$beat-of-pulse-color: #8657d3;
+$gray-color: #333333;
+
+$right-pane-desktop-width: 385px;
+$right-pane-background: rgba(44, 25, 66, 0.95);
+$right-pane-background-85: rgba(44, 25, 66, 0.85);
+$section-primary-bg-color: #1d0f36;
+
+$section-border-radius: 50px;
+$explore-funfact-animation-time: 700ms;
+
+:root {
+  --footer-height: 70px;
+  --header-height: 72px;
+
+  @mixin medium-and-down-screen {
+    --footer-height: 250px;
+    --header-height: 54px;
+  }
+}
+
+$header-height: var(--header-height);
+$footer-height: var(--footer-height);

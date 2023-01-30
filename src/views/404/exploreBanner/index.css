@@ -1,0 +1,117 @@
+@import "styles/variables.css";
+
+.exploreBanner-404-image {
+  width: 100%;
+  height: 400px;
+  left: 30px;
+
+  @mixin medium-and-down-screen {
+    width: 100%;
+    height: auto;
+    left: 0;
+
+    & > img {
+      width: 200px;
+    }
+  }
+}
+
+.exploreBanner {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  margin-top: 72px;
+
+  &-404 {
+    align-items: left;
+    box-sizing: border-box;
+    display: flex;
+    height: 320px;
+    justify-content: flex-start;
+    padding: 12px;
+    background-color: $primary-bg-color;
+    overflow: hidden;
+
+    @mixin medium-and-down-screen {
+      align-items: flex-start;
+      background-size: 96% auto;
+      background-position: 230% !important;
+      height: 460px;
+      justify-content: center;
+      max-width: none;
+      padding-top: 20px;
+    }
+
+    &-content {
+      max-width: 1188px;
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      margin: 0 auto;
+
+      @mixin medium-and-down-screen {
+        flex-direction: column-reverse;
+      }
+
+      &-image {
+        width: 100%;
+        height: 400px;
+        left: 30px;
+
+        @mixin medium-and-down-screen {
+          width: 100%;
+          height: auto;
+          left: 0;
+
+          & > img {
+            width: 200px;
+          }
+        }
+      }
+    }
+
+    &-details {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: start;
+
+      &-title {
+        font-weight: $font-weight-bold;
+        font-size: 32px;
+        line-height: 36px;
+
+        @mixin medium-and-down-screen {
+          text-align: center;
+          font-size: 20px;
+          line-height: 28px;
+          padding: 0 10px;
+        }
+      }
+    }
+
+    .exploreBtnWrapper {
+      .exploreBtn {
+        background: $chalk-purple-color;
+        margin-top: 44px;
+
+        a {
+          color: $black-current-color;
+        }
+      }
+
+      @mixin medium-and-down-screen {
+        margin: 0 auto;
+
+        .exploreBtn {
+          font-size: 20px;
+          line-height: 25px;
+          margin: 44px auto 0;
+          padding: 12px 35px;
+        }
+      }
+    }
+  }
+}

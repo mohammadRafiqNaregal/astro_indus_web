@@ -1,0 +1,7 @@
+@import "styles/variables.css";
+
+.article-index {
+  > :last-child {
+    padding-bottom: $footer-height;
+  }
+}

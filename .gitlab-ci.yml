@@ -1,0 +1,56 @@
+stages:
+  - quality
+  - build
+
+.default_tag: &default_tag
+  tags:
+    - backend-docker-large
+
+image: docker.phonepe.com:5000/pp-runner-web:ubuntu-20.04-SNAPSHOT
+
+sonar-scanner:
+  <<: *default_tag
+  stage: quality
+  script:
+    - npm install sonarqube-scanner
+    - npm run sonar
+  rules:
+    - when: manual
+
+docker-build-stage:
+  <<: *default_tag
+  stage: build
+  environment:
+    name: stage
+  script:
+    - node -v
+    - ./build.sh
+  needs: []
+  rules:
+    - when: manual
+
+docker-build-preprod:
+  <<: *default_tag
+  stage: build
+  environment:
+    name: preprod
+  script:
+    - ./build.sh
+  needs: []
+  rules:
+    # - if: '$CI_COMMIT_BRANCH == "preprod-deploy"'
+    - when: manual
+    # - when: never
+
+docker-build-prod:
+  <<: *default_tag
+  stage: build
+  environment:
+    name: production
+  script:
+    - ./build.sh
+  needs: []
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "develop" || $CI_COMMIT_BRANCH == "master"'
+      when: manual
+    - when: never

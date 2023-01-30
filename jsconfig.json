@@ -1,0 +1,19 @@
+{
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "src/*": ["src/*"],
+      "data/*": ["data/*"],
+      "pages/*": ["src/pages/*"],
+      "fonts/*": ["src/fonts/*"],
+      "styles/*": ["src/styles/*"],
+      "images/*": ["src/images/*"],
+      "helpers/*": ["src/helpers/*"],
+      "locales/*": ["src/locales/*"],
+      "constants/*": ["src/helpers/constants/*"],
+      "components/*": ["src/components/*"],
+      "pageComponents/*": ["src/views/*"]
+    }
+  },
+  "include": ["src"]
+}

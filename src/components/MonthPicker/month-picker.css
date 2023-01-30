@@ -1,0 +1,171 @@
+@import "styles/variables.css";
+@import "styles/animations.css";
+
+.overlay {
+  background-color: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(1px);
+  position: fixed;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 100%;
+  z-index: 10;
+}
+
+.monthWrapper {
+  text-align: center;
+  line-height: 54px;
+
+  &__header {
+    align-items: center;
+    display: flex;
+    justify-content: flex-start;
+    margin-bottom: 36px;
+
+    &__title {
+      color: $turquoise-color;
+      font-weight: $font-weight-bold;
+      font-size: 24px;
+      line-height: 32px;
+      margin-right: 38px;
+    }
+
+    &__selOption {
+      background: url("images/select_arrow_down.svg") no-repeat right center;
+      background-size: 36px;
+      color: $white-color;
+      font-weight: $font-weight-bold;
+      font-size: 18px;
+      line-height: 30px;
+      padding: 10.5px 20px;
+      cursor: pointer;
+      position: relative;
+      outline: none;
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      text-indent: 1px;
+      text-overflow: "";
+      z-index: 10;
+      text-transform: capitalize;
+      transition: background-image 300ms;
+
+      & > span {
+        padding-right: 16px;
+      }
+
+      &.open {
+        background-image: url("images/select_arrow_up.svg");
+      }
+
+      &::-ms-expand {
+        display: none;
+      }
+
+      &__details {
+        display: block;
+        top: 85px;
+        right: 0;
+        position: absolute;
+        width: 300px;
+        background-color: $jagger-purple-color;
+        color: $white-color;
+        border-radius: 24px;
+        box-shadow: -10px ​11px 20px 5px rgba(0, 0, 0, 0.7);
+        overflow: hidden;
+        z-index: 10;
+        animation: fadein 120ms;
+        padding: 8px 10px;
+        box-sizing: border-box;
+
+        &__year {
+          padding: 10px 10px;
+          box-sizing: border-box;
+          display: flex;
+          justify-content: space-between;
+          overflow: hidden;
+          width: 100%;
+          font-size: 20px;
+          line-height: 32px;
+          font-weight: $font-weight-bold;
+
+          button {
+            border: unset;
+            background-color: transparent;
+            outline: none;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            background-image: url("images/chevron-down.svg");
+            transform: rotate(90deg);
+            background-size: 32px;
+            background-repeat: no-repeat;
+            background-position: center center;
+
+            &:disabled {
+              opacity: 0.5;
+            }
+
+            &.next {
+              transform: rotate(270deg);
+            }
+          }
+        }
+
+        &__month {
+          display: flex;
+          flex-wrap: nowrap;
+          justify-content: space-evenly;
+          flex-direction: column;
+
+          button {
+            background: $meteorite-color;
+            border: unset;
+            color: $chalk-purple-color;
+
+            margin: 2%;
+            padding: 12px 10px;
+            outline: none;
+            cursor: pointer;
+            border-radius: 24px;
+            font-weight: normal;
+
+            flex-grow: 1;
+            font-size: 14px;
+
+            &:not(:disabled) {
+              transition: background-color 240ms, color 240ms;
+            }
+
+            &:hover,
+            &.selected {
+              &:not(:disabled) {
+                background-color: $white-color;
+                color: $jagger-purple-color;
+              }
+            }
+
+            &:disabled {
+              opacity: 0.3;
+              cursor: default;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  @mixin medium-and-down-screen {
+    line-height: 40px;
+
+    &__header {
+      &__selOption {
+        font-size: 14px;
+        line-height: 38px;
+
+        &__details {
+          top: 58px;
+        }
+      }
+    }
+  }
+}

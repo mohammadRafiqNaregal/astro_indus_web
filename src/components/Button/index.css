@@ -1,0 +1,52 @@
+@import "styles/variables.css";
+
+.button-wrapper {
+  cursor: pointer;
+  font-weight: $font-weight-bold;
+  font-size: 16px;
+  line-height: 16px;
+  color: $primary-text-color;
+  text-decoration: none;
+}
+
+.cta-button {
+  cursor: pointer;
+  background: #5f249f;
+  border-radius: 100px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 17px 34px;
+  border: 0;
+  outline: 0;
+  min-width: 120px;
+
+  p {
+    font-size: 16px;
+    line-height: 16px;
+    color: $primary-text-color;
+    font-weight: $font-weight-bold;
+    text-decoration: none;
+  }
+
+  .leading-icon {
+    margin-right: 16px;
+  }
+
+  .trailing-icon {
+    margin-left: 8px;
+  }
+
+  @mixin medium-and-down-screen {
+    padding: 10px 20px;
+    margin: auto;
+
+    p {
+      font-size: 12px;
+    }
+
+    .trailing-icon {
+      width: 16px;
+    }
+  }
+}

@@ -1,0 +1,16 @@
+@import "styles/variables.css";
+
+.data-api-container {
+  > :last-child {
+    padding-bottom: $footer-height;
+  }
+
+  .overlay-image-banner-dotsSquare {
+    right: 0;
+    top: 0;
+    display: none;
+    @mixin medium-and-down-screen {
+      display: block;
+    }
+  }
+}
