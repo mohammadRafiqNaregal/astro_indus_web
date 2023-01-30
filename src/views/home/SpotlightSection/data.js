@@ -18,7 +18,6 @@ export const data = [
         src="../../../images/spotlight/spotlight_1.jpg"
       />
     ),
-    redirectUrl: `${appRoutes.ARTICLES}`,
     videoId: "c_1H6vivsiA",
   },
   {
@@ -32,7 +31,7 @@ export const data = [
         src="../../../images/spotlight/spotlight_4.jpg"
       />
     ),
-    redirectUrl: `${appRoutes.ARTICLES}changing_landscape_of_financial_services_india`,
+    redirectUrl: `${appRoutes.ARTICLES}changing_landscape_of_financial_services_india/`,
   },
   {
     type: postType.ARTICLE,
@@ -45,6 +44,6 @@ export const data = [
         src="../../../images/spotlight/spotlight_2.jpg"
       />
     ),
-    redirectUrl: `${appRoutes.ARTICLES}evolution_and_future_of_india_digital_payment`,
+    redirectUrl: `${appRoutes.ARTICLES}evolution_and_future_of_india_digital_payment/`,
   },
 ];
