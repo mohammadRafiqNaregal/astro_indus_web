@@ -1,0 +1,537 @@
+@import "styles/variables.css";
+
+.spotlight-section-wrapper {
+  max-width: 100%;
+  background-color: $section-primary-bg-color;
+  border-top-left-radius: $section-border-radius;
+  border-top-right-radius: $section-border-radius;
+  position: relative;
+
+  &-dotsSquare {
+    top: -86px;
+    right: 30px;
+  }
+}
+
+.spotlight-section-container {
+  padding-top: 90px;
+  padding-bottom: 150px;
+  position: relative;
+
+  &-dotsSquare {
+    left: -30px;
+    bottom: 90px;
+  }
+}
+
+.section-title {
+  font-size: 40px;
+  font-weight: $font-weight-bold;
+  margin-bottom: 60px;
+}
+
+@mixin medium-and-down-screen {
+  .spotlight-section-wrapper {
+    max-width: 100%;
+    background-color: $section-primary-bg-color;
+    border-top-left-radius: 30px;
+    border-top-right-radius: 30px;
+    // padding-bottom: 60px;
+
+    &-dotsSquare {
+      top: -24px;
+      right: 0;
+    }
+  }
+
+  .spotlight-section-container {
+    padding: 50px 24px 24px;
+
+    &-dotsSquare {
+      left: 0;
+      bottom: -30px;
+    }
+  }
+
+  .section-title {
+    font-size: 21px;
+    font-weight: $font-weight-bold;
+    margin-bottom: 40px;
+    text-align: center;
+  }
+}
+
+// Spotlight card css
+
+.spotlight-card-wrapper {
+  margin: 10px 0;
+  background-color: $primary-bg-color;
+  border-radius: 15px;
+  display: flex;
+  flex: 1;
+  z-index: 2;
+
+  a {
+    text-decoration: none;
+    color: $primary-text-color;
+    display: flex;
+    flex: 1;
+  }
+
+  .card-container {
+    .card-content {
+      padding: 30px 40px;
+
+      .subtitle-section {
+        & > p {
+          font-size: 20px;
+        }
+      }
+
+      .type-title {
+        font-weight: $font-weight-bold;
+        text-transform: uppercase;
+        color: $ligh-green-color;
+        font-size: 15px;
+      }
+
+      @mixin medium-and-down-screen {
+        .subtitle-section {
+          & > p {
+            font-size: 13px;
+          }
+        }
+
+        .learn-more-section {
+          font-size: 12px;
+        }
+      }
+
+      @mixin medium-and-down-screen {
+        .type-title {
+          font-size: 14px;
+        }
+      }
+    }
+
+    @mixin medium-and-down-screen {
+      .card-content {
+        padding: 20px 24px;
+      }
+    }
+
+    .image-section {
+      .icon-image {
+        margin-right: 10px;
+      }
+
+      &-image {
+        display: flex;
+      }
+    }
+  }
+
+  .card-container.video-vertical-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex: 1;
+    position: relative;
+    cursor: pointer;
+
+    .card-content {
+      .type-title {
+        font-weight: $font-weight-bold;
+        text-transform: uppercase;
+        color: $yellow-color;
+      }
+
+      .subtitle-section {
+        margin-top: 10px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+
+        & > p {
+          width: 60%;
+        }
+
+        .learn-more-section {
+          margin-top: 16px;
+          display: flex;
+          align-self: end;
+
+          p {
+            margin-left: 8px;
+            color: $yellow-color;
+            font-weight: $font-weight-medium;
+            flex-shrink: 0;
+            align-self: end;
+          }
+        }
+      }
+
+      @mixin medium-and-down-screen {
+        .subtitle-section {
+          & > p {
+            width: 100%;
+          }
+        }
+      }
+    }
+
+    .vertical-card-image {
+      max-height: 400px;
+      overflow: hidden;
+    }
+
+    .image-section {
+      border-bottom-left-radius: 15px;
+      border-bottom-right-radius: 15px;
+
+      &-image {
+        height: inherit;
+      }
+
+      img {
+        border-bottom-left-radius: 15px;
+        border-bottom-right-radius: 15px;
+      }
+    }
+
+    .card-image-play-icon {
+      position: absolute;
+      bottom: 24px;
+      right: 30px;
+    }
+  }
+
+  .card-container.vertical-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex: 1;
+
+    .card-content {
+      .type-title {
+        font-weight: $font-weight-bold;
+        text-transform: uppercase;
+        color: $ligh-green-color;
+      }
+
+      .subtitle-section {
+        margin-top: 10px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+
+        & > p {
+          width: 60%;
+        }
+
+        .learn-more-section {
+          margin-top: 16px;
+          display: flex;
+          align-self: end;
+
+          p {
+            margin-left: 8px;
+            color: $ligh-green-color;
+            font-weight: $font-weight-medium;
+            flex-shrink: 0;
+            align-self: end;
+          }
+        }
+      }
+
+      @mixin medium-and-down-screen {
+        .subtitle-section {
+          & > p {
+            width: 100%;
+          }
+        }
+      }
+    }
+
+    .vertical-card-image {
+      max-height: 400px;
+      overflow: hidden;
+    }
+
+    .image-section {
+      border-bottom-left-radius: 15px;
+      border-bottom-right-radius: 15px;
+
+      &-image {
+        height: inherit;
+      }
+
+      img {
+        border-bottom-left-radius: 15px;
+        border-bottom-right-radius: 15px;
+      }
+    }
+  }
+
+  .card-container.vertical-card-2 {
+    .card-content {
+      .type-title {
+        font-weight: $font-weight-bold;
+        text-transform: uppercase;
+        color: $ligh-green-color;
+      }
+
+      .subtitle-section {
+        margin-top: 10px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+
+        & > p {
+          width: 60%;
+        }
+
+        .learn-more-section {
+          display: flex;
+          align-self: end;
+
+          p {
+            margin-left: 8px;
+            color: $ligh-green-color;
+            font-weight: $font-weight-medium;
+            flex-shrink: 0;
+            align-self: end;
+          }
+        }
+      }
+
+      @mixin medium-and-down-screen {
+        .subtitle-section {
+          & > p {
+            width: 100%;
+          }
+        }
+      }
+    }
+
+    .vertical-card-2-image {
+      max-height: 300px;
+      overflow: hidden;
+    }
+
+    .image-section {
+      border-bottom-left-radius: 15px;
+      border-bottom-right-radius: 15px;
+
+      &-image {
+        height: inherit;
+      }
+
+      img {
+        border-bottom-left-radius: 15px;
+        border-bottom-right-radius: 15px;
+      }
+    }
+  }
+
+  .card-container.horizontal-card-2 {
+    display: flex;
+    flex-grow: 1;
+    flex-direction: row;
+
+    .type-title {
+      color: $light-blue-color;
+    }
+
+    .subtitle-section {
+      height: 100%;
+      padding: 10px 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+
+      .learn-more-section {
+        display: flex;
+
+        p {
+          margin-left: 8px;
+          color: $light-blue-color;
+          font-weight: $font-weight-medium;
+          flex-shrink: 0;
+          // align-self: end;
+        }
+      }
+    }
+
+    .image-section {
+      &-image {
+        height: 100%;
+      }
+    }
+  }
+
+  .card-container.horizontal-card {
+    display: flex;
+    flex-grow: 1;
+    flex-direction: row;
+
+    .subtitle-section {
+      height: 100%;
+      padding: 10px 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+
+      .learn-more-section {
+        display: flex;
+        justify-content: end;
+
+        p {
+          margin-left: 8px;
+          color: $ligh-green-color;
+          font-weight: $font-weight-medium;
+          flex-shrink: 0;
+        }
+      }
+    }
+
+    .image-section {
+      &-image {
+        height: 100%;
+      }
+
+      img {
+        border-top-left-radius: 15px;
+        border-bottom-left-radius: 15px;
+      }
+    }
+
+    .horizontal-card-image {
+      flex: 1;
+      order: 1;
+    }
+
+    .horizontal-card-content {
+      flex: 1;
+      order: 2;
+    }
+  }
+
+  .card-container.horizontal-card-2 {
+    display: flex;
+    flex-direction: row;
+
+    .horizontal-card-2-image {
+      flex: 2;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      align-self: flex-end;
+      margin-bottom: 30px;
+
+      .icon-image {
+        width: 70%;
+      }
+    }
+
+    @mixin medium-and-down-screen {
+      .horizontal-card-2-image {
+        margin-bottom: 10px;
+      }
+    }
+
+    .horizontal-card-2-content {
+      flex: 3;
+
+      @mixin medium-and-down-screen {
+        .learn-more-section {
+          margin-top: 28px;
+        }
+      }
+    }
+  }
+}
+
+.layout-wrapper {
+  display: flex;
+  flex-direction: row;
+}
+
+.three-cards-layout {
+  display: flex;
+
+  .right-section {
+    width: 55%;
+    margin-right: 10px;
+    display: flex;
+  }
+
+  .left-section {
+    margin-left: 10px;
+    width: 45%;
+    display: flex;
+    flex-direction: column;
+
+    .spotlight-card-wrapper {
+      display: flex;
+      flex-grow: 1;
+    }
+  }
+}
+
+.three-cards-layout.mirrored {
+  .right-section {
+    margin-right: 0;
+    margin-left: 10px;
+    order: 2;
+  }
+
+  .left-section {
+    margin-right: 10px;
+    margin-left: 0;
+    order: 1;
+  }
+}
+
+@mixin medium-and-down-screen {
+  .layout-wrapper {
+    display: flex;
+    flex-direction: row;
+  }
+
+  .three-cards-layout {
+    display: flex;
+    flex-direction: column;
+
+    .right-section {
+      width: 100%;
+      margin-right: 0;
+    }
+
+    .left-section {
+      margin-left: 0;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+
+      .spotlight-card-wrapper {
+        display: flex;
+        flex-grow: 1;
+      }
+    }
+  }
+
+  .three-cards-layout.mirrored {
+    .right-section {
+      margin-right: 0;
+      margin-left: 10px;
+      order: 2;
+    }
+
+    .left-section {
+      margin-right: 10px;
+      margin-left: 0;
+      order: 1;
+    }
+  }
+}

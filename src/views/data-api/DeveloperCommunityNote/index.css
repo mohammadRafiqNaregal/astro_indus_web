@@ -1,0 +1,60 @@
+@import "styles/variables.css";
+
+@mixin medium-and-up-screen {
+  .developer-note-section-wrapper {
+    max-width: 100%;
+    background-color: $section-primary-bg-color;
+    border-radius: $section-border-radius;
+    position: relative;
+  }
+}
+
+.developer-note-section-wrapper {
+  max-width: 100%;
+  background-color: $section-primary-bg-color;
+  border-top-left-radius: $section-border-radius;
+  border-top-right-radius: $section-border-radius;
+  position: relative;
+
+  &-dotsSquare {
+    top: -80px;
+    left: 50px;
+    z-index: -1;
+  }
+}
+
+.developer-note-section-container {
+  padding-top: 120px;
+  padding-bottom: 150px;
+
+  .info-text {
+    padding: 0 24px;
+    font-size: 21px;
+  }
+
+  .underline {
+    text-decoration: underline;
+  }
+}
+
+@mixin medium-and-down-screen {
+  .developer-note-section-container {
+    padding-top: 75px;
+    padding-bottom: 0;
+
+    .info-text {
+      font-size: 21px;
+      text-align: center;
+    }
+
+    .underline {
+      text-decoration: underline;
+    }
+  }
+
+  .developer-note-section-wrapper-dotsSquare {
+    top: -50px;
+    left: 0;
+    z-index: -1;
+  }
+}

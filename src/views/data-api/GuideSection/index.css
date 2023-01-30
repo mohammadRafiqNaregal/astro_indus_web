@@ -1,0 +1,191 @@
+@import "styles/variables.css";
+
+@mixin medium-and-up-screen {
+  .data-guide-section-wrapper {
+    max-width: 100%;
+    background-color: $section-primary-bg-color;
+    border-radius: $section-border-radius;
+  }
+}
+
+.data-guide-section-wrapper {
+  max-width: 100%;
+  background-color: $section-primary-bg-color;
+  border-top-left-radius: $section-border-radius;
+  border-top-right-radius: $section-border-radius;
+  position: relative;
+
+  &-dotsSquare {
+    top: -70px;
+    left: 40px;
+    z-index: -1;
+  }
+}
+
+.data-guide-section-container {
+  padding-top: 90px;
+  padding-bottom: 90px;
+}
+
+.data-guide-section-title {
+  font-size: 42px;
+  font-weight: $font-weight-bold;
+  margin-bottom: 30px;
+  padding: 0 24px;
+}
+
+.data-guide-section-sub-title {
+  width: 70%;
+  font-size: 21px;
+  padding: 0 24px;
+}
+
+.guide-cards-section {
+  margin: 96px 0;
+}
+
+@mixin medium-and-down-screen {
+  .guide-cards-section {
+    margin: 56px 0;
+  }
+}
+
+@mixin medium-and-down-screen {
+  .data-guide-section-wrapper {
+    max-width: 100%;
+    background-color: $section-primary-bg-color;
+    border-top-left-radius: 30px;
+    border-top-right-radius: 30px;
+
+    &-dotsSquare {
+      top: 230px;
+      left: 10px;
+      z-index: 0;
+    }
+  }
+
+  .data-guide-section-container {
+    padding: 64px 28px 0;
+  }
+
+  .data-guide-section-title {
+    font-size: 24px;
+    font-weight: $font-weight-bold;
+
+    p {
+      text-align: center;
+    }
+  }
+
+  .data-guide-section-sub-title {
+    font-size: 16px;
+    width: 100%;
+    text-align: center;
+  }
+}
+
+// Card CSS
+.card-wrapper {
+  display: flex;
+  padding: 0 24px 48px;
+  align-items: center;
+
+  .left-section {
+    flex: 4;
+
+    img {
+      border-radius: 16px;
+    }
+  }
+
+  .right-section {
+    display: flex;
+    margin-left: 96px;
+    flex: 5;
+  }
+
+  .guide-card-image {
+    border-radius: 16px;
+  }
+
+  .index-number-box {
+    height: 42px;
+    width: 42px;
+    flex: none;
+
+    background-color: $header-bg-color;
+    margin-right: 32px;
+    border-radius: 100%;
+    justify-content: center;
+
+    div {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    p {
+      font-weight: $font-weight-bold;
+      font-size: 24px;
+    }
+  }
+
+  @mixin medium-and-down-screen {
+    .index-number-box {
+      p {
+        font-size: 18px;
+      }
+    }
+  }
+
+  .guide-info-section {
+    display: flex;
+    flex-direction: column;
+
+    .title {
+      margin-bottom: 20px;
+      font-size: 28px;
+      font-weight: $font-weight-bold;
+    }
+
+    .sub-title {
+      font-size: 24px;
+      line-height: 36px;
+    }
+
+    @mixin medium-and-down-screen {
+      .title {
+        margin-bottom: 12px;
+        font-size: 21px;
+        font-weight: $font-weight-bold;
+      }
+
+      .sub-title {
+        font-size: 16px;
+        line-height: 24px;
+      }
+    }
+  }
+}
+
+@mixin medium-and-down-screen {
+  .card-wrapper {
+    display: flex;
+    padding: 0 24px 56px;
+    align-items: center;
+    flex-direction: column;
+
+    .left-section {
+      flex: 4;
+      margin-bottom: 36px;
+    }
+
+    .right-section {
+      display: flex;
+      margin: 0;
+      flex: 5;
+      padding: 0 16px;
+    }
+  }
+}

@@ -1,0 +1,211 @@
+@import "styles/variables.css";
+
+.reports-card-section-wrapper {
+  max-width: 100%;
+  background-color: $section-primary-bg-color;
+  border-top-left-radius: $section-border-radius;
+  border-top-right-radius: $section-border-radius;
+  position: relative;
+}
+
+.reports-card-section-container {
+  padding-top: 140px;
+  padding-bottom: 90px;
+}
+
+.reports-card-container {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+
+  &-dotsSquare {
+    top: -40px;
+    left: -40px;
+  }
+
+  @mixin medium-and-down-screen {
+    &-dotsSquare {
+      top: 10%;
+      left: unset;
+      right: -40px;
+      z-index: 0;
+    }
+  }
+
+  &-dotsSquare-bottom {
+    bottom: -55px;
+    right: -40px;
+  }
+
+  @mixin medium-and-down-screen {
+    &-dotsSquare-bottom {
+      bottom: 25%;
+      right: unset;
+      left: -40px;
+      z-index: 0;
+    }
+  }
+}
+
+@mixin medium-and-down-screen {
+  .reports-card-container {
+    flex-direction: column;
+    margin: 150px 0 40px 0;
+  }
+}
+
+@mixin medium-and-down-screen {
+  .reports-card-section-wrapper {
+    max-width: 100%;
+    background-color: $section-primary-bg-color;
+    border-top-left-radius: $section-border-radius;
+    border-top-right-radius: $section-border-radius;
+  }
+
+  .reports-card-section-container {
+    padding: 32px 40px;
+  }
+}
+
+// reports-card card css
+
+.report-card-wrapper {
+  margin: 0 0 24px 0;
+  background-color: $primary-bg-color;
+  border-radius: 15px;
+  z-index: 1;
+
+  .card-container {
+    display: flex;
+    padding: 40px;
+
+    .card-content {
+      flex: 5;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding-right: 40px;
+
+      .cta-section {
+        margin-top: 16px;
+        max-width: max-content;
+        display: flex;
+
+        > :first-child {
+          margin-right: 10px;
+        }
+
+        .cta-section-btn {
+          .cta-button {
+            padding: 16px 22px;
+            min-width: auto;
+
+            p {
+              font-size: 14px;
+              line-height: 16px;
+            }
+
+            img {
+              margin-right: 10px;
+            }
+          }
+        }
+      }
+
+      div {
+        width: 85%;
+      }
+
+      .title {
+        font-size: 24px;
+        font-weight: $font-weight-bold;
+        line-height: 30px;
+        margin: 20px 0;
+      }
+
+      .description {
+        font-size: 16px;
+        line-height: 26px;
+        font-weight: $font-weight-light;
+      }
+    }
+
+    @mixin medium-and-down-screen {
+      .card-content {
+        flex: 1;
+        order: 2;
+        padding: 20px 0 0;
+
+        div {
+          width: 100%;
+        }
+
+        .cta-section {
+          flex-direction: column;
+          // align-items: center;
+          // margin: 0 auto;
+
+          .cta-section-btn {
+            .cta-button {
+              margin: 0;
+              margin-top: 20px;
+
+              p {
+                font-size: 12px;
+                line-height: 16px;
+              }
+            }
+          }
+        }
+
+        .title {
+          font-size: 21px;
+          font-weight: $font-weight-bold;
+          line-height: 30px;
+          margin: 0 0 12px;
+        }
+
+        .description {
+          font-size: 14px;
+          line-height: 26px;
+          font-weight: $font-weight-light;
+        }
+      }
+    }
+
+    .image-section {
+      flex: 4;
+      order: 1;
+      align-self: center;
+      // min-height: 150px;
+      // border-radius: 10px;
+
+      .icon-image {
+        margin-right: 10px;
+      }
+
+      &-image {
+        display: flex;
+      }
+    }
+
+    @mixin medium-and-down-screen {
+      .image-section {
+        flex: 1;
+      }
+    }
+  }
+
+  @mixin medium-and-down-screen {
+    .card-container {
+      flex-direction: column;
+      padding: 20px;
+    }
+  }
+}
+
+@mixin medium-and-down-screen {
+  .report-card-wrapper {
+    margin: 0 0 60px 0;
+  }
+}

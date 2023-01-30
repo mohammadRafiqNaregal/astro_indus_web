@@ -1,0 +1,12 @@
+<svg width="20" height="25" viewBox="0 0 20 25" fill="none" xmlns="http://www.w3.org/2000/svg">
+<line x1="17.6912" y1="9.33203" x2="9.77387" y2="1.4147" stroke="white" stroke-width="2" stroke-linecap="round"/>
+<line x1="9.42834" y1="1.41617" x2="1.51102" y2="9.33349" stroke="white" stroke-width="2" stroke-linecap="round"/>
+<g opacity="0.6">
+<line x1="17.6912" y1="17.332" x2="9.77387" y2="9.4147" stroke="white" stroke-width="2" stroke-linecap="round"/>
+<line x1="9.42834" y1="9.41617" x2="1.51102" y2="17.3335" stroke="white" stroke-width="2" stroke-linecap="round"/>
+</g>
+<g opacity="0.3">
+<line x1="17.6912" y1="23.998" x2="9.77387" y2="16.0807" stroke="white" stroke-width="2" stroke-linecap="round"/>
+<line x1="9.42834" y1="16.0822" x2="1.51102" y2="23.9995" stroke="white" stroke-width="2" stroke-linecap="round"/>
+</g>
+</svg>

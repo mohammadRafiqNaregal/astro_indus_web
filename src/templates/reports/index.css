@@ -1,0 +1,7 @@
+@import "styles/variables.css";
+
+.reports-page {
+  > :last-child {
+    padding-bottom: calc($footer-height/2);
+  }
+}

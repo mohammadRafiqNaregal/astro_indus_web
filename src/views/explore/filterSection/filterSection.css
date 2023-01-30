@@ -1,0 +1,106 @@
+@import "styles/variables.css";
+
+.filter-section-overlay {
+  background-color: rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(1px);
+  position: fixed;
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 100%;
+  z-index: 10;
+}
+
+.filter-section {
+  position: absolute;
+  top: 40px;
+  left: 60px;
+  color: $white-color;
+  display: flex;
+  flex-direction: column;
+  z-index: 10;
+
+  .filterControlGroup {
+    background-color: $jagger-purple-color;
+    border: 1px solid $chalk-purple-color;
+    position: relative;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: row;
+    height: 56px;
+    justify-content: space-around;
+    line-height: 52px;
+    margin-top: 20px;
+    width: 350px;
+    // NEVER DO OVERFLOW:HIDDEN here as it will hide dropdowns of children.
+
+    .filterControl {
+      width: 50%;
+      border-right: 1px solid $meteorite-color;
+      text-align: center;
+      box-sizing: border-box;
+      transition: background-color 120ms;
+
+      &:last-child {
+        border-right: 0;
+        border-top-right-radius: 12px;
+        border-bottom-right-radius: 12px;
+        line-height: 52px;
+      }
+
+      &:first-child {
+        border-right: 0;
+        border-top-left-radius: 12px;
+        border-bottom-left-radius: 12px;
+        text-align: left;
+        padding-left: 8px;
+        padding-right: 8px;
+      }
+
+      &:hover,
+      &:active,
+      &.active {
+        background-color: $meteorite-color;
+      }
+
+      select {
+        font-size: 20px;
+        color: $white-color;
+        background-color: transparent;
+        border: 0;
+        padding: 10;
+        outline: none;
+        font-weight: $font-weight-bold;
+        text-transform: capitalize;
+      }
+    }
+  }
+
+  @mixin medium-and-down-screen {
+    left: 20px;
+    width: 100%;
+    top: 30px;
+
+    .filterControlGroup {
+      width: calc(100% - 40px);
+      border-radius: 8px;
+      box-sizing: border-box;
+      margin-top: 10px;
+      height: 38px;
+      line-height: 40px;
+      justify-content: space-between;
+
+      .filterControl {
+        width: unset;
+        font-size: 14px;
+        line-height: 16px;
+        letter-spacing: 0.015em;
+
+        select {
+          font-size: 14px;
+          height: 100%;
+        }
+      }
+    }
+  }
+}

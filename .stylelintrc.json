@@ -1,0 +1,34 @@
+{
+  "extends": ["stylelint-config-sass-guidelines", "stylelint-config-prettier"],
+  "plugins": ["stylelint-scss"],
+  "rules": {
+    "indentation": null,
+    "selector-class-pattern": null,
+    "color-hex-length": null,
+    "declaration-colon-newline-after": null,
+    "shorthand-property-no-redundant-values": null,
+    "color-function-notation": null,
+    "alpha-value-notation": null,
+    "value-list-comma-newline-after": null,
+    "property-no-vendor-prefix": null,
+    "selector-no-vendor-prefix": null,
+    "hue-degree-notation": null,
+    "comment-empty-line-before": null,
+    "no-missing-end-of-source-newline": null,
+    "at-rule-no-unknown": null,
+    "scss/at-rule-no-unknown": null,
+    "max-nesting-depth": null,
+    "string-quotes": null,
+    "order/properties-alphabetical-order": null,
+    "unit-case": null,
+    "scss/selector-no-redundant-nesting-selector": null,
+    "selector-max-compound-selectors": 7,
+    "selector-no-qualifying-type": null
+  },
+  "overrides": [
+    {
+      "files": ["src/**/*.css"],
+      "customSyntax": "postcss-scss"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+@import "styles/variables.css";
+
+.home-page {
+  > :nth-last-child(2) {
+    padding-bottom: $footer-height;
+  }
+}

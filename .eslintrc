@@ -1,0 +1,78 @@
+{
+  "env": {
+    "browser": true,
+    "node": true,
+    "es6": true
+  },
+  "globals": {
+    "__PATH_PREFIX__": true
+  },
+  "extends": [
+    "react-app",
+    "eslint:recommended",
+    "plugin:react/recommended",
+    "plugin:import/recommended",
+    "plugin:import/warnings",
+    "plugin:import/errors"
+  ],
+  "parser": "@babel/eslint-parser",
+  "parserOptions": {
+    "ecmaFeatures": {
+      "jsx": true
+    },
+    "ecmaVersion": 12,
+    "sourceType": "module"
+  },
+  "plugins": ["react", "import"],
+  "rules": {
+    "import/order": [
+      "error",
+      {
+        "groups": ["builtin", "external", "internal", ["parent", "sibling"]],
+        "pathGroups": [
+          {
+            "pattern": "react",
+            "group": "external",
+            "position": "before"
+          }
+        ],
+        "pathGroupsExcludedImportTypes": ["builtin"],
+        "newlines-between": "always",
+        "alphabetize": {
+          "order": "asc",
+          "caseInsensitive": true
+        }
+      }
+    ],
+    "default-case": "off",
+    "no-unused-vars": "warn",
+    "react-hooks/exhaustive-deps": "off",
+    "no-prototype-builtins": "off",
+    "react/no-unescaped-entities": "warn",
+    "react/prop-types": "error",
+    "react/require-default-props": "off",
+    "no-useless-escape": "off"
+  },
+  "settings": {
+    "import/resolver": {
+      "alias": {
+        "map": [
+          ["src", "./src"],
+          ["data", "./data"],
+          ["pages", "./src/pages"],
+          ["fonts", "./src/fonts"],
+          ["styles", "./src/styles"],
+          ["images", "./src/images"],
+          ["helpers", "./src/helpers"],
+          ["locales", "./src/locales"],
+          ["constants", "./src/helpers/constants"],
+          ["components", "./src/components"],
+          ["pageComponents", "./src/views"]
+        ]
+      }
+    },
+    "react": {
+      "version": "detect"
+    }
+  }
+}

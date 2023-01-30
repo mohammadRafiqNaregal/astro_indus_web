@@ -1,0 +1,89 @@
+@import "styles/variables.css";
+
+@font-face {
+  font-family: PhonePeSans;
+  src: url("../fonts/PhonePeSans-Light.woff2") format("woff2");
+  font-weight: $font-weight-light;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: PhonePeSans;
+  src: url("../fonts/PhonePeSans-Regular.woff2") format("woff2");
+  font-weight: $font-weight-normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: PhonePeSans;
+  src: url("../fonts/PhonePeSans-Medium.woff2") format("woff2");
+  font-weight: $font-weight-medium;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: PhonePeSans;
+  src: url("../fonts/PhonePeSans-Bold.woff2") format("woff2");
+  font-weight: $font-weight-bold;
+  font-style: normal;
+  font-display: swap;
+}
+
+*,
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: $primary-bg-color;
+}
+
+:root,
+body,
+html {
+  font-size: 16px;
+  font-family: "PhonePeSans", sans-serif, Helvetica, Arial;
+  -webkit-tap-highlight-color: transparent;
+  backface-visibility: hidden;
+  color: $primary-text-color;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: 100%;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.max-content-width {
+  max-width: 1268px;
+  padding-left: 40px;
+  padding-right: 40px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.slick-prev,
+.slick-next {
+  &::before {
+    content: "";
+    display: none;
+  }
+}
+
+@mixin medium-and-down-screen {
+  .max-content-width {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+}

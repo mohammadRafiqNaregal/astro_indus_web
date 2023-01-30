@@ -1,0 +1,31 @@
+import React from "react";
+
+import PropTypes from "prop-types";
+
+import HeroSection from "pageComponents/home/heroSection";
+import HomeSlider from "pageComponents/home/homeSlider";
+import SpotlightSection from "pageComponents/home/SpotlightSection";
+
+import "./index.css";
+
+function HomePage({ pageContext }) {
+  const { sliderImageData = [], sliderContentData = [] } = pageContext;
+  return (
+    <div className="home-page">
+      <HeroSection />
+
+      <HomeSlider imageData={sliderImageData} contentData={sliderContentData} />
+
+      <SpotlightSection />
+    </div>
+  );
+}
+
+HomePage.propTypes = {
+  pageContext: PropTypes.shape({
+    sliderImageData: PropTypes.arrayOf(PropTypes.object),
+    sliderContentData: PropTypes.arrayOf(PropTypes.object),
+  }).isRequired,
+};
+
+export default HomePage;

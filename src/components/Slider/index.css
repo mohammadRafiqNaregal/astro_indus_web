@@ -1,0 +1,453 @@
+@import "styles/variables.css";
+
+.home-slider-heading-mobile {
+  display: none;
+}
+
+.slider-container {
+  --animationTime: 1s;
+  margin: 0 auto;
+  width: 100%;
+  height: 450px;
+
+  a {
+    text-decoration: none;
+    color: $primary-text-color;
+  }
+
+  .image-slider {
+    position: absolute;
+    width: 90%;
+    left: 20%;
+    top: 50%;
+    transform: translateY(-50%);
+
+    @mixin extra-large-and-down-screen {
+      left: 40%;
+      width: 60vw;
+    }
+
+    @mixin large-and-down-screen {
+      top: 60%;
+    }
+  }
+
+  .slider-right-fade-cover {
+    height: 100%;
+    max-height: 450px;
+    width: 10%;
+    background: linear-gradient(270deg, #2c1942 0%, rgba(44, 25, 66, 0) 95.42%);
+    position: absolute;
+    right: 10%;
+    z-index: 5;
+
+    @mixin extra-large-and-down-screen {
+      right: 0;
+    }
+  }
+
+  .slider-heading {
+    font-weight: $font-weight-bold;
+    font-size: 48px;
+    line-height: 60px;
+  }
+
+  .slider {
+    margin: 0 auto;
+  }
+
+  .slide {
+    transform: scale(1.1);
+    padding: 40px 50px;
+    box-sizing: border-box;
+    z-index: 1;
+    opacity: 1;
+    visibility: visible;
+    transition: transform var(--animationTime), opacity var(--animationTime), filter var(--animationTime) ease-in-out;
+
+    @mixin extra-large-and-down-screen {
+      padding: 10px;
+      transform: scale(1);
+    }
+
+    &.rightSlide {
+      filter: brightness(0.5);
+      transform: scale(1.1);
+      opacity: 1;
+
+      @mixin extra-large-and-down-screen {
+        transform: scale(1);
+      }
+
+      &.hidden {
+        visibility: hidden;
+      }
+    }
+
+    &.leftSlide {
+      filter: brightness(0.5);
+      z-index: 0;
+      transform: scale(0.7);
+      opacity: 0;
+
+      &.hidden {
+        visibility: hidden;
+      }
+    }
+
+    &.inactiveSlide {
+      visibility: hidden;
+    }
+
+    .slider-image-container {
+      position: relative;
+      cursor: pointer;
+
+      .slider-image-play {
+        position: absolute;
+        right: 30px;
+        bottom: 20px;
+      }
+    }
+  }
+
+  .slick {
+    &-track {
+      display: flex;
+    }
+
+    &-slide {
+      min-width: 560px;
+    }
+
+    &-prev,
+    &-next {
+      z-index: 100;
+      position: absolute;
+      width: 58px;
+      height: 58px;
+    }
+
+    &-prev {
+      left: -21%;
+    }
+
+    &-next {
+      right: 12%;
+    }
+
+    &-list {
+      padding: 0 20px;
+    }
+
+    @mixin extra-large-and-down-screen {
+      &-slide {
+        min-width: initial;
+      }
+
+      &-prev {
+        left: -65%;
+        width: 7.5%;
+        max-width: 40px;
+      }
+
+      &-next {
+        right: 1%;
+        width: 7.5%;
+        max-width: 40px;
+      }
+    }
+  }
+
+  .slick-slide.slick-active.slick-center.slick-current,
+  .slick-slide.slick-active.slick-center.slick-current + div {
+    margin: auto;
+    transition: margin var(--animationTime) ease-in-out;
+
+    @mixin extra-large-and-down-screen {
+      margin: initial;
+    }
+  }
+
+  .slider-image {
+    margin: 0 auto;
+    border-radius: 15px;
+
+    img {
+      border-radius: 15px;
+    }
+    @mixin extra-large-and-down-screen {
+      height: 270px;
+      width: 500px;
+    }
+  }
+  @mixin large-and-down-screen {
+    .slider-image-container {
+      position: relative;
+      cursor: pointer;
+
+      .slider-image-play {
+        position: absolute;
+        right: 30px;
+        bottom: 20px;
+      }
+
+      .slider-image {
+        width: 350px;
+        max-height: 200px;
+      }
+    }
+  }
+
+  .slider-caption {
+    font-weight: $font-weight-bold;
+    font-size: 22px;
+    line-height: 35px;
+    margin: 25px auto 0;
+    text-align: left;
+    width: 95%;
+    max-width: 500px;
+
+    @mixin large-and-down-screen {
+      font-size: 16px;
+      line-height: 20px;
+      margin-top: 10px;
+      max-width: 350px;
+    }
+  }
+
+  .slider-content-container {
+    width: 50%;
+    padding: 30px 8vw;
+    box-sizing: border-box;
+    position: absolute;
+    z-index: 0;
+
+    .slider-heading {
+      display: block;
+      margin-bottom: 35px;
+      margin-top: 30px;
+
+      h2 {
+        font-weight: $font-weight-bold;
+        font-size: 48px;
+        line-height: 60px;
+      }
+
+      .slider-subheading {
+        font-size: 18px;
+        line-height: 30px;
+        margin-top: 10px;
+        font-weight: $font-weight-medium;
+        width: 70%;
+        @mixin large-and-down-screen {
+          width: 100%;
+        }
+      }
+    }
+
+    @mixin extra-large-and-down-screen {
+      padding: 30px 6vw;
+      width: 47%;
+
+      .slider-heading {
+        font-size: 44px;
+        margin-bottom: 75px;
+      }
+    }
+
+    @mixin large-and-down-screen {
+      .slider-heading {
+        font-size: 38px;
+        margin-bottom: 60px;
+      }
+    }
+  }
+
+  .slider-content {
+    position: absolute;
+    opacity: 1;
+    transition: all var(--animationTime);
+    transition-property: opacity, top;
+    width: 55%;
+    min-width: 380px;
+    top: 200px;
+
+    .slider-sub-heading {
+      font-weight: $font-weight-bold;
+      font-size: 18px;
+      line-height: 22px;
+      margin-bottom: 15px;
+      color: $yellow-color;
+    }
+
+    .slider-text {
+      font-weight: $font-weight-normal;
+      font-size: 16px;
+      line-height: 26px;
+      padding-right: 10px;
+      box-sizing: border-box;
+      width: 100%;
+    }
+
+    &.inactiveContent,
+    &.leftSlide-content,
+    &.rightSlide-content {
+      z-index: 0;
+      opacity: 0;
+    }
+
+    &.leftSlide-content,
+    &.rightSlide-content {
+      top: 215px;
+    }
+
+    @mixin large-and-down-screen {
+      width: 38vw;
+      top: 270px;
+
+      .slider-text {
+        width: 75%;
+      }
+
+      &.leftSlide-content,
+      &.rightSlide-content {
+        top: 285px;
+      }
+    }
+  }
+}
+
+@mixin medium-and-down-screen {
+  .slider-container {
+    --animationTime: 500ms;
+    display: flex;
+    flex-direction: column-reverse;
+    height: auto;
+    position: relative;
+
+    .image-slider {
+      left: initial;
+      width: 100%;
+      top: 40%;
+    }
+
+    .slider-image-container {
+      .slider-image {
+        width: auto;
+        border-radius: 15px;
+      }
+    }
+
+    .slide {
+      visibility: visible;
+      display: flex !important;
+      flex-direction: column-reverse;
+      transform: scale(1.1);
+      width: 75vw !important;
+
+      &.rightSlide {
+        visibility: hidden;
+      }
+
+      .slider-image-container {
+        .slider-image-play {
+          right: 20px;
+          width: 40px;
+        }
+      }
+    }
+
+    .slider-caption {
+      font-size: 14px;
+      line-height: 20px;
+      text-align: center;
+      margin: 0;
+      width: auto;
+      margin-bottom: 30px;
+    }
+
+    .slider-right-fade-cover {
+      display: none;
+    }
+
+    .slider-content-container {
+      position: initial;
+      width: 85%;
+      min-height: 300px;
+      position: relative;
+      top: 230px;
+      margin: 0 auto;
+      padding: 0;
+
+      .slider-heading {
+        display: none;
+      }
+    }
+
+    .slider-content {
+      width: 100%;
+      max-width: 490px;
+      min-width: initial;
+      padding: 20px 0;
+      box-sizing: border-box;
+      top: 0 !important;
+
+      .slider-sub-heading {
+        font-size: 12px;
+        line-height: 15px;
+      }
+
+      .slider-text {
+        width: 100%;
+        font-weight: $font-weight-light;
+        font-size: 14px;
+        line-height: 26px;
+      }
+
+      &.leftSlide-content,
+      &.rightSlide-content {
+        top: 15px;
+      }
+    }
+
+    .slick-prev,
+    .slick-next {
+      top: 60%;
+
+      @mixin small-screen {
+        top: 64%;
+      }
+    }
+
+    .slick-prev {
+      left: -2.5%;
+    }
+
+    .slick-next {
+      right: -2.5%;
+    }
+
+    .slick-slide {
+      padding: 10px 0;
+    }
+  }
+
+  .home-slider-heading-mobile {
+    display: block;
+    margin-bottom: 30px;
+
+    h2 {
+      font-size: 21px;
+      line-height: 26px;
+      text-align: center;
+    }
+
+    .slider-subheading {
+      font-size: 14px;
+      font-weight: $font-weight-normal;
+      line-height: 20px;
+      margin-top: 10px;
+    }
+  }
+}

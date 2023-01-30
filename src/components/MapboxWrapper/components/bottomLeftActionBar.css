@@ -1,0 +1,134 @@
+@import "styles/variables.css";
+@import "styles/animations.css";
+
+.bottomLeftActionsBar {
+  display: flex;
+  width: 257px;
+  height: 40px;
+  bottom: 180px;
+  margin-left: 60px;
+  justify-content: space-between;
+  position: relative;
+  transition: bottom $explore-funfact-animation-time ease-in-out;
+
+  &__recenterButtonWrapper {
+    width: 201px;
+    height: 100%;
+    background: $primary-bg-color;
+    border-radius: 40px;
+    display: flex;
+    align-items: center;
+
+    &__plusButton {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 48px;
+      font-size: 32px;
+      height: 100%;
+      cursor: pointer;
+
+      &:hover {
+        color: $christalle-color;
+        background-color: rgba(233, 214, 255, 0.4);
+      }
+    }
+
+    &__minusButton {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-radius: 20px 0 0 20px;
+      width: 48px;
+      height: 100%;
+      font-size: 32px;
+
+      cursor: pointer;
+
+      &:hover {
+        color: $christalle-color;
+        background-color: rgba(233, 214, 255, 0.4);
+      }
+    }
+
+    &__recenterButton {
+      display: flex;
+
+      align-items: center;
+      flex-grow: 3;
+      border-radius: 0 20px 20px 0;
+
+      height: 100%;
+      font-size: 16px;
+      line-height: 24px;
+      letter-spacing: 0.02em;
+      color: $white-color;
+      padding-right: 16px;
+
+      cursor: pointer;
+
+      &__divider {
+        height: 24px;
+        border: 1px solid $meteorite-color;
+
+        &:focus {
+          border: 1px solid $white-color;
+        }
+      }
+
+      img {
+        margin-left: 17px;
+        margin-right: 8px;
+      }
+
+      &:hover {
+        background-color: rgba(233, 214, 255, 0.4);
+      }
+    }
+  }
+
+  &.explore-funFact-visible {
+    bottom: 260px;
+  }
+
+  @mixin medium-and-down-screen {
+    width: 100%;
+    margin-left: 0;
+    box-sizing: border-box;
+    padding: 0 25px;
+    bottom: 72px;
+
+    &__recenterButtonWrapper {
+      position: absolute;
+      right: 16px;
+      width: 101px;
+      z-index: 1;
+
+      &__plusButton {
+        display: none;
+      }
+
+      &__minusButton {
+        display: none;
+      }
+
+      &__recenterButton {
+        font-size: 12px;
+        line-height: 24px;
+        border-radius: 20px;
+
+        &__divider {
+          display: none;
+        }
+
+        &:hover {
+          background-color: transparent;
+        }
+      }
+    }
+
+    &.explore-funFact-visible {
+      bottom: 125px;
+    }
+  }
+}

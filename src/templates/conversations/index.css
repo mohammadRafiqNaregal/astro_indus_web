@@ -1,0 +1,7 @@
+@import "styles/variables.css";
+
+.conversations-container {
+  > :nth-last-child(2) {
+    padding-bottom: calc($footer-height + 50px);
+  }
+}

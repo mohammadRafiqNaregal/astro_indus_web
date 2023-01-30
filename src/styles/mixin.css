@@ -1,0 +1,72 @@
+@define-mixin small-screen {
+  @media only screen and (max-width: 600px) {
+    @mixin-content;
+  }
+}
+
+@define-mixin small-and-up-screen {
+  @media only screen and (min-width: 601px) {
+    @mixin-content;
+  }
+}
+
+@define-mixin landscape-screen {
+  @media only screen and (max-device-width: 768px) and (orientation: landscape) {
+    @mixin-content;
+  }
+}
+@define-mixin medium-and-down-screen {
+  @media only screen and (max-width: 768px) {
+    @mixin-content;
+  }
+}
+
+@define-mixin medium-and-up-screen {
+  @media only screen and (min-width: 769px) {
+    @mixin-content;
+  }
+}
+
+@define-mixin large-and-down-screen {
+  @media only screen and (max-width: 992px) {
+    @mixin-content;
+  }
+}
+
+@define-mixin large-and-up-screen {
+  @media only screen and (min-width: 993px) {
+    @mixin-content;
+  }
+}
+
+@define-mixin extra-large-and-down-screen {
+  @media only screen and (max-width: 1200px) {
+    @mixin-content;
+  }
+}
+
+@define-mixin extra-large-and-up-screen {
+  @media only screen and (min-width: 1201px) {
+    @mixin-content;
+  }
+}
+
+@define-mixin landscape-only {
+  @media only screen and (orientation: landscape) {
+    @mixin-content;
+  }
+}
+
+@define-mixin line {
+  content: "";
+  width: 100%;
+  margin: 0 auto;
+  background-color: $meteorite-color;
+  display: block;
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translate(-50%);
+  border-radius: 2px;
+  @mixin-content;
+}

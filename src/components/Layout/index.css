@@ -1,0 +1,15 @@
+@import "styles/variables.css";
+
+.layout {
+  max-width: 100vw;
+  overflow: hidden;
+
+  .content {
+    padding-top: $header-height;
+    @mixin medium-and-down-screen {
+      &.hideMobileHeader {
+        padding-top: 0;
+      }
+    }
+  }
+}
