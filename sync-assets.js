@@ -22,7 +22,7 @@ const publicDir = resolve("./public");
 const {
   GANDALF_URL: gandalfURL,
   GANDALF_USERNAME: gandalfUsername,
-  GANDALF_PASSWORD: gandalfPassword,
+  GANDALF_PASSWORD_TEST: gandalfPassword,
   DOCSTORE_URL: docstoreURL,
   ACCESS_CONTROL_ALLOW_ORIGIN: accessControlOrigin,
   BUILD_ENV: buildEnv,
