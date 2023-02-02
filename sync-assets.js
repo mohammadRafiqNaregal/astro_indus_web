@@ -31,11 +31,18 @@ const {
   CI_COMMIT_REF_NAME,
 } = process.env;
 
+const { OLYMPUS_URL, OLYMPUS_CLIENT_ID, OLYMPUS_CLIENT_SECRET } = process.env;
+
 const cacheTTL = Number(CACHE_TTL);
 const gitBranch = formatBranch(CI_COMMIT_REF_NAME);
 
 if (!gandalfUsername || !gandalfPassword || !docstoreURL || !gandalfURL) {
   console.log("Critical parameters not found. Exiting.");
+  process.exit(1);
+}
+
+if (!OLYMPUS_URL || !OLYMPUS_CLIENT_ID || !OLYMPUS_CLIENT_SECRET) {
+  console.log("Critical Olympus parameters not found. Exiting.");
   process.exit(1);
 }
 
@@ -65,13 +72,31 @@ const loginGandalf = async () => {
     body: JSON.stringify(loginBody),
     headers: postHeaders,
   });
-  let authJson = await authResp.json();
-  return authJson;
+  let { token } = await authResp.json();
+  return { token: `Bearer ${token}` };
+};
+
+const loginOlympus = async () => {
+  const authResp = await fetch(OLYMPUS_URL, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/x-www-form-urlencoded",
+    },
+    body: `grant_type=client_credentials&client_id=${OLYMPUS_CLIENT_ID}&client_secret=${OLYMPUS_CLIENT_SECRET}`,
+  });
+
+  if (!authResp.ok) {
+    console.error("Failed to fetch olumpus token", authResp.status);
+  }
+  const { access_token } = await authResp.json();
+  return { token: `O-Bearer ${access_token}` };
 };
 
 const uploadFile = async (filePath, bearerToken) => {
   const readStream = fs.createReadStream(resolve(publicDir, filePath));
-  const postHeaders = { Authorization: `Bearer ${bearerToken}` };
+  const postHeaders = {
+    Authorization: bearerToken,
+  };
   const postBody = new FormData();
   postBody.append("file", readStream);
   let cacheAge = cacheTTL;
@@ -191,8 +216,10 @@ const getHeadersByType = (type, cacheAge) => {
 const uploadFilesBatched = limitConcurrency(uploadFile, 20);
 
 const syncAssets = async () => {
-  const gandalfResp = await loginGandalf();
-  const bearerToken = gandalfResp.token;
+  const loginClient = buildEnv === "production" ? loginGandalf : loginOlympus;
+  const authResp = await loginClient();
+  const bearerToken = authResp.token;
+
   if (!bearerToken) {
     console.log("No bearer token found. Exiting.");
     process.exit(1);
