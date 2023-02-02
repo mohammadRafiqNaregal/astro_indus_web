@@ -36,7 +36,7 @@ const TransectionCountBanner = () => {
             <p onClick={() => speak("7000 plus Crores")}>{bannerAbbreviatedNumber}</p>
             <span>Transactions {quarter && year && <>{`till ${quarter} '${year.toString().substr(2)}`}</>}</span>
           </h2>
-          <h1 className="copy">Top payment trends from {"India's"} leading payments app</h1>
+          <h1 className="copy">Top trends across {"India's"} digital payments industry </h1>
 
           <Button
             text="Explore Now"

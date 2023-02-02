@@ -54,7 +54,7 @@ function ExplorePageFunfactSlider({
   return (
     <div
       className={`explore-fun-fact ${showFunfactSlider ? "visible" : ""} ${isSummaryVisible ? "hide" : ""}
-      ${funfactSlideClicked ? "slide-clicked" : ""}`}
+      ${showFunfactSlider && funfactSlideClicked ? "slide-clicked" : ""}`}
     >
       <div className={`explore-fun-fact-toggle ${showFunfactSlider ? "visible" : ""}`} onClick={handleToggleClick}>
         <span>EXPLORE SPECIAL DATA POINTS</span>

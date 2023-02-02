@@ -7,6 +7,9 @@ import appRoutes from "constants/appRoutes";
 
 export const data = [
   {
+    bannerName: "transectionBanner",
+  },
+  {
     heading: "PhonePe Pulse Conversations",
     text: `Watch in-depth conversations with experts highlighting the industry's beat of progress!`,
     buttonText: "View All",
@@ -19,9 +22,6 @@ export const data = [
         src="../../../images/home/slider/decoding-bcg-report.png"
       />
     ),
-  },
-  {
-    bannerName: "transectionBanner",
   },
   {
     heading: "Digital Payments in India: A US$10 Tn Opportunity!",

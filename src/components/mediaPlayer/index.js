@@ -29,7 +29,7 @@ function MediaPlayer({ selectedVideoId, selectedAudioPath, resetSelectedMedia })
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowFullScreen
                 frameBorder="0"
-                src={`https://www.youtube.com/embed/${selectedVideoId}?autoplay=1`}
+                src={`https://www.youtube.com/embed/${selectedVideoId}?autoplay=1&rel=0`}
                 title="YouTube video player"
                 className="youtube_player"
               />
