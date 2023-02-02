@@ -28,6 +28,7 @@
     line-height: 20px;
     justify-content: space-between;
     cursor: pointer;
+    background-color: $black-current-color;
 
     img {
       height: 25px;

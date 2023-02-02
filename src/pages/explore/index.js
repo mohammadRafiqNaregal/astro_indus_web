@@ -280,7 +280,9 @@ function ExploreComponent(props) {
           </div>
 
           <div
-            className={`exploreComponents-rightpane-toggle ${funfactSlideClicked ? "explore-funfact-clicked" : ""}`}
+            className={`exploreComponents-rightpane-toggle ${
+              showFunfactSlider && funfactSlideClicked ? "explore-funfact-clicked" : ""
+            }`}
             onClick={handleRightpaneToggleClick}
           >
             <img alt="toggle slider" src={leftArrow} />

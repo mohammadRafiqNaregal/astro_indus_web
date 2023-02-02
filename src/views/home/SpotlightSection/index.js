@@ -229,7 +229,7 @@ SpotlightCard.propTypes = {
   title: PropTypes.string.isRequired,
   image: PropTypes.element.isRequired,
   cardDataType: PropTypes.string.isRequired,
-  redirectUrl: PropTypes.string.isRequired,
+  redirectUrl: PropTypes.string,
   videoId: PropTypes.string,
   playVideo: PropTypes.func,
 };
@@ -241,7 +241,7 @@ SpotlightCardLayout.propTypes = {
       type: PropTypes.string.isRequired,
       title: PropTypes.string.isRequired,
       image: PropTypes.element.isRequired,
-      redirectUrl: PropTypes.string.isRequired,
+      redirectUrl: PropTypes.string,
       videoId: PropTypes.string,
     })
   ),

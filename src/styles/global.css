@@ -41,6 +41,7 @@ body {
 
 body {
   background: $primary-bg-color;
+  padding-top: $header-height;
 }
 
 :root,

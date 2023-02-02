@@ -15,6 +15,7 @@
   text-decoration: none;
   font-weight: $font-weight-normal;
   z-index: 101;
+  top: 0;
 
   @mixin large-and-down-screen {
     padding: 0 5%;

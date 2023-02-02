@@ -53,6 +53,8 @@
           position: absolute;
           left: 0;
           top: 0;
+          background: url("../../images/pulse-loader-alpha.gif") center center no-repeat;
+          background-size: 80%;
         }
       }
     }

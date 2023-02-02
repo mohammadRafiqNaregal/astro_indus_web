@@ -20,8 +20,8 @@ const isUrlAbsolute = url =>
     ? true
     : false;
 
-const LinkComponent = ({ children, url, trackingId, trackingPrefix, ...rest }) => {
-  const handleOnClick = () => {
+const LinkComponent = ({ children, url, trackingId, trackingPrefix, onClick, ...rest }) => {
+  const handleOnClick = e => {
     if (!window) return;
 
     const { PHONEPE_PAGE_ID } = window;
@@ -39,6 +39,7 @@ const LinkComponent = ({ children, url, trackingId, trackingPrefix, ...rest }) =
     }
 
     window.ga && sendCustomEvent(`BTN-${PHONEPE_PAGE_ID}`, _trackingId);
+    typeof onClick === "function" && onClick(e);
   };
 
   return url ? (
@@ -63,6 +64,7 @@ LinkComponent.propTypes = {
   url: PropTypes.string,
   trackingId: PropTypes.string,
   trackingPrefix: PropTypes.string,
+  onClick: PropTypes.func,
 };
 
 export default LinkComponent;
