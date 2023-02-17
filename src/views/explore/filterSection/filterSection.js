@@ -10,7 +10,7 @@ import { exploreConstants } from "helpers/explore/constants";
 import "./filterSection.css";
 
 const FilterSection = memo(props => {
-  const { filters = {}, onQuarterChange, onViewTypeChange, backToCountry, meta } = props;
+  const { filters = {}, onQuarterChange, onViewTypeChange, backToCountry, meta, isInsuranceView } = props;
   const { country, state, district } = filters;
 
   const [activeWidget, setActiveWidget] = useState("");
@@ -61,29 +61,31 @@ const FilterSection = memo(props => {
       <div className="filter-section">
         <MapBreadCrumb country={country} district={district} onCountryClick={backToCountry} state={state} />
 
-        <div className="filterControlGroup">
-          <div className="filterControl">
-            <SelectElement
-              active={activeWidget === "view"}
-              changeActive={viewSelectCallback}
-              list={viewTypeList}
-              onChange={onViewChange}
-              selectedValue={filters?.viewType}
-            />
-          </div>
+        {!isInsuranceView && (
+          <div className="filterControlGroup">
+            <div className="filterControl">
+              <SelectElement
+                active={activeWidget === "view"}
+                changeActive={viewSelectCallback}
+                list={viewTypeList}
+                onChange={onViewChange}
+                selectedValue={filters?.viewType}
+              />
+            </div>
 
-          <div className="filterControl">
-            <MonthPickerComponent
-              active={activeWidget === "month"}
-              autoSelectQuarter={filters?.quarter}
-              autoSelectYear={filters?.year}
-              changeActive={monthPickerCallback}
-              filters={filters}
-              meta={meta}
-              onQuarterChange={onQuarterChange}
-            />
+            <div className="filterControl">
+              <MonthPickerComponent
+                active={activeWidget === "month"}
+                autoSelectQuarter={filters?.quarter}
+                autoSelectYear={filters?.year}
+                changeActive={monthPickerCallback}
+                filters={filters}
+                meta={meta}
+                onQuarterChange={onQuarterChange}
+              />
+            </div>
           </div>
-        </div>
+        )}
       </div>
     </>
   );
@@ -101,6 +103,7 @@ FilterSection.propTypes = {
   onViewTypeChange: PropTypes.func.isRequired,
   backToCountry: PropTypes.func.isRequired,
   meta: PropTypes.any, // TODO
+  isInsuranceView: PropTypes.bool,
 };
 
 export default FilterSection;

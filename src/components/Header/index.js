@@ -51,7 +51,7 @@ function Dropdown({ items }) {
   );
 }
 
-function Header({ insightTheme, showMobileHeader }) {
+function Header({ insightTheme, showMobileHeader, hideHeaderNavLink }) {
   const [showDropdown, setShowDropdown] = useState(false);
   const trackingPrefix = "HEADER";
   if (typeof document !== "undefined") {
@@ -97,28 +97,30 @@ function Header({ insightTheme, showMobileHeader }) {
         </LinkComponent>
       </div>
 
-      <div className="right-pane">
-        <LinkComponent className="home" url={appRoutes.HOME} trackingPrefix={trackingPrefix}>
-          <img alt="PhonePe" className="logo" height={30} src={Logo} />
-        </LinkComponent>
+      {!hideHeaderNavLink && (
+        <div className="right-pane">
+          <LinkComponent className="home" url={appRoutes.HOME} trackingPrefix={trackingPrefix}>
+            <img alt="PhonePe" className="logo" height={30} src={Logo} />
+          </LinkComponent>
 
-        {links.map(({ id, text, url, external = false, subNav }, index) => (
-          <span
-            className={`navLinks__item navLinks__${text.replace(/ /, "_")} ${isActive(id, url) ? "active" : ""}`}
-            key={id}
-            {...(id === "insights" ? { onMouseOver: handleHover } : {})}
-          >
-            <LinkComponent url={url} trackingPrefix={trackingPrefix}>
-              {text}
-            </LinkComponent>
-            {subNav ? (
-              <div className={`subnav-dropdown ${showDropdown ? "visible" : "hidden"}`} onClick={handleSubnavClick}>
-                <Dropdown items={subNav} />
-              </div>
-            ) : null}
-          </span>
-        ))}
-      </div>
+          {links.map(({ id, text, url, external = false, subNav }, index) => (
+            <span
+              className={`navLinks__item navLinks__${text.replace(/ /, "_")} ${isActive(id, url) ? "active" : ""}`}
+              key={id}
+              {...(id === "insights" ? { onMouseOver: handleHover } : {})}
+            >
+              <LinkComponent url={url} trackingPrefix={trackingPrefix}>
+                {text}
+              </LinkComponent>
+              {subNav ? (
+                <div className={`subnav-dropdown ${showDropdown ? "visible" : "hidden"}`} onClick={handleSubnavClick}>
+                  <Dropdown items={subNav} />
+                </div>
+              ) : null}
+            </span>
+          ))}
+        </div>
+      )}
     </nav>
   );
 }
@@ -136,6 +138,7 @@ Dropdown.propTypes = {
 Header.propTypes = {
   insightTheme: PropTypes.string,
   showMobileHeader: PropTypes.bool,
+  hideHeaderNavLink: PropTypes.bool,
 };
 
 export default Header;

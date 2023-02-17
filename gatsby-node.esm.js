@@ -112,7 +112,10 @@ export const createPages = async ({ actions, graphql }) => {
   });
   console.log("/HOME/ Created");
 
-  let redirectBatch = [{ f: `${appRoutes.EXPLORE_BASE}`, t: `${appRoutes.EXPLORE_FULL}` }];
+  let redirectBatch = [
+    { f: `${appRoutes.EXPLORE_BASE}`, t: `${appRoutes.EXPLORE_FULL}` },
+    { f: `${appRoutes.EXPLORE_INSURANCE_BASE}`, t: `${appRoutes.EXPLORE_INSURANCE_FULL}` },
+  ];
 
   redirectBatch.forEach(({ f, t }) => {
     createRedirect({
@@ -144,8 +147,23 @@ export const onCreatePage = async ({ page, actions }) => {
             initData,
             showFooter: false,
             showMobileHeader: false,
+            isInsuranceView: false,
           },
         });
+      });
+      createPage({
+        path: "/explore/insurance/*",
+        matchPath: "/explore/insurance/*",
+        component: template,
+        context: {
+          allStatesGeoJson,
+          allDistrictsGeoJson,
+          initData,
+          showFooter: false,
+          showMobileHeader: false,
+          isInsuranceView: true,
+          hideHeaderNavLink: true,
+        },
       });
     } catch (ex) {
       console.log("Error ", ex);

@@ -19,6 +19,7 @@ const BottomLeftActionBar = memo(
     isSummaryVisible,
     setFunfactSlideClicked,
     setShowFunfactSlider,
+    isInsuranceView,
   }) => (
     <div className={`bottomLeftActionsBar ${showFunfactSlider ? "explore-funFact-visible" : ""}`}>
       <div className="bottomLeftActionsBar__recenterButtonWrapper">
@@ -35,14 +36,16 @@ const BottomLeftActionBar = memo(
           <img alt="" src={recenetrIconImage} /> Recenter
         </div>
       </div>
-      <ExplorePageFunfactSlider
-        backToCountry={backToCountry}
-        funfactSlideClicked={funfactSlideClicked}
-        isSummaryVisible={isSummaryVisible}
-        setFunfactSlideClicked={setFunfactSlideClicked}
-        setShowFunfactSlider={setShowFunfactSlider}
-        showFunfactSlider={showFunfactSlider}
-      />
+      {!isInsuranceView && (
+        <ExplorePageFunfactSlider
+          backToCountry={backToCountry}
+          funfactSlideClicked={funfactSlideClicked}
+          isSummaryVisible={isSummaryVisible}
+          setFunfactSlideClicked={setFunfactSlideClicked}
+          setShowFunfactSlider={setShowFunfactSlider}
+          showFunfactSlider={showFunfactSlider}
+        />
+      )}
     </div>
   )
 );
@@ -63,6 +66,7 @@ BottomLeftActionBar.propTypes = {
   isSummaryVisible: PropTypes.bool,
   setFunfactSlideClicked: PropTypes.func,
   setShowFunfactSlider: PropTypes.func,
+  isInsuranceView: PropTypes.bool,
 };
 
 export default BottomLeftActionBar;

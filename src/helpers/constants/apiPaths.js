@@ -44,6 +44,19 @@ const ApiPaths = {
 
   postFeedbackForm: `v2/feedback/anonymoususer`,
   fetchFormData: "v1/feedback/getForm",
+
+  insurenceTransactCount: filters =>
+    `${getPathFromFilter(filters, `demo/aggregated/insurance`)}/${filters.year}/${filters.quarter}.json`,
+  insurenceTopEntity: filters =>
+    `${getPathFromFilter(filters, `demo/top/insurance`)}/${filters.year}/${filters.quarter}.json`,
+  insurenceMapTransactCount: filters =>
+    `${baseUrl}/${getPathFromFilter(filters, `demo/map/insurance`)}/${filters.year}/${filters.quarter}.json`,
+
+  insurenceAllStatesCount: ({ viewType, quarter, year }) =>
+    `demo/map/insurance/hover/country/india/${year}/${quarter}.json`,
+
+  insurenceAllDistrictsCount: ({ state, viewType, quarter, year }) =>
+    `demo/map/insurance/hover/country/india/state/${sanitiseStateName(state)}/${year}/${quarter}.json`,
 };
 
 export default ApiPaths;

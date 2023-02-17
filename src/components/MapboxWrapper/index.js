@@ -78,6 +78,7 @@ const MapComponent = memo(props => {
     isSummaryVisible,
     setFunfactSlideClicked,
     setShowFunfactSlider,
+    isInsuranceView,
   } = parentProps;
 
   const colorRange = exploreConstants.colorRange[viewType];
@@ -311,6 +312,7 @@ const MapComponent = memo(props => {
         isSummaryVisible={isSummaryVisible}
         setFunfactSlideClicked={setFunfactSlideClicked}
         setShowFunfactSlider={setShowFunfactSlider}
+        isInsuranceView={isInsuranceView}
       />
     </>
   );
@@ -318,7 +320,7 @@ const MapComponent = memo(props => {
 
 function MapContainer(props) {
   const [hoverInfo, setHoverInfo] = useState();
-  const { data, regionName, viewType, quarter, getRegionInfo } = props;
+  const { data, regionName, viewType, quarter, getRegionInfo, isInsuranceView } = props;
 
   const handleHover = useCallback(
     info => {
@@ -344,6 +346,11 @@ function MapContainer(props) {
           if (found?.name !== hoverInfo?.name) setHoverInfo(found);
           return;
         }
+        if (viewType === exploreConstants.viewTypes.INSURANCE) {
+          found.name = name;
+          if (found?.name !== hoverInfo?.name) setHoverInfo(found);
+          return;
+        }
       }
       if (typeof hoverInfo === "undefined") return;
       setHoverInfo(undefined);
@@ -357,7 +364,9 @@ function MapContainer(props) {
 
   return (
     <>
-      {hoverInfo ? <Summary hoverInfo={hoverInfo} quarter={quarter} viewType={viewType} /> : null}
+      {hoverInfo ? (
+        <Summary hoverInfo={hoverInfo} quarter={quarter} viewType={viewType} isInsuranceView={isInsuranceView} />
+      ) : null}
 
       <MapComponent handleHover={handleHover} parentProps={props} />
     </>
@@ -383,6 +392,7 @@ MapComponent.propTypes = {
     isSummaryVisible: PropTypes.bool,
     setFunfactSlideClicked: PropTypes.func,
     setShowFunfactSlider: PropTypes.func,
+    isInsuranceView: PropTypes.bool,
   }).isRequired,
   handleHover: PropTypes.func.isRequired,
 };
@@ -394,6 +404,7 @@ MapContainer.propTypes = {
   quarter: PropTypes.number.isRequired,
   getRegionInfo: PropTypes.func.isRequired,
   setIsSummaryVisible: PropTypes.func.isRequired,
+  isInsuranceView: PropTypes.bool,
 };
 
 export default MapContainer;

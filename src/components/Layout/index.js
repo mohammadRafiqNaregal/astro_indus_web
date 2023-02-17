@@ -9,10 +9,10 @@ import "./index.css";
 import SEO from "../SEO";
 
 export default function Layout({ children, pageContext = {}, uri }) {
-  const { showFooter = true, insightTheme, showMobileHeader = true } = pageContext;
+  const { showFooter = true, insightTheme, showMobileHeader = true, hideHeaderNavLink = false } = pageContext;
   return (
     <div className="layout">
-      <Header insightTheme={insightTheme} showMobileHeader={showMobileHeader} />
+      <Header insightTheme={insightTheme} showMobileHeader={showMobileHeader} hideHeaderNavLink={hideHeaderNavLink} />
       <SEO uri={uri} />
 
       <div className={`content ${showMobileHeader ? "" : "hideMobileHeader"}`}>{children}</div>
@@ -28,6 +28,7 @@ Layout.propTypes = {
     showFooter: PropTypes.bool,
     insightTheme: PropTypes.string,
     showMobileHeader: PropTypes.bool,
+    hideHeaderNavLink: PropTypes.bool,
   }),
   uri: PropTypes.string,
 };

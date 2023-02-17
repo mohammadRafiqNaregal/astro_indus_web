@@ -244,6 +244,10 @@
         border-radius: 32px;
         transition: top $explore-funfact-animation-time ease-in-out;
 
+        &.insurance-view {
+          top: calc(var(--vh, 1vh) * 56);
+        }
+
         &__wrap {
           overflow-y: hidden;
 

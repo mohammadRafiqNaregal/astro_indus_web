@@ -19,13 +19,21 @@ import "./index.css";
 
 const showLocationFilters = CommonService.isWindow;
 
-const getEndpoints = filters => {
-  const rightPane = ApiPaths.transactCount(filters);
-  const topEntity = ApiPaths.topEntity(filters);
-  const mapCount = ApiPaths.mapTransactCount(filters);
-  const allStatesCount = ApiPaths.allStatesCount(filters);
-  const allDistrictsCount = filters.state ? ApiPaths.allDistrictsCount(filters) : undefined;
-
+const getEndpoints = (filters, isInsuranceView = false) => {
+  let rightPane, topEntity, mapCount, allStatesCount, allDistrictsCount;
+  if (isInsuranceView) {
+    rightPane = ApiPaths.insurenceTransactCount(filters);
+    topEntity = ApiPaths.insurenceTopEntity(filters);
+    mapCount = ApiPaths.insurenceMapTransactCount(filters);
+    allStatesCount = ApiPaths.insurenceAllStatesCount(filters);
+    allDistrictsCount = filters.state ? ApiPaths.insurenceAllDistrictsCount(filters) : undefined;
+  } else {
+    rightPane = ApiPaths.transactCount(filters);
+    topEntity = ApiPaths.topEntity(filters);
+    mapCount = ApiPaths.mapTransactCount(filters);
+    allStatesCount = ApiPaths.allStatesCount(filters);
+    allDistrictsCount = filters.state ? ApiPaths.allDistrictsCount(filters) : undefined;
+  }
   return {
     rightPane,
     topEntity,
@@ -37,17 +45,24 @@ const getEndpoints = filters => {
 
 let allDistricts, allStates;
 
-const parseUrl = (pathname, meta, skipValidation = false) => {
+const parseUrl = (pathname, meta, skipValidation = false, isInsuranceView = false) => {
   let filters, endpoints, filtersForApi;
 
-  filters = getFiltersFromUrl(pathname, undefined, meta, skipValidation);
+  const urlPath = isInsuranceView ? `insurance/${pathname}` : pathname;
+
+  filters = getFiltersFromUrl(
+    urlPath,
+    undefined,
+    meta,
+    `/explore/${urlPath}` === appRoutes.EXPLORE_INSURANCE_BASE || skipValidation
+  );
 
   if (filters?.error) {
     return { error: filters.error };
   }
 
   filtersForApi = getParamsForApi(filters, skipValidation);
-  endpoints = getEndpoints(filters, filtersForApi);
+  endpoints = getEndpoints(filters, isInsuranceView);
 
   return {
     filters,
@@ -82,7 +97,7 @@ function ExploreComponent(props) {
   const [showFunfactSlider, setShowFunfactSlider] = useState(false);
   const [isSummaryVisible, setIsSummaryVisible] = useState(false);
   const [funfactSlideClicked, setFunfactSlideClicked] = useState(false);
-
+  const isInsuranceView = pageContext.isInsuranceView;
   const setLoadingWrap = useCallback(t => {
     if (CommonService.isiOS15) {
       setLoading(t);
@@ -100,7 +115,8 @@ function ExploreComponent(props) {
       states: pageContext.allStatesGeoJson,
       viewTypes: exploreConstants.viewTypes,
     },
-    skipValidation.current
+    skipValidation.current,
+    isInsuranceView
   );
 
   const isMobile = CommonService.isMobile;
@@ -252,6 +268,7 @@ function ExploreComponent(props) {
                 isSummaryVisible={isSummaryVisible}
                 setFunfactSlideClicked={setFunfactSlideClicked}
                 setShowFunfactSlider={setShowFunfactSlider}
+                isInsuranceView={isInsuranceView}
               />
             ) : null}
 
@@ -262,19 +279,25 @@ function ExploreComponent(props) {
                 meta={pageContext?.initData}
                 onQuarterChange={onQuarterChange}
                 onViewTypeChange={onViewTypeChange}
+                isInsuranceView={isInsuranceView}
               />
             ) : null}
           </div>
 
           <div
             className={`exploreComponents__container ${showFunfactSlider ? "explore-funfact-visible" : ""} 
-            ${funfactSlideClicked ? "explore-funfact-clicked" : ""}`}
+            ${funfactSlideClicked ? "explore-funfact-clicked" : ""}  ${isInsuranceView ? "insurance-view" : ""}`}
           >
             <div
               className={`exploreComponents__container__wrap ${funfactSlideClicked ? "explore-funfact-clicked" : ""}`}
             >
               {CommonService.isWindow ? (
-                <RightPane endpoints={endpoints} filters={filters} filtersForApi={filtersForApi} />
+                <RightPane
+                  endpoints={endpoints}
+                  filters={filters}
+                  filtersForApi={filtersForApi}
+                  isInsuranceView={isInsuranceView}
+                />
               ) : null}
             </div>
           </div>
@@ -307,9 +330,13 @@ ExploreComponent.propTypes = {
     allStatesGeoJson: PropTypes.any, // TODO
     allDistrictsGeoJson: PropTypes.any,
     viewType: PropTypes.string,
+    isInsuranceView: PropTypes.bool,
   }).isRequired,
   "quarter": PropTypes.number,
   "year": PropTypes.number,
+  "location": PropTypes.shape({
+    pathname: PropTypes.string,
+  }),
 };
 
 ExploreContainer.propTypes = {

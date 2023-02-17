@@ -1,9 +1,9 @@
 import { quartersMonthsMap } from "components/MonthPicker/month-picker";
 import appRoutes from "constants/appRoutes";
 
+import { exploreConstants } from "./constants";
 import CommonService from "../common.service";
 import { DateUtils } from "../date-now.service";
-import { exploreConstants } from "./constants";
 
 const today = new Date(DateUtils.now());
 const defaultYear = parseInt(today.getFullYear());
@@ -116,7 +116,10 @@ const isValidFilterObject = (filters, meta) => {
     return errors.INVALID_YEAR;
   }
 
-  const years = yearsQuarters[`${viewType}s`];
+  const years =
+    viewType === exploreConstants.viewTypes.INSURANCE
+      ? yearsQuarters[`${exploreConstants.viewTypes.TRANSACTIONS}s`]
+      : yearsQuarters[`${viewType}s`];
   if (!Object.keys(years).includes(year)) {
     return errors.INVALID_YEAR;
   }

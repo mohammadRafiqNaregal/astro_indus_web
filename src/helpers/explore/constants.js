@@ -33,6 +33,7 @@ const exploreConstants = {
   viewTypes: {
     TRANSACTIONS: "transaction",
     USERS: "user",
+    INSURANCE: "insurance",
   },
   viewTypesTextMap: {
     transaction: "Transactions",
