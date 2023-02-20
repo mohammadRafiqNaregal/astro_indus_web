@@ -136,6 +136,7 @@ export const onCreatePage = async ({ page, actions }) => {
         .then(res => res && res.data && res.data.meta);
       const pathParams = [`/explore/*`];
       const template = path.resolve("src/pages/explore/index.js");
+      console.log("INIT DATA URL", `${baseUrl}/init.json`);
       console.log("INIT DATA DOWNLOADED", initData);
       pathParams.forEach(pathParam => {
         createPage({
