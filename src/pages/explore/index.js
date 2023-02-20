@@ -48,7 +48,10 @@ let allDistricts, allStates;
 const parseUrl = (pathname, meta, skipValidation = false, isInsuranceView = false) => {
   let filters, endpoints, filtersForApi;
 
-  const urlPath = isInsuranceView ? `insurance/${pathname}` : pathname;
+  let urlPath = isInsuranceView ? `insurance/${pathname ? pathname : ""}` : pathname;
+  if (`/explore/${urlPath}` === appRoutes.EXPLORE_INSURANCE_BASE) {
+    urlPath = appRoutes.EXPLORE_INSURANCE_FULL.replace("/explore/", "");
+  }
 
   filters = getFiltersFromUrl(
     urlPath,
@@ -221,9 +224,12 @@ function ExploreComponent(props) {
   }, [filters]);
   /* #endregion */
 
-  if (CommonService.isWindow && obj?.error) {
+  if (CommonService.isWindow && obj?.error && appRoutes.EXPLORE_INSURANCE_BASE !== props.location.pathname) {
     NavigationService.redirectTo(appRoutes.PAGE_NOT_FOUND);
     return <>Loading...</>;
+  }
+  if (appRoutes.EXPLORE_INSURANCE_BASE === props.location.pathname && CommonService.isWindow) {
+    window.history.replaceState({}, "", appRoutes.EXPLORE_INSURANCE_FULL);
   }
   const handleRightpaneToggleClick = () => {
     backToCountry();
