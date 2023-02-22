@@ -49,9 +49,13 @@ const TransactionSection = memo(props => {
       <div className="explore-transactions-content">
         <div className="explore-transactions-content__detailsSection">
           <h3 className="explore-transactions-content__detailsSection__title">
-            {isInsuranceView
-              ? `${state.charAt(0).toUpperCase() + state.slice(1) || "All India"} Insurance Policies (Nos.)`
-              : "All PhonePe transactions (UPI + Cards + Wallets)"}
+            {isInsuranceView ? (
+              <>
+                <span className="capitalize">{state || "All India"}</span> Insurance Policies Purchased (Nos.)
+              </>
+            ) : (
+              "All PhonePe transactions (UPI + Cards + Wallets)"
+            )}
             <Shimmer isLoading={props.loading}>
               {" "}
               <strong
