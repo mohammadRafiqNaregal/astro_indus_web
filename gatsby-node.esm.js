@@ -157,7 +157,14 @@ export const onCreatePage = async ({ page, actions }) => {
         context: {
           allStatesGeoJson,
           allDistrictsGeoJson,
-          initData,
+          initData: {
+            ...initData,
+            insurances: {
+              ...initData.transactions,
+              2018: undefined,
+              2019: { months: [10, 11, 12], quarters: [4] },
+            },
+          },
           showFooter: false,
           showMobileHeader: false,
           isInsuranceView: true,

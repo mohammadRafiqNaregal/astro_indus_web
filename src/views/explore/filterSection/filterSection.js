@@ -61,31 +61,30 @@ const FilterSection = memo(props => {
       <div className="filter-section">
         <MapBreadCrumb country={country} district={district} onCountryClick={backToCountry} state={state} />
 
-        {!isInsuranceView && (
-          <div className="filterControlGroup">
-            <div className="filterControl">
-              <SelectElement
-                active={activeWidget === "view"}
-                changeActive={viewSelectCallback}
-                list={viewTypeList}
-                onChange={onViewChange}
-                selectedValue={filters?.viewType}
-              />
-            </div>
-
-            <div className="filterControl">
-              <MonthPickerComponent
-                active={activeWidget === "month"}
-                autoSelectQuarter={filters?.quarter}
-                autoSelectYear={filters?.year}
-                changeActive={monthPickerCallback}
-                filters={filters}
-                meta={meta}
-                onQuarterChange={onQuarterChange}
-              />
-            </div>
+        <div className="filterControlGroup">
+          <div className={`filterControl ${isInsuranceView ? "disabled" : ""}`}>
+            <SelectElement
+              active={activeWidget === "view"}
+              changeActive={viewSelectCallback}
+              list={viewTypeList}
+              onChange={onViewChange}
+              selectedValue={filters?.viewType}
+              disabled={isInsuranceView}
+            />
           </div>
-        )}
+
+          <div className="filterControl">
+            <MonthPickerComponent
+              active={activeWidget === "month"}
+              autoSelectQuarter={filters?.quarter}
+              autoSelectYear={filters?.year}
+              changeActive={monthPickerCallback}
+              filters={filters}
+              meta={meta}
+              onQuarterChange={onQuarterChange}
+            />
+          </div>
+        </div>
       </div>
     </>
   );
