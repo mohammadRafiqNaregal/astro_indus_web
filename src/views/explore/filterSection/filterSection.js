@@ -48,11 +48,14 @@ const FilterSection = memo(props => {
     [activeWidget, setActiveWidget, closeWidgets]
   );
 
-  const viewTypeList = Object.keys(exploreConstants?.viewTypes).map(key => {
-    const text = exploreConstants.viewTypesTextMap[exploreConstants?.viewTypes[key]];
-    const value = exploreConstants?.viewTypes[key];
-    return { value, text };
-  });
+  const viewTypeList = Object.keys(exploreConstants?.viewTypes)
+    .map(key => {
+      const text = exploreConstants.viewTypesTextMap[exploreConstants?.viewTypes[key]];
+      const value = exploreConstants?.viewTypes[key];
+      if (!isInsuranceView && key === "INSURANCE") return null;
+      return { value, text };
+    })
+    .filter(Boolean);
 
   return (
     <>

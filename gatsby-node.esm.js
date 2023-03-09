@@ -42,7 +42,7 @@ export const createPages = async ({ actions, graphql }) => {
       path: "/fun-facts/",
       componentPath: "src/templates/fun-facts/index.js",
       data: {
-        insightTheme: "#55C0DA",
+        navLikTheme: "#55C0DA",
         cardData: funfactCardData,
       },
     },
@@ -50,7 +50,7 @@ export const createPages = async ({ actions, graphql }) => {
       path: "/conversations/",
       componentPath: "src/templates/conversations/index.js",
       data: {
-        insightTheme: "#F8CD47",
+        navLikTheme: "#F8CD47",
         ...convDataObj,
       },
     },
@@ -58,7 +58,7 @@ export const createPages = async ({ actions, graphql }) => {
       path: "/articles/",
       componentPath: "src/templates/articles/index.js",
       data: {
-        insightTheme: "#60C47F",
+        navLikTheme: "#60C47F",
         heroPick: {
           ...articlesData.hero,
           // slug, title, description, image
@@ -94,7 +94,7 @@ export const createPages = async ({ actions, graphql }) => {
       path: `/articles/${slug}/`,
       component: path.resolve("src/templates/articles/article.js"),
       context: {
-        insightTheme: "#60C47F",
+        navLikTheme: "#60C47F",
         htmlAst,
         images,
       },
@@ -147,6 +147,7 @@ export const onCreatePage = async ({ page, actions }) => {
             showFooter: false,
             showMobileHeader: false,
             isInsuranceView: false,
+            navLikTheme: "#F8CD47",
           },
         });
       });
@@ -168,7 +169,7 @@ export const onCreatePage = async ({ page, actions }) => {
           showFooter: false,
           showMobileHeader: false,
           isInsuranceView: true,
-          hideHeaderNavLink: true,
+          navLikTheme: "#60C47F",
         },
       });
     } catch (ex) {

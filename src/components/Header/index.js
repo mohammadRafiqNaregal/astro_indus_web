@@ -14,7 +14,10 @@ const links = [
   {
     id: "explore",
     text: "EXPLORE DATA",
-    url: appRoutes.EXPLORE_BASE,
+    subNav: [
+      { text: "PAYMENTS", url: appRoutes.EXPLORE_FULL, color: "#F8CD47" },
+      { text: "INSURANCE", url: appRoutes.EXPLORE_INSURANCE_FULL, color: "#60C47F" },
+    ],
   },
   {
     id: "reports",
@@ -51,27 +54,24 @@ function Dropdown({ items }) {
   );
 }
 
-function Header({ insightTheme, showMobileHeader, hideHeaderNavLink }) {
+function Header({ navLikTheme, showMobileHeader, hideHeaderNavLink }) {
   const [showDropdown, setShowDropdown] = useState(false);
   const trackingPrefix = "HEADER";
   if (typeof document !== "undefined") {
-    if (insightTheme) {
-      document.documentElement.style.setProperty("--insight-theme", insightTheme);
+    if (navLikTheme) {
+      document.documentElement.style.setProperty("--nav-link-theme", navLikTheme);
     } else {
-      document.documentElement.style.setProperty("--insight-theme", "initial");
+      document.documentElement.style.setProperty("--nav-link-theme", "initial");
     }
   }
 
-  const isActive = useCallback((id, url) => {
+  const isActive = useCallback((id, url, subNav) => {
     if (typeof window === "undefined") return;
     const path = window.location.pathname;
     const regex = new RegExp(withPrefix(url));
-    if (id === "insights") {
-      return (
-        new RegExp(withPrefix(appRoutes.CONVERSATIONS)).test(path) ||
-        new RegExp(withPrefix(appRoutes.ARTICLES)).test(path) ||
-        new RegExp(withPrefix(appRoutes.FUN_FACTS)).test(path)
-      );
+    if (subNav?.length) {
+      const flag = subNav.some(obj => new RegExp(withPrefix(obj.url)).test(path));
+      return flag;
     }
     return regex.test(path);
   }, []);
@@ -105,9 +105,11 @@ function Header({ insightTheme, showMobileHeader, hideHeaderNavLink }) {
 
           {links.map(({ id, text, url, external = false, subNav }, index) => (
             <span
-              className={`navLinks__item navLinks__${text.replace(/ /, "_")} ${isActive(id, url) ? "active" : ""}`}
+              className={`navLinks__item navLinks__${text.replace(/ /, "_")} ${
+                isActive(id, url, subNav) ? "active" : ""
+              } ${subNav?.length ? "navLinks__withsubnav" : ""}`}
               key={id}
-              {...(id === "insights" ? { onMouseOver: handleHover } : {})}
+              {...(subNav?.length ? { onMouseOver: handleHover } : {})}
             >
               <LinkComponent url={url} trackingPrefix={trackingPrefix}>
                 {text}
@@ -136,7 +138,7 @@ Dropdown.propTypes = {
 };
 
 Header.propTypes = {
-  insightTheme: PropTypes.string,
+  navLikTheme: PropTypes.string,
   showMobileHeader: PropTypes.bool,
   hideHeaderNavLink: PropTypes.bool,
 };
