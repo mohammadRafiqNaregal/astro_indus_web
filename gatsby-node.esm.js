@@ -42,7 +42,7 @@ export const createPages = async ({ actions, graphql }) => {
       path: "/fun-facts/",
       componentPath: "src/templates/fun-facts/index.js",
       data: {
-        insightTheme: "#55C0DA",
+        navLikTheme: "#55C0DA",
         cardData: funfactCardData,
       },
     },
@@ -50,7 +50,7 @@ export const createPages = async ({ actions, graphql }) => {
       path: "/conversations/",
       componentPath: "src/templates/conversations/index.js",
       data: {
-        insightTheme: "#F8CD47",
+        navLikTheme: "#F8CD47",
         ...convDataObj,
       },
     },
@@ -58,7 +58,7 @@ export const createPages = async ({ actions, graphql }) => {
       path: "/articles/",
       componentPath: "src/templates/articles/index.js",
       data: {
-        insightTheme: "#60C47F",
+        navLikTheme: "#60C47F",
         heroPick: {
           ...articlesData.hero,
           // slug, title, description, image
@@ -94,7 +94,7 @@ export const createPages = async ({ actions, graphql }) => {
       path: `/articles/${slug}/`,
       component: path.resolve("src/templates/articles/article.js"),
       context: {
-        insightTheme: "#60C47F",
+        navLikTheme: "#60C47F",
         htmlAst,
         images,
       },
@@ -112,7 +112,10 @@ export const createPages = async ({ actions, graphql }) => {
   });
   console.log("/HOME/ Created");
 
-  let redirectBatch = [{ f: `${appRoutes.EXPLORE_BASE}`, t: `${appRoutes.EXPLORE_FULL}` }];
+  let redirectBatch = [
+    { f: `${appRoutes.EXPLORE_BASE}`, t: `${appRoutes.EXPLORE_FULL}` },
+    { f: `${appRoutes.EXPLORE_INSURANCE_BASE}`, t: `${appRoutes.EXPLORE_INSURANCE_FULL}` },
+  ];
 
   redirectBatch.forEach(({ f, t }) => {
     createRedirect({
@@ -133,6 +136,8 @@ export const onCreatePage = async ({ page, actions }) => {
         .then(res => res && res.data && res.data.meta);
       const pathParams = [`/explore/*`];
       const template = path.resolve("src/pages/explore/index.js");
+      console.log("INIT DATA URL", `${baseUrl}/init.json`);
+      console.log("INIT DATA DOWNLOADED", initData);
       pathParams.forEach(pathParam => {
         createPage({
           path: pathParam,
@@ -144,8 +149,31 @@ export const onCreatePage = async ({ page, actions }) => {
             initData,
             showFooter: false,
             showMobileHeader: false,
+            isInsuranceView: false,
+            navLikTheme: "#F8CD47",
           },
         });
+      });
+      createPage({
+        path: "/explore/insurance/",
+        matchPath: "/explore/insurance/*",
+        component: template,
+        context: {
+          allStatesGeoJson,
+          allDistrictsGeoJson,
+          initData: {
+            ...initData,
+            insurances: {
+              ...initData.transactions,
+              2018: undefined,
+              2019: { months: [10, 11, 12], quarters: [4] },
+            },
+          },
+          showFooter: false,
+          showMobileHeader: false,
+          isInsuranceView: true,
+          navLikTheme: "#60C47F",
+        },
       });
     } catch (ex) {
       console.log("Error ", ex);

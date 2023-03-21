@@ -5,7 +5,7 @@ import PropTypes from "prop-types";
 import "./index.css";
 
 function SelectElement(props) {
-  const { text, selectedValue, onChange, children, list, active, changeActive } = props;
+  const { text, selectedValue, onChange, children, list, active, changeActive, disabled } = props;
 
   const [open, setOpen] = useState(typeof active == "boolean" ? active : false);
   const handleToggle = () => setOpen(!open);
@@ -28,7 +28,7 @@ function SelectElement(props) {
 
   return (
     <div>
-      <label className={`selOption ${open ? "open" : "close"}`} onClick={handleToggle}>
+      <label className={`selOption ${open ? "open" : "close"} ${disabled ? "disabled" : ""}`} onClick={handleToggle}>
         <span>{text || list?.find(item => item.value === selectedValue)?.text}</span>
       </label>
 
@@ -68,6 +68,7 @@ SelectElement.propTypes = {
   ).isRequired,
   active: PropTypes.bool,
   changeActive: PropTypes.func.isRequired,
+  disabled: PropTypes.bool,
 };
 
 export default SelectElement;

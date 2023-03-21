@@ -20,6 +20,11 @@
   box-sizing: border-box;
   display: block;
 
+  &.disabled {
+    background: unset;
+    pointer-events: none;
+  }
+
   & > span {
     padding-right: 16px;
   }

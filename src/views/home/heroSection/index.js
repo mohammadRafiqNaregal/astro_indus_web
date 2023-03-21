@@ -59,6 +59,14 @@ function HeroSection() {
                   <div className="top-section-slide-thumbnail">{obj.image}</div>
 
                   <div className="top-section-slide-content">
+                    {obj.title && (
+                      <h2
+                        className="top-section-slide-content-heading"
+                        style={obj.titleColor ? { color: obj.titleColor, marginBottom: 0 } : { marginBottom: 0 }}
+                      >
+                        {obj.title}
+                      </h2>
+                    )}
                     <h2 className="top-section-slide-content-heading">{obj.heading}</h2>
 
                     <p className="top-section-slide-content-text">{obj.text}</p>

@@ -44,6 +44,10 @@
       font-size: 14px;
       line-height: 19px;
 
+      .capitalize {
+        text-transform: capitalize;
+      }
+
       & > strong {
         display: block;
         font-weight: $font-weight-bold;

@@ -11,7 +11,7 @@ import TransactionSection from "./transactionSection/transactions";
 import UsersSection from "./users/users";
 
 const RightPane = memo(props => {
-  const { filters, endpoints } = props;
+  const { filters, endpoints, isInsuranceView } = props;
 
   const [rightPaneData, rightPaneLoading] = useFetch(
     endpoints?.rightPane,
@@ -33,8 +33,13 @@ const RightPane = memo(props => {
 
   return (
     <>
-      {filters?.viewType === exploreConstants.viewTypes.TRANSACTIONS && (
-        <TransactionSection data={rightPaneData} loading={rightPaneLoading} />
+      {(filters?.viewType === exploreConstants.viewTypes.TRANSACTIONS || isInsuranceView) && (
+        <TransactionSection
+          data={rightPaneData}
+          state={filters.state}
+          loading={rightPaneLoading}
+          isInsuranceView={isInsuranceView}
+        />
       )}
 
       {filters?.viewType === exploreConstants.viewTypes.USERS && (
@@ -53,11 +58,13 @@ RightPane.propTypes = {
     quarter: PropTypes.number.isRequired,
     year: PropTypes.number.year,
     viewType: PropTypes.string.isRequired,
+    state: PropTypes.string,
   }).isRequired,
   endpoints: PropTypes.shape({
     rightPane: PropTypes.string.isRequired,
     topEntity: PropTypes.string.isRequired,
   }).isRequired,
+  isInsuranceView: PropTypes.bool,
 };
 
 export default RightPane;

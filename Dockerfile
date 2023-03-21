@@ -3,9 +3,10 @@ FROM docker.phonepe.com:5000/pp-focal-nodejs-16
 COPY proxy.conf /etc/apt/apt.conf.d/proxy.conf
 
 RUN apt-get update && apt-get install curl build-essential nginx nginx-extras -y
-RUN curl -x http://tinyproxy.phonepe.nm5:8888 https://dl.influxdata.com/telegraf/releases/telegraf_1.22.4-1_amd64.deb -o /tmp/telegraf_1.22.4-1_amd64.deb
+COPY telegraf/telegraf_1.22.4-1_amd64.deb /tmp/telegraf_1.22.4-1_amd64.deb
 RUN dpkg -i /tmp/telegraf_1.22.4-1_amd64.deb
 ARG HTTP_PROXY="http://tinyproxy.phonepe.nm5:8888"
+ARG HTTPS_PROXY="http://tinyproxy.phonepe.nm5:8888"
 
 COPY public/ /var/www/phonepe/
 

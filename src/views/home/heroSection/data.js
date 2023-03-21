@@ -7,6 +7,23 @@ import appRoutes from "constants/appRoutes";
 
 export const data = [
   {
+    title: "Insurance",
+    titleColor: "#c98bdb",
+    heading: "in India",
+    text: `Discover the latest trends & data-driven insights from the Indian insurance market`,
+    buttonText: "Explore Now",
+    url: appRoutes.EXPLORE_INSURANCE_FULL,
+    image: (
+      <StaticImage
+        alt=""
+        className="slide-thumbnail-image"
+        placeholder="blurred"
+        src="../../../images/home/slider/insurance_thumbnail.png"
+        quality={90}
+      />
+    ),
+  },
+  {
     bannerName: "transectionBanner",
   },
   {

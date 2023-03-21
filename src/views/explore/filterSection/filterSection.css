@@ -63,6 +63,12 @@
         background-color: $meteorite-color;
       }
 
+      &.disabled {
+        &:hover {
+          background-color: initial;
+        }
+      }
+
       select {
         font-size: 20px;
         color: $white-color;

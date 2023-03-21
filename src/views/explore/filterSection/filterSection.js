@@ -10,7 +10,7 @@ import { exploreConstants } from "helpers/explore/constants";
 import "./filterSection.css";
 
 const FilterSection = memo(props => {
-  const { filters = {}, onQuarterChange, onViewTypeChange, backToCountry, meta } = props;
+  const { filters = {}, onQuarterChange, onViewTypeChange, backToCountry, meta, isInsuranceView } = props;
   const { country, state, district } = filters;
 
   const [activeWidget, setActiveWidget] = useState("");
@@ -48,11 +48,14 @@ const FilterSection = memo(props => {
     [activeWidget, setActiveWidget, closeWidgets]
   );
 
-  const viewTypeList = Object.keys(exploreConstants?.viewTypes).map(key => {
-    const text = exploreConstants.viewTypesTextMap[exploreConstants?.viewTypes[key]];
-    const value = exploreConstants?.viewTypes[key];
-    return { value, text };
-  });
+  const viewTypeList = Object.keys(exploreConstants?.viewTypes)
+    .map(key => {
+      const text = exploreConstants.viewTypesTextMap[exploreConstants?.viewTypes[key]];
+      const value = exploreConstants?.viewTypes[key];
+      if (!isInsuranceView && key === "INSURANCE") return null;
+      return { value, text };
+    })
+    .filter(Boolean);
 
   return (
     <>
@@ -62,13 +65,14 @@ const FilterSection = memo(props => {
         <MapBreadCrumb country={country} district={district} onCountryClick={backToCountry} state={state} />
 
         <div className="filterControlGroup">
-          <div className="filterControl">
+          <div className={`filterControl ${isInsuranceView ? "disabled" : ""}`}>
             <SelectElement
               active={activeWidget === "view"}
               changeActive={viewSelectCallback}
               list={viewTypeList}
               onChange={onViewChange}
               selectedValue={filters?.viewType}
+              disabled={isInsuranceView}
             />
           </div>
 
@@ -101,6 +105,7 @@ FilterSection.propTypes = {
   onViewTypeChange: PropTypes.func.isRequired,
   backToCountry: PropTypes.func.isRequired,
   meta: PropTypes.any, // TODO
+  isInsuranceView: PropTypes.bool,
 };
 
 export default FilterSection;

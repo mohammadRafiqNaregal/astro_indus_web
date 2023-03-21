@@ -1,6 +1,7 @@
 import { exploreConstants } from "../explore/constants";
 
 const baseUrl = process.env.GATSBY_BASE_API_URL;
+const insuranceBaseUrl = process.env.GATSBY_BASE_INSURANCE_API_URL;
 
 const getPathFromFilter = (filters, path) => {
   const { country, state, district, pincode } = filters;
@@ -44,6 +45,19 @@ const ApiPaths = {
 
   postFeedbackForm: `v2/feedback/anonymoususer`,
   fetchFormData: "v1/feedback/getForm",
+
+  insurenceTransactCount: filters =>
+    `${insuranceBaseUrl}/${getPathFromFilter(filters, `aggregated/insurance`)}/${filters.year}/${filters.quarter}.json`,
+  insurenceTopEntity: filters =>
+    `${insuranceBaseUrl}/${getPathFromFilter(filters, `top/insurance`)}/${filters.year}/${filters.quarter}.json`,
+  insurenceMapTransactCount: filters =>
+    `${insuranceBaseUrl}/${getPathFromFilter(filters, `map/insurance`)}/${filters.year}/${filters.quarter}.json`,
+
+  insurenceAllStatesCount: ({ viewType, quarter, year }) =>
+    `${insuranceBaseUrl}/map/insurance/hover/country/india/${year}/${quarter}.json`,
+
+  insurenceAllDistrictsCount: ({ state, viewType, quarter, year }) =>
+    `${insuranceBaseUrl}/map/insurance/hover/country/india/state/${sanitiseStateName(state)}/${year}/${quarter}.json`,
 };
 
 export default ApiPaths;

@@ -26,25 +26,43 @@ const RenderCategories = memo(({ categories }) => {
 });
 
 const TransactionSection = memo(props => {
-  const { ppTransactionCount, totalTransactionValue, averageTransactionValue, children = [] } = props.data || {};
+  const { isInsuranceView, state } = props;
+  const data = props.data || {};
+  const values = isInsuranceView
+    ? {
+        count: data.count,
+        amount: data.amount,
+        avg: data.avg,
+      }
+    : {
+        count: data.ppTransactionCount,
+        amount: data.totalTransactionValue,
+        avg: data.averageTransactionValue,
+      };
 
   return (
     <>
       <div className="transactions-header">
-        <h2 className="transactions-header__title">Transactions</h2>
+        <h2 className="transactions-header__title">{isInsuranceView ? "Insurance" : "Transactions"}</h2>
       </div>
 
       <div className="explore-transactions-content">
         <div className="explore-transactions-content__detailsSection">
           <h3 className="explore-transactions-content__detailsSection__title">
-            All PhonePe transactions (UPI + Cards + Wallets)
+            {isInsuranceView ? (
+              <>
+                <span className="capitalize">{state || "All India"}</span> Insurance Policies Purchased (Nos.)
+              </>
+            ) : (
+              "All PhonePe transactions (UPI + Cards + Wallets)"
+            )}
             <Shimmer isLoading={props.loading}>
               {" "}
               <strong
-                onDoubleClick={() => speak(abbreviateNumber(ppTransactionCount, null, 3, true))}
-                title={abbreviateNumber(ppTransactionCount)}
+                onDoubleClick={() => speak(abbreviateNumber(values.count, null, 3, true))}
+                title={abbreviateNumber(values.count)}
               >
-                {localeString(ppTransactionCount) || exploreConstants.NULL_VALUES_STRING}
+                {localeString(values.count) || exploreConstants.NULL_VALUES_STRING}
               </strong>
             </Shimmer>
           </h3>
@@ -52,14 +70,14 @@ const TransactionSection = memo(props => {
 
         <div className="explore-transactions-content__detailsSummary">
           <dl>
-            <dt>Total payment value</dt>
+            <dt>{isInsuranceView ? "Total premium value" : "Total payment value"}</dt>
 
             <dd>
               <Shimmer isLoading={props.loading}>
-                {totalTransactionValue ? (
+                {values.amount ? (
                   <>
                     {"₹"}
-                    {abbreviateNumber(totalTransactionValue, false, 0, false)}
+                    {abbreviateNumber(values.amount, false, 0, false)}
                   </>
                 ) : (
                   exploreConstants.NULL_VALUES_STRING
@@ -69,14 +87,14 @@ const TransactionSection = memo(props => {
           </dl>
 
           <dl>
-            <dt>Avg. transaction value</dt>
+            <dt>{isInsuranceView ? "Average premium value" : "Avg. transaction value"}</dt>
 
             <dd>
               <Shimmer isLoading={props.loading}>
-                {averageTransactionValue ? (
+                {values.avg ? (
                   <>
                     {"₹"}
-                    {localeString(averageTransactionValue, 0)}
+                    {localeString(values.avg, 0)}
                   </>
                 ) : (
                   exploreConstants.NULL_VALUES_STRING
@@ -86,15 +104,17 @@ const TransactionSection = memo(props => {
           </dl>
         </div>
 
-        <div className="explore-transactions-content__categorySection">
-          <h2 className="explore-transactions-content__categorySection__title">Categories</h2>
+        {!props.isInsuranceView && (
+          <div className="explore-transactions-content__categorySection">
+            <h2 className="explore-transactions-content__categorySection__title">Categories</h2>
 
-          <ul className="explore-transactions-content__categorySection__grid">
-            <Shimmer isLoading={props.loading}>
-              <RenderCategories categories={children} loading={props.loading} />
-            </Shimmer>
-          </ul>
-        </div>
+            <ul className="explore-transactions-content__categorySection__grid">
+              <Shimmer isLoading={props.loading}>
+                <RenderCategories categories={data.children} loading={props.loading} />
+              </Shimmer>
+            </ul>
+          </div>
+        )}
       </div>
     </>
   );
@@ -114,10 +134,15 @@ RenderCategories.propTypes = {
 
 TransactionSection.propTypes = {
   loading: PropTypes.bool.isRequired,
+  isInsuranceView: PropTypes.bool,
+  state: PropTypes.string,
   data: PropTypes.shape({
-    ppTransactionCount: PropTypes.number.isRequired,
-    totalTransactionValue: PropTypes.number.isRequired,
-    averageTransactionValue: PropTypes.number.isRequired,
+    ppTransactionCount: PropTypes.number,
+    totalTransactionValue: PropTypes.number,
+    averageTransactionValue: PropTypes.number,
+    count: PropTypes.number,
+    amount: PropTypes.number,
+    avg: PropTypes.number,
     children: PropTypes.any, // TODO
   }),
 };
