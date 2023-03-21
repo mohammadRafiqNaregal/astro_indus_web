@@ -1,6 +1,7 @@
 import { exploreConstants } from "../explore/constants";
 
 const baseUrl = process.env.GATSBY_BASE_API_URL;
+const insuranceBaseUrl = process.env.GATSBY_BASE_INSURANCE_API_URL;
 
 const getPathFromFilter = (filters, path) => {
   const { country, state, district, pincode } = filters;
@@ -46,17 +47,17 @@ const ApiPaths = {
   fetchFormData: "v1/feedback/getForm",
 
   insurenceTransactCount: filters =>
-    `${getPathFromFilter(filters, `demo/aggregated/insurance`)}/${filters.year}/${filters.quarter}.json`,
+    `${insuranceBaseUrl}/${getPathFromFilter(filters, `aggregated/insurance`)}/${filters.year}/${filters.quarter}.json`,
   insurenceTopEntity: filters =>
-    `${getPathFromFilter(filters, `demo/top/insurance`)}/${filters.year}/${filters.quarter}.json`,
+    `${insuranceBaseUrl}/${getPathFromFilter(filters, `top/insurance`)}/${filters.year}/${filters.quarter}.json`,
   insurenceMapTransactCount: filters =>
-    `${baseUrl}/${getPathFromFilter(filters, `demo/map/insurance`)}/${filters.year}/${filters.quarter}.json`,
+    `${insuranceBaseUrl}/${getPathFromFilter(filters, `map/insurance`)}/${filters.year}/${filters.quarter}.json`,
 
   insurenceAllStatesCount: ({ viewType, quarter, year }) =>
-    `demo/map/insurance/hover/country/india/${year}/${quarter}.json`,
+    `${insuranceBaseUrl}/map/insurance/hover/country/india/${year}/${quarter}.json`,
 
   insurenceAllDistrictsCount: ({ state, viewType, quarter, year }) =>
-    `demo/map/insurance/hover/country/india/state/${sanitiseStateName(state)}/${year}/${quarter}.json`,
+    `${insuranceBaseUrl}/map/insurance/hover/country/india/state/${sanitiseStateName(state)}/${year}/${quarter}.json`,
 };
 
 export default ApiPaths;

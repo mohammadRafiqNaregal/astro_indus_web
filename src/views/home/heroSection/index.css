@@ -52,6 +52,7 @@
           line-height: 24px;
           margin-bottom: 40px;
           width: 95%;
+          max-width: 500px;
         }
 
         &-btn {
