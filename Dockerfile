@@ -6,6 +6,7 @@ RUN apt-get update && apt-get install curl build-essential nginx nginx-extras -y
 COPY telegraf/telegraf_1.22.4-1_amd64.deb /tmp/telegraf_1.22.4-1_amd64.deb
 RUN dpkg -i /tmp/telegraf_1.22.4-1_amd64.deb
 ARG HTTP_PROXY="http://tinyproxy.phonepe.nm5:8888"
+ARG HTTPS_PROXY="http://tinyproxy.phonepe.nm5:8888"
 
 COPY public/ /var/www/phonepe/
 
