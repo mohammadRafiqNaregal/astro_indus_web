@@ -155,8 +155,8 @@ export const onCreatePage = async ({ page, actions }) => {
         });
       });
       createPage({
-        path: "/explore/insurance/*",
-        matchPath: "/explore/insurance/*",
+        path: "/explore/insurance/",
+        matchPath: "/explore/insurance/",
         component: template,
         context: {
           allStatesGeoJson,
