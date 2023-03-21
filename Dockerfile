@@ -7,9 +7,6 @@ COPY telegraf/telegraf_1.22.4-1_amd64.deb /tmp/telegraf_1.22.4-1_amd64.deb
 RUN dpkg -i /tmp/telegraf_1.22.4-1_amd64.deb
 ARG HTTP_PROXY="http://tinyproxy.phonepe.nm5:8888"
 
-RUN npm config set https-proxy http://tinyproxy.phonepe.nm5:8888
-RUN npm config set http-proxy http://tinyproxy.phonepe.nm5:8888
-
 COPY public/ /var/www/phonepe/
 
 RUN chmod -R 0755 /var/www/phonepe/
