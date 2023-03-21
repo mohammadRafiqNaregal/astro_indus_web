@@ -112,7 +112,10 @@ export const createPages = async ({ actions, graphql }) => {
   });
   console.log("/HOME/ Created");
 
-  let redirectBatch = [{ f: `${appRoutes.EXPLORE_BASE}`, t: `${appRoutes.EXPLORE_FULL}` }];
+  let redirectBatch = [
+    { f: `${appRoutes.EXPLORE_BASE}`, t: `${appRoutes.EXPLORE_FULL}` },
+    { f: `${appRoutes.EXPLORE_INSURANCE_BASE}`, t: `${appRoutes.EXPLORE_INSURANCE_FULL}` },
+  ];
 
   redirectBatch.forEach(({ f, t }) => {
     createRedirect({
