@@ -3,9 +3,8 @@ FROM docker.phonepe.com:5000/pp-focal-nodejs-16
 COPY proxy.conf /etc/apt/apt.conf.d/proxy.conf
 
 RUN apt-get update && apt-get install curl build-essential nginx nginx-extras -y
-# RUN apt-get install telegraf -y
-# RUN curl -x http://tinyproxy.phonepe.nm5:8888 https://dl.influxdata.com/telegraf/releases/telegraf_1.22.4-1_amd64.deb -o /tmp/telegraf_1.22.4-1_amd64.deb
-# RUN dpkg -i /tmp/telegraf_1.22.4-1_amd64.deb
+COPY telegraf/telegraf_1.22.4-1_amd64.deb /tmp/telegraf_1.22.4-1_amd64.deb
+RUN dpkg -i /tmp/telegraf_1.22.4-1_amd64.deb
 ARG HTTP_PROXY="http://tinyproxy.phonepe.nm5:8888"
 
 RUN npm config set https-proxy http://tinyproxy.phonepe.nm5:8888
@@ -27,4 +26,5 @@ RUN touch /var/log/nginx/access.log /var/log/nginx/error.log
 RUN rm /etc/nginx/sites-available/default && rm /etc/nginx/sites-enabled/default \
     && ln -s /etc/nginx/sites-available/phonepe.conf /etc/nginx/sites-enabled/phonepe.conf
 
-CMD nginx -g "daemon off;"
+CMD telegraf & \
+    nginx -g "daemon off;"
