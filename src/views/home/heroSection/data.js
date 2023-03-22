@@ -19,7 +19,8 @@ export const data = [
         className="slide-thumbnail-image"
         placeholder="blurred"
         src="../../../images/home/slider/insurance_thumbnail.png"
-        quality={90}
+        quality={100}
+        objectFit="contain"
       />
     ),
   },
