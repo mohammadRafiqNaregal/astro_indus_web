@@ -13,7 +13,7 @@ let robotsPolicy = [{ userAgent: "*", allow: "/" }];
 
 // TODO: why not buildEnv !== production
 if (buildEnv === "stage" || buildEnv === "preprod") {
-  assetPrefix = `${assetPrefix}/${gitBranch}`;
+  assetPrefix = `${assetPrefix}/${gitBranch}/${buildEnv}`;
   robotsPolicy = [{ userAgent: "*", disallow: "/" }];
 }
 
@@ -52,8 +52,29 @@ module.exports = {
     {
       resolve: `gatsby-source-filesystem`,
       options: {
+        name: `home-images`,
+        path: `${__dirname}/src/images/home`,
+      },
+    },
+    {
+      resolve: `gatsby-source-filesystem`,
+      options: {
+        name: `spotlight-images`,
+        path: `${__dirname}/src/images/spotlight`,
+      },
+    },
+    {
+      resolve: `gatsby-source-filesystem`,
+      options: {
         name: `report-images`,
         path: `${__dirname}/src/images/reports`,
+      },
+    },
+    {
+      resolve: `gatsby-source-filesystem`,
+      options: {
+        name: `report-pdfs`,
+        path: `${__dirname}/static/report-pdfs`,
       },
     },
     {
@@ -138,5 +159,6 @@ module.exports = {
       },
     },
     "gatsby-plugin-split-css",
+    // "gatsby-plugin-webpack-bundle-analyser-v2",
   ],
 };

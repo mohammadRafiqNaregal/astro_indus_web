@@ -30,6 +30,7 @@ function HeroBanner({
   trackingId,
   trackingPrefix = "HERO",
   showDescInMobile = false,
+  externalBtnUrl = false,
 }) {
   const [selectedVideoId, setSelectedVideoId] = useState();
   const [selectedAudioPath, setSelectedAudioPath] = useState();
@@ -74,6 +75,7 @@ function HeroBanner({
                 {...(btnLeadingIcon && { leadingIcon: btnLeadingIcon })}
                 trackingId={trackingId}
                 trackingPrefix={trackingPrefix}
+                external={externalBtnUrl}
               />
 
               {requireMediaPlayer ? (
@@ -146,6 +148,7 @@ HeroBanner.propTypes = {
   trackingId: PropTypes.string,
   trackingPrefix: PropTypes.string,
   showDescInMobile: PropTypes.bool,
+  externalBtnUrl: PropTypes.bool,
 };
 
 export default HeroBanner;

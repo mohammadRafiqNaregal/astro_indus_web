@@ -14,7 +14,13 @@ const { formatBranch } = require("./src/helpers/nodeUtils");
 const range = n => new Array(n).fill(0).map((_, i) => i);
 
 const uploadQueue = [];
-const CACHED_FILES = ["page-data/explore/*/page-data.json"];
+const HOURLY_CACHED_FILES = ["page-data/explore/*/page-data.json"];
+const YEARLY_CACHED_FILES = [
+  "district_with_parent_geo_min",
+  "geojson_states_min",
+  "deckgl-bundle-",
+  "pulse_header_logo",
+];
 
 const { resolve, relative } = path;
 const publicDir = resolve("./public");
@@ -32,7 +38,6 @@ const {
 } = process.env;
 
 const { OLYMPUS_URL, OLYMPUS_CLIENT_ID, OLYMPUS_CLIENT_SECRET_KEY } = process.env;
-console.log("OLYMPUS_CLIENT_SECRET_KEY.length", OLYMPUS_CLIENT_SECRET_KEY.length);
 
 const cacheTTL = Number(CACHE_TTL);
 const gitBranch = formatBranch(CI_COMMIT_REF_NAME);
@@ -103,10 +108,17 @@ const uploadFile = async (filePath, bearerToken) => {
   const postBody = new FormData();
   postBody.append("file", readStream);
   let cacheAge = cacheTTL;
-  if (CACHED_FILES.includes(filePath)) {
+  let customHeaders = getHeadersByType(path.extname(filePath), cacheAge);
+  if (HOURLY_CACHED_FILES.includes(filePath)) {
+    console.log(filePath, " is HOURLY_CACHED_FILE");
     cacheAge = 3600;
+    customHeaders["Cache-Control"] = "max-age=" + cacheAge;
   }
-  const customHeaders = getHeadersByType(path.extname(filePath), cacheAge);
+  if (YEARLY_CACHED_FILES.some(str => filePath.indexOf(str) > -1)) {
+    console.log(filePath, " is YEARLY_CACHED_FILE");
+    cacheAge = 31536000;
+    customHeaders["Cache-Control"] = "max-age=" + cacheAge;
+  }
   const fileUploadRequest = {
     namespace: "pulsestatic",
     fileUploadContext: {
@@ -119,7 +131,8 @@ const uploadFile = async (filePath, bearerToken) => {
     docCreationTime: Date.now(),
     encrypt: false,
     externalContext: {
-      externalRefId: buildEnv === "production" ? `pulse/${filePath}` : `${gitBranch}${pathPrefix || ""}/${filePath}`,
+      externalRefId:
+        buildEnv === "production" ? `pulse/${filePath}` : `${gitBranch}/${buildEnv}${pathPrefix || ""}/${filePath}`,
       externalType: "SINGLE",
     },
     customRespHeaders: customHeaders,
@@ -158,6 +171,7 @@ const onFileRead = item => {
     ".txt",
     ".map",
     ".csv",
+    ".pdf",
   ];
   if (extensionsToUpload.indexOf(fileExtension) === -1) {
     return;
@@ -210,7 +224,7 @@ const getHeadersByType = (type, cacheAge) => {
     case ".woff2":
       return {
         ...commonHeaders,
-        "Cache-Control": "max-age=2592000",
+        "Cache-Control": "max-age=31536000",
       };
   }
   return commonHeaders;

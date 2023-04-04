@@ -29,10 +29,6 @@
     }
   }
 
-  &__img {
-    display: none !important;
-  }
-
   .title {
     color: $white-color;
     font-weight: $font-weight-bold;
@@ -88,14 +84,9 @@
     &__transactionvideo {
       width: 82%;
       max-width: 290px;
-
-      video {
-        display: none;
-      }
     }
 
     &__img {
-      display: block !important;
       width: 100%;
     }
 

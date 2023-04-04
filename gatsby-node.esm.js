@@ -8,9 +8,15 @@ import path from "path";
 
 import fetch from "node-fetch";
 
-import allDistrictsGeoJson from "./data/map/district_with_parent_geo_min.json";
-import allStatesGeoJson from "./data/map/geojson_states_min.json";
-import { loadArticlesData, loadConversationImages, loadFunFactsData, loadReportsData } from "./gatsby-node-helper";
+import { quarterlyUpdateData } from "./data/quarterlyUpdateData";
+import {
+  addBcgUrlInHomeData,
+  loadArticlesData,
+  loadConversationImages,
+  loadFunFactsData,
+  loadHomeData,
+  loadReportsData,
+} from "./gatsby-node-helper";
 import appRoutes from "./src/helpers/constants/appRoutes";
 
 const {
@@ -36,8 +42,22 @@ export const createPages = async ({ actions, graphql }) => {
   const convDataObj = await loadConversationImages(graphql);
   const articlesData = await loadArticlesData(graphql);
   const reportDataObj = await loadReportsData(graphql);
+  const homeDataObj = await loadHomeData(graphql);
+  homeDataObj.heroSliderData = addBcgUrlInHomeData(homeDataObj, reportDataObj);
 
   const createPageArray = [
+    {
+      path: appRoutes.HOME,
+      componentPath: "src/templates/home/index.js",
+      data: {
+        heroSliderData: homeDataObj.heroSliderData,
+        spotLightCardData: homeDataObj.spotLightCardData,
+        postType: homeDataObj.postType,
+        sliderImageData: convDataObj.imageData,
+        sliderContentData: convDataObj.contentData,
+        quarterlyUpdateData,
+      },
+    },
     {
       path: "/fun-facts/",
       componentPath: "src/templates/fun-facts/index.js",
@@ -102,16 +122,6 @@ export const createPages = async ({ actions, graphql }) => {
     console.log(`/articles/${slug}/ Created`);
   });
 
-  createPage({
-    path: appRoutes.HOME,
-    component: path.resolve("src/pages/home/index.js"),
-    context: {
-      sliderImageData: convDataObj.imageData,
-      sliderContentData: convDataObj.contentData,
-    },
-  });
-  console.log("/HOME/ Created");
-
   let redirectBatch = [
     { f: `${appRoutes.EXPLORE_BASE}`, t: `${appRoutes.EXPLORE_FULL}` },
     { f: `${appRoutes.EXPLORE_INSURANCE_BASE}`, t: `${appRoutes.EXPLORE_INSURANCE_FULL}` },
@@ -144,11 +154,12 @@ export const onCreatePage = async ({ page, actions }) => {
           matchPath: pathParam,
           component: template,
           context: {
-            allStatesGeoJson,
-            allDistrictsGeoJson,
+            // allStatesGeoJson,
+            // allDistrictsGeoJson,
             initData,
             showFooter: false,
             showMobileHeader: false,
+            prefetch: false,
             isInsuranceView: false,
             navLikTheme: "#F8CD47",
           },
@@ -159,8 +170,6 @@ export const onCreatePage = async ({ page, actions }) => {
         matchPath: "/explore/insurance/*",
         component: template,
         context: {
-          allStatesGeoJson,
-          allDistrictsGeoJson,
           initData: {
             ...initData,
             insurances: {
@@ -202,5 +211,19 @@ export const onCreateWebpackConfig = ({ actions }) => {
     ...(buildEnv !== "development" && {
       devtool: false,
     }),
+    optimization: {
+      splitChunks: {
+        cacheGroups: {
+          deckgl: {
+            chunks: "all",
+            enforce: true,
+            minChunks: 1,
+            name: "deckgl-bundle-v8",
+            priority: 10,
+            test: /[\\\/]node_modules[\\\/].*\.gl[\\\/]/,
+          },
+        },
+      },
+    },
   });
 };

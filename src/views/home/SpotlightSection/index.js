@@ -2,6 +2,7 @@ import "./index.css";
 
 import React, { useState } from "react";
 
+import { GatsbyImage } from "gatsby-plugin-image";
 import PropTypes from "prop-types";
 
 import DotsSquare from "components/DotsSquare";
@@ -13,9 +14,7 @@ import greenArrowSVG from "images/home/arrow-icon-green.svg";
 import yellowArrowSVG from "images/home/arrow-icon-yellow.svg";
 import playBtn from "images/play-btn.svg";
 
-import { data, postType } from "./data";
-
-export function SpotlightCard({ cardType, title, image, cardDataType, redirectUrl, videoId, playVideo }) {
+export function SpotlightCard({ cardType, title, image, cardDataType, redirectUrl, videoId, playVideo, postType }) {
   const { PHONEPE_PAGE_ID } = typeof window !== "undefined" ? window : {};
   return (
     <div className="spotlight-card-wrapper">
@@ -49,7 +48,16 @@ export function SpotlightCard({ cardType, title, image, cardDataType, redirectUr
             </div>
           </div>
 
-          <div className={`image-section ${cardType}-image`}>{image}</div>
+          <div className={`image-section ${cardType}-image`}>
+            <GatsbyImage
+              alt=""
+              className="image-section-image"
+              image={image}
+              layout="cover"
+              placeholder="blurred"
+              objectFit="cover"
+            />
+          </div>
           <img alt="play button" className="card-image-play-icon" src={playBtn} />
         </div>
       ) : (
@@ -68,7 +76,16 @@ export function SpotlightCard({ cardType, title, image, cardDataType, redirectUr
               </div>
             </div>
 
-            <div className={`image-section ${cardType}-image`}>{image}</div>
+            <div className={`image-section ${cardType}-image`}>
+              <GatsbyImage
+                alt=""
+                className="image-section-image"
+                image={image}
+                layout="cover"
+                placeholder="blurred"
+                objectFit="cover"
+              />
+            </div>
           </div>
         </LinkComponent>
       )}
@@ -76,7 +93,7 @@ export function SpotlightCard({ cardType, title, image, cardDataType, redirectUr
   );
 }
 
-export function SpotlightCardLayout({ data, layoutType, playVideo }) {
+export function SpotlightCardLayout({ data, layoutType, playVideo, postType }) {
   switch (layoutType) {
     case "THREE_CARD":
       return (
@@ -85,11 +102,12 @@ export function SpotlightCardLayout({ data, layoutType, playVideo }) {
             <SpotlightCard
               cardDataType={data?.[0]?.type}
               cardType="video-vertical-card"
-              image={data?.[0]?.image}
+              image={data?.[0]?.img}
               redirectUrl={data?.[0]?.redirectUrl}
               title={data?.[0]?.title}
               videoId={data?.[0]?.videoId}
               playVideo={playVideo}
+              postType={postType}
             />
           </div>
 
@@ -97,17 +115,19 @@ export function SpotlightCardLayout({ data, layoutType, playVideo }) {
             <SpotlightCard
               cardDataType={data?.[1]?.type}
               cardType="horizontal-card"
-              image={data?.[1]?.image}
+              image={data?.[1]?.img}
               redirectUrl={data?.[1]?.redirectUrl}
               title={data?.[1]?.title}
+              postType={postType}
             />
 
             <SpotlightCard
               cardDataType={data?.[2]?.type}
               cardType="horizontal-card"
-              image={data?.[2]?.image}
+              image={data?.[2]?.img}
               redirectUrl={data?.[2]?.redirectUrl}
               title={data?.[2]?.title}
+              postType={postType}
             />
           </div>
         </div>
@@ -121,9 +141,10 @@ export function SpotlightCardLayout({ data, layoutType, playVideo }) {
               <SpotlightCard
                 cardDataType={data?.[0]?.type}
                 cardType="vertical-card"
-                image={data?.[0]?.image}
+                image={data?.[0]?.img}
                 redirectUrl={data?.[0]?.redirectUrl}
                 title={data?.[0]?.title}
+                postType={postType}
               />
             </div>
 
@@ -131,17 +152,19 @@ export function SpotlightCardLayout({ data, layoutType, playVideo }) {
               <SpotlightCard
                 cardDataType={data?.[1]?.type}
                 cardType="horizontal-card"
-                image={data?.[1]?.image}
+                image={data?.[1]?.img}
                 redirectUrl={data?.[1]?.redirectUrl}
                 title={data?.[1]?.title}
+                postType={postType}
               />
 
               <SpotlightCard
                 cardDataType={data?.[2]?.type}
                 cardType="horizontal-card-2"
-                image={data?.[2]?.image}
+                image={data?.[2]?.img}
                 redirectUrl={data?.[2]?.redirectUrl}
                 title={data?.[2]?.title}
+                postType={postType}
               />
             </div>
           </div>
@@ -151,9 +174,10 @@ export function SpotlightCardLayout({ data, layoutType, playVideo }) {
               <SpotlightCard
                 cardDataType={data?.[3]?.type}
                 cardType="vertical-card"
-                image={data?.[3]?.image}
+                image={data?.[3]?.img}
                 redirectUrl={data?.[3]?.redirectUrl}
                 title={data?.[3]?.title}
+                postType={postType}
               />
             </div>
 
@@ -161,17 +185,19 @@ export function SpotlightCardLayout({ data, layoutType, playVideo }) {
               <SpotlightCard
                 cardDataType={data?.[4]?.type}
                 cardType="horizontal-card"
-                image={data?.[4]?.image}
+                image={data?.[4]?.img}
                 redirectUrl={data?.[4]?.redirectUrl}
                 title={data?.[4]?.title}
+                postType={postType}
               />
 
               <SpotlightCard
                 cardDataType={data?.[5]?.type}
                 cardType="horizontal-card-2"
-                image={data?.[5]?.image}
+                image={data?.[5]?.img}
                 redirectUrl={data?.[5]?.redirectUrl}
                 title={data?.[5]?.title}
+                postType={postType}
               />
             </div>
           </div>
@@ -183,7 +209,7 @@ export function SpotlightCardLayout({ data, layoutType, playVideo }) {
   }
 }
 
-function SpotlightSection() {
+function SpotlightSection({ postType, spotLightCardData }) {
   const [selectedVideoId, setSelectedVideoId] = useState();
   const [selectedAudioPath, setSelectedAudioPath] = useState();
   const resetSelectedMedia = () => {
@@ -202,7 +228,12 @@ function SpotlightSection() {
           </div>
 
           <div className="spotlight-card-container">
-            <SpotlightCardLayout data={data} layoutType="THREE_CARD" playVideo={setSelectedVideoId} />
+            <SpotlightCardLayout
+              data={spotLightCardData}
+              layoutType="THREE_CARD"
+              playVideo={setSelectedVideoId}
+              postType={postType}
+            />
           </div>
 
           <DotsSquare className="spotlight-section-container-dotsSquare" />
@@ -227,11 +258,12 @@ SpotlightCard.propTypes = {
     "horizontal-card",
   ]).isRequired,
   title: PropTypes.string.isRequired,
-  image: PropTypes.element.isRequired,
+  image: PropTypes.object,
   cardDataType: PropTypes.string.isRequired,
   redirectUrl: PropTypes.string,
   videoId: PropTypes.string,
   playVideo: PropTypes.func,
+  postType: PropTypes.shape({ ARTICLE: PropTypes.string, FUN_FACT: PropTypes.string, VIDEO: PropTypes.string }),
 };
 
 SpotlightCardLayout.propTypes = {
@@ -240,12 +272,18 @@ SpotlightCardLayout.propTypes = {
     PropTypes.shape({
       type: PropTypes.string.isRequired,
       title: PropTypes.string.isRequired,
-      image: PropTypes.element.isRequired,
+      img: PropTypes.object,
       redirectUrl: PropTypes.string,
       videoId: PropTypes.string,
     })
   ),
+  postType: PropTypes.shape({ ARTICLE: PropTypes.string, FUN_FACT: PropTypes.string, VIDEO: PropTypes.string }),
   playVideo: PropTypes.func,
+};
+
+SpotlightSection.propTypes = {
+  postType: PropTypes.shape({ ARTICLE: PropTypes.string, FUN_FACT: PropTypes.string, VIDEO: PropTypes.string }),
+  spotLightCardData: PropTypes.arrayOf(PropTypes.object),
 };
 
 export default SpotlightSection;

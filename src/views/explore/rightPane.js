@@ -33,7 +33,7 @@ const RightPane = memo(props => {
 
   return (
     <>
-      {(filters?.viewType === exploreConstants.viewTypes.TRANSACTIONS || isInsuranceView) && (
+      {filters && (filters?.viewType === exploreConstants.viewTypes.TRANSACTIONS || isInsuranceView) && (
         <TransactionSection
           data={rightPaneData}
           state={filters.state}

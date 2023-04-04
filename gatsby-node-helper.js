@@ -11,22 +11,41 @@ import {
   convHeroBannerData,
 } from "./data/conversations";
 import funFactsData from "./data/fun-facts";
+import { heroSectionData, spotLightdata, postType } from "./data/home";
 import { reportsCardData, heroBannerData } from "./data/reports";
 
-const appendImgInCard = (imageQuery, dataArray, dataNameKey = "imageName") => {
-  const images = imageQuery.data.allFile.edges;
-  const findImage = cardName => {
-    const img = images.find(({ node }) => node.name === cardName);
-    return img.node;
+const updateDataInArray = (
+  queryData,
+  dataArray,
+  inputKeyArray = ["imageName"],
+  outputKeyArray = ["img"],
+  extractKey = "node",
+  isImage = true
+) => {
+  if (inputKeyArray.length !== outputKeyArray.length)
+    throw Error("Invalid param to updateDataInArray function -> inputKeyArray & outputKeyArray must have same length");
+  const getReqData = cardName => {
+    const node = queryData.edges.find(({ node }) => node.name === cardName);
+    const res = node && (isImage ? node[extractKey] : node.node[extractKey]);
+    return res;
   };
-  return dataArray.map((d, i) => ({ ...d, img: getImage(findImage(d[dataNameKey])) }));
+  return dataArray.map((d, i) => {
+    const temp = {};
+    for (let i = 0; i < inputKeyArray.length; i++) {
+      temp[outputKeyArray[i]] = isImage ? getImage(getReqData(d[inputKeyArray[i]])) : getReqData(d[inputKeyArray[i]]);
+    }
+    return { ...d, ...temp };
+  });
 };
 
-const getImageByName = (imageQuery, imageName) => {
-  const images = imageQuery.data.allFile.edges;
-  const img = images.find(({ node }) => node.name === imageName);
-  return getImage(img.node);
-};
+const updateDataInObj = (
+  queryData,
+  obj,
+  inputKeyArray = ["imageName"],
+  outputKeyArray = ["img"],
+  extractKey = "node",
+  isImage = true
+) => updateDataInArray(queryData, [obj], inputKeyArray, outputKeyArray, extractKey, isImage)[0];
 
 export const loadFunFactsData = async graphql => {
   const funfactImagesQuery = await graphql(
@@ -48,7 +67,7 @@ export const loadFunFactsData = async graphql => {
   if (funfactImagesQuery.errors) {
     throw funfactImagesQuery.errors;
   }
-  const CardData = appendImgInCard(funfactImagesQuery, funFactsData, "cardName");
+  const CardData = updateDataInArray(funfactImagesQuery.data.allFile, funFactsData, ["cardName"]);
   return CardData;
 };
 
@@ -72,22 +91,18 @@ export const loadConversationImages = async graphql => {
   if (convImagesQuery.errors) {
     throw convImagesQuery.errors;
   }
-  const imageData = appendImgInCard(convImagesQuery, conversationSliderData.imageData);
-  const cardsData = appendImgInCard(convImagesQuery, conversationCardsData);
-  const parallaxImg = getImageByName(convImagesQuery, convParallaxData.imageName);
-  const heroBannarImg = getImageByName(convImagesQuery, convHeroBannerData.imageName);
+  const imageData = updateDataInArray(convImagesQuery.data.allFile, conversationSliderData.imageData);
+  const cardsData = updateDataInArray(convImagesQuery.data.allFile, conversationCardsData);
+  const parallaxData = updateDataInObj(convImagesQuery.data.allFile, convParallaxData, undefined, ["parallaxImg"]);
+  const heroBannarData = updateDataInObj(convImagesQuery.data.allFile, convHeroBannerData, undefined, [
+    "heroBannarImg",
+  ]);
   return {
     imageData,
     cardsData,
     contentData: conversationSliderData.contentData,
-    parallaxData: {
-      ...convParallaxData,
-      parallaxImg,
-    },
-    heroBannarData: {
-      ...convHeroBannerData,
-      heroBannarImg,
-    },
+    parallaxData,
+    heroBannarData,
   };
 };
 
@@ -216,10 +231,65 @@ export const preprocessHTMLAst = async htmlAst => {
 };
 
 export const loadReportsData = async graphql => {
-  const reportsImagesQuery = await graphql(
+  const reportsQuery = await graphql(
+    `
+      query {
+        reportsImagesQuery: allFile(filter: { sourceInstanceName: { eq: "report-images" } }) {
+          edges {
+            node {
+              name
+              childImageSharp {
+                gatsbyImageData(placeholder: BLURRED, quality: 80)
+              }
+            }
+          }
+        }
+        reportsPdfQuery: allFile(filter: { sourceInstanceName: { eq: "report-pdfs" } }) {
+          edges {
+            node {
+              publicURL
+              name
+              extension
+            }
+          }
+        }
+      }
+    `
+  );
+  if (reportsQuery.errors) {
+    throw reportsQuery.errors;
+  }
+  const queryData = reportsQuery.data;
+  const tempCardsData = updateDataInArray(queryData.reportsImagesQuery, reportsCardData);
+  const cardsData = updateDataInArray(
+    queryData.reportsPdfQuery,
+    tempCardsData,
+    ["file1", "file2"],
+    ["link1", "link2"],
+    "publicURL",
+    false
+  );
+  const tempHeroBannarData = updateDataInObj(queryData.reportsImagesQuery, heroBannerData, undefined, [
+    "heroBannarImg",
+  ]);
+  const heroBannarData = updateDataInObj(
+    queryData.reportsPdfQuery,
+    tempHeroBannarData,
+    ["fileName"],
+    ["btnUrl"],
+    "publicURL",
+    false
+  );
+  return {
+    cardsData,
+    heroBannarData,
+  };
+};
+export const loadHomeData = async graphql => {
+  const homeImagesQuery = await graphql(
     `
       query reportsImagesQuery {
-        allFile(filter: { sourceInstanceName: { eq: "report-images" } }) {
+        allFile(filter: { sourceInstanceName: { eq: "home-images" } }) {
           edges {
             node {
               name
@@ -232,16 +302,41 @@ export const loadReportsData = async graphql => {
       }
     `
   );
-  if (reportsImagesQuery.errors) {
-    throw reportsImagesQuery.errors;
+  if (homeImagesQuery.errors) {
+    throw homeImagesQuery.errors;
   }
-  const cardsData = appendImgInCard(reportsImagesQuery, reportsCardData);
-  const heroBannarImg = getImageByName(reportsImagesQuery, heroBannerData.imageName);
+  const spotlightImagesQuery = await graphql(
+    `
+      query reportsImagesQuery {
+        allFile(filter: { sourceInstanceName: { eq: "spotlight-images" } }) {
+          edges {
+            node {
+              name
+              childImageSharp {
+                gatsbyImageData(placeholder: BLURRED, quality: 80)
+              }
+            }
+          }
+        }
+      }
+    `
+  );
+  if (spotlightImagesQuery.errors) {
+    throw spotlightImagesQuery.errors;
+  }
+  const heroSliderData = updateDataInArray(homeImagesQuery.data.allFile, heroSectionData);
+  const spotLightCardData = updateDataInArray(spotlightImagesQuery.data.allFile, spotLightdata);
   return {
-    cardsData,
-    heroBannarData: {
-      ...heroBannerData,
-      heroBannarImg,
-    },
+    heroSliderData,
+    spotLightCardData,
+    postType,
   };
+};
+export const addBcgUrlInHomeData = (homeDataObj, reportDataObj) => {
+  return homeDataObj.heroSliderData.map(obj => {
+    if (reportDataObj.heroBannarData.fileName === obj.file) {
+      obj.url = reportDataObj.heroBannarData.btnUrl;
+    }
+    return obj;
+  });
 };
