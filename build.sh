@@ -1,17 +1,26 @@
 #!/bin/bash
 
 set -e
-set -x
 
 echo "NODE_ENV:$NODE_ENV"
 echo "BUILD_ENV:$BUILD_ENV"
+
+ROSEY_KEY=`awk '/web-ci/{print $2}' /rosey/config.yml`
+OLYMPUS_CLIENT_KEY=`curl --header "Authorization: Bearer ${ROSEY_KEY}" "https://rosey.phonepe.com/configs/web-ci/pulseWebsite/nm5/raw" | awk '/olympusClientKey/{print $2}'`
+
+if [[ "$CI_ENVIRONMENT_NAME" == "production" ]]; then
+   OLYMPUS_CLIENT_SECRET_KEY=$OLYMPUS_CLIENT_KEY
+else
+    OLYMPUS_CLIENT_SECRET_KEY=$OLYMPUS_CLIENT_SECRET
+fi
 
 node -v
 yarn config set registry https://artifactory.phonepe.com/repository/npm-all
 yarn install
 APP_VERSION=$CI_PIPELINE_IID
 yarn build:ci
-node sync-assets.js
+OLYMPUS_CLIENT_SECRET_KEY=$OLYMPUS_CLIENT_SECRET_KEY node sync-assets.js
+set -x
 
 if [[ "$CI_ENVIRONMENT_NAME" == "preprod" ]]; then
     mv nginx-conf/csp_preprod.conf nginx-conf/csp.conf
