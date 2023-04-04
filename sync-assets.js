@@ -31,7 +31,8 @@ const {
   CI_COMMIT_REF_NAME,
 } = process.env;
 
-const { OLYMPUS_URL, OLYMPUS_CLIENT_ID, OLYMPUS_CLIENT_SECRET } = process.env;
+const { OLYMPUS_URL, OLYMPUS_CLIENT_ID, OLYMPUS_CLIENT_SECRET_KEY } = process.env;
+console.log("OLYMPUS_CLIENT_SECRET_KEY.length", OLYMPUS_CLIENT_SECRET_KEY.length);
 
 const cacheTTL = Number(CACHE_TTL);
 const gitBranch = formatBranch(CI_COMMIT_REF_NAME);
@@ -41,7 +42,7 @@ if (!gandalfUsername || !gandalfPassword || !docstoreURL || !gandalfURL) {
   process.exit(1);
 }
 
-if (!OLYMPUS_URL || !OLYMPUS_CLIENT_ID || !OLYMPUS_CLIENT_SECRET) {
+if (!OLYMPUS_URL || !OLYMPUS_CLIENT_ID || !OLYMPUS_CLIENT_SECRET_KEY) {
   console.log("Critical Olympus parameters not found. Exiting.");
   process.exit(1);
 }
@@ -82,11 +83,13 @@ const loginOlympus = async () => {
     headers: {
       "Content-Type": "application/x-www-form-urlencoded",
     },
-    body: `grant_type=client_credentials&client_id=${OLYMPUS_CLIENT_ID}&client_secret=${OLYMPUS_CLIENT_SECRET}`,
+    body: `grant_type=client_credentials&client_id=${OLYMPUS_CLIENT_ID}&client_secret=${OLYMPUS_CLIENT_SECRET_KEY}`,
   });
 
   if (!authResp.ok) {
     console.error("Failed to fetch olumpus token", authResp.status);
+  } else {
+    console.log("LOGGED IN USING OLYMPUS");
   }
   const { access_token } = await authResp.json();
   return { token: `O-Bearer ${access_token}` };
@@ -216,7 +219,7 @@ const getHeadersByType = (type, cacheAge) => {
 const uploadFilesBatched = limitConcurrency(uploadFile, 20);
 
 const syncAssets = async () => {
-  const loginClient = buildEnv === "production" ? loginGandalf : loginOlympus;
+  const loginClient = loginOlympus;
   const authResp = await loginClient();
   const bearerToken = authResp.token;
 
