@@ -72,7 +72,7 @@ Card.propTypes = {
   title: PropTypes.string.isRequired,
   img: PropTypes.object,
   description: PropTypes.string.isRequired,
-  link1: PropTypes.string.isRequired,
+  link1: PropTypes.string,
   link2: PropTypes.string,
   btnText1: PropTypes.string.isRequired,
   btnText2: PropTypes.string,

@@ -1,6 +1,6 @@
 import React, { useCallback, useState } from "react";
 
-import { withPrefix } from "gatsby";
+import { withAssetPrefix, withPrefix } from "gatsby";
 import PropTypes from "prop-types";
 
 import LinkComponent from "components/LinkComponent";
@@ -40,12 +40,12 @@ const links = [
   },
 ];
 
-function Dropdown({ items }) {
+function Dropdown({ items, prefetch }) {
   return (
     <div className="dropdown">
       {items.map(({ text, url, color }, index) => (
         <div className="dropdown-item" key={index}>
-          <LinkComponent key={url} style={{ color }} url={url} trackingPrefix="HEADER">
+          <LinkComponent key={url} style={{ color }} url={url} trackingPrefix="HEADER" prefetch={prefetch}>
             {text}
           </LinkComponent>
         </div>
@@ -54,7 +54,7 @@ function Dropdown({ items }) {
   );
 }
 
-function Header({ navLikTheme, showMobileHeader, hideHeaderNavLink }) {
+function Header({ navLikTheme, showMobileHeader, prefetch }) {
   const [showDropdown, setShowDropdown] = useState(false);
   const trackingPrefix = "HEADER";
   if (typeof document !== "undefined") {
@@ -86,43 +86,46 @@ function Header({ navLikTheme, showMobileHeader, hideHeaderNavLink }) {
   return (
     <nav className={`header ${showMobileHeader ? "" : "hideMobileHeader"}`}>
       <div className="left-pane">
-        <LinkComponent className="home" url="/" trackingPrefix={trackingPrefix}>
-          <img alt="PhonePe" className="logo_phonepe" height={30} src={Phonepe_Logo} />
+        <LinkComponent className="home" url="/" trackingPrefix={trackingPrefix} prefetch={prefetch}>
+          <img alt="PhonePe" className="logo_phonepe" height={30} width={110} src={Phonepe_Logo} />
 
-          <img alt="Pulse" className="pulse_gif" height={30} src={withPrefix("/pulse.gif")} />
+          <img
+            alt="Pulse"
+            className="pulse_gif"
+            height={30}
+            width={57}
+            src={withAssetPrefix("/pulse_header_logo.gif")}
+          />
 
           <span className="divider-vert" />
 
           <span className="beat">THE BEAT OF PROGRESS</span>
         </LinkComponent>
       </div>
+      <div className="right-pane">
+        <LinkComponent className="home" url={appRoutes.HOME} trackingPrefix={trackingPrefix} prefetch={prefetch}>
+          <img alt="PhonePe" className="logo" height={30} src={Logo} />
+        </LinkComponent>
 
-      {!hideHeaderNavLink && (
-        <div className="right-pane">
-          <LinkComponent className="home" url={appRoutes.HOME} trackingPrefix={trackingPrefix}>
-            <img alt="PhonePe" className="logo" height={30} src={Logo} />
-          </LinkComponent>
-
-          {links.map(({ id, text, url, external = false, subNav }, index) => (
-            <span
-              className={`navLinks__item navLinks__${text.replace(/ /, "_")} ${
-                isActive(id, url, subNav) ? "active" : ""
-              } ${subNav?.length ? "navLinks__withsubnav" : ""}`}
-              key={id}
-              {...(subNav?.length ? { onMouseOver: handleHover } : {})}
-            >
-              <LinkComponent url={url} trackingPrefix={trackingPrefix}>
-                {text}
-              </LinkComponent>
-              {subNav ? (
-                <div className={`subnav-dropdown ${showDropdown ? "visible" : "hidden"}`} onClick={handleSubnavClick}>
-                  <Dropdown items={subNav} />
-                </div>
-              ) : null}
-            </span>
-          ))}
-        </div>
-      )}
+        {links.map(({ id, text, url, external = false, subNav }, index) => (
+          <span
+            className={`navLinks__item navLinks__${text.replace(/ /, "_")} ${
+              isActive(id, url, subNav) ? "active" : ""
+            } ${subNav?.length ? "navLinks__withsubnav" : ""}`}
+            key={id}
+            {...(subNav?.length ? { onMouseOver: handleHover } : {})}
+          >
+            <LinkComponent url={url} trackingPrefix={trackingPrefix} prefetch={prefetch}>
+              {text}
+            </LinkComponent>
+            {subNav ? (
+              <div className={`subnav-dropdown ${showDropdown ? "visible" : "hidden"}`} onClick={handleSubnavClick}>
+                <Dropdown items={subNav} prefetch={prefetch} />
+              </div>
+            ) : null}
+          </span>
+        ))}
+      </div>
     </nav>
   );
 }
@@ -135,12 +138,13 @@ Dropdown.propTypes = {
       color: PropTypes.string.isRequired,
     })
   ).isRequired,
+  prefetch: PropTypes.bool,
 };
 
 Header.propTypes = {
   navLikTheme: PropTypes.string,
   showMobileHeader: PropTypes.bool,
-  hideHeaderNavLink: PropTypes.bool,
+  prefetch: PropTypes.bool,
 };
 
 export default Header;

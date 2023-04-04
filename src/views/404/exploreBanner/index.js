@@ -3,7 +3,6 @@ import React from "react";
 import { StaticImage } from "gatsby-plugin-image";
 
 import Button from "components/Button";
-import appRoutes from "constants/appRoutes";
 import rightArrow from "images/common/rightArrow.svg";
 
 import "./index.css";
@@ -29,7 +28,7 @@ function BannerSectionForExplore() {
             className="exploreBtn"
             text="Explore Now"
             textColor="#210d38"
-            url={appRoutes.EXPLORE_FULL}
+            url={process.env.GATSBY_EXPLORE_FULL_PATH}
             bgColor="#e9d6ff"
             trailingIcon={rightArrow}
             wrapperClass="exploreBtnWrapper"

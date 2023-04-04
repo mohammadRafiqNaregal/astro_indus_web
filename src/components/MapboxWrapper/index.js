@@ -79,6 +79,7 @@ const MapComponent = memo(props => {
     setFunfactSlideClicked,
     setShowFunfactSlider,
     isInsuranceView,
+    setMapLoading,
   } = parentProps;
 
   const colorRange = exploreConstants.colorRange[viewType];
@@ -298,6 +299,9 @@ const MapComponent = memo(props => {
         onClick={handleClick}
         onHover={handleHover}
         style={deckStyles}
+        onLoad={() => {
+          setMapLoading(false);
+        }}
       />
 
       <BottomLeftActionBar
@@ -393,6 +397,7 @@ MapComponent.propTypes = {
     setFunfactSlideClicked: PropTypes.func,
     setShowFunfactSlider: PropTypes.func,
     isInsuranceView: PropTypes.bool,
+    setMapLoading: PropTypes.func,
   }).isRequired,
   handleHover: PropTypes.func.isRequired,
 };

@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 
+import { withAssetPrefix } from "gatsby";
 import PropTypes from "prop-types";
 
 import MapComponent from "components/MapboxWrapper";
@@ -18,6 +19,18 @@ import RightPane from "pageComponents/explore/rightPane";
 import "./index.css";
 
 const showLocationFilters = CommonService.isWindow;
+
+const getGeoJsons = (setAllDistrictsGeoJson, setAllStatesGeoJson, setGeoJsonLoading) => {
+  fetch(withAssetPrefix("/map/district_with_parent_geo_min.json"))
+    .then(res => res.json())
+    .then(data => setAllDistrictsGeoJson(data));
+  fetch(withAssetPrefix("/map/geojson_states_min.json"))
+    .then(res => res.json())
+    .then(data => {
+      setAllStatesGeoJson(data);
+      setGeoJsonLoading(false);
+    });
+};
 
 const getEndpoints = (filters, isInsuranceView = false) => {
   let rightPane, topEntity, mapCount, allStatesCount, allDistrictsCount;
@@ -100,6 +113,16 @@ function ExploreComponent(props) {
   const [showFunfactSlider, setShowFunfactSlider] = useState(false);
   const [isSummaryVisible, setIsSummaryVisible] = useState(false);
   const [funfactSlideClicked, setFunfactSlideClicked] = useState(false);
+  const [allDistrictsGeoJson, setAllDistrictsGeoJson] = useState(null);
+  const [allStatesGeoJson, setAllStatesGeoJson] = useState(null);
+  const [geoJsonLoading, setGeoJsonLoading] = useState(false);
+  const [mapLoading, setMapLoading] = useState(false);
+
+  useEffect(() => {
+    setGeoJsonLoading(true);
+    getGeoJsons(setAllDistrictsGeoJson, setAllStatesGeoJson, setGeoJsonLoading);
+    setMapLoading(true);
+  }, []);
   const isInsuranceView = pageContext.isInsuranceView;
   const setLoadingWrap = useCallback(t => {
     if (CommonService.isiOS15) {
@@ -111,16 +134,18 @@ function ExploreComponent(props) {
     setLoadingWrap(false);
   }, []);
 
-  const obj = parseUrl(
-    props["*"],
-    {
-      yearsQuarters: pageContext.initData,
-      states: pageContext.allStatesGeoJson,
-      viewTypes: exploreConstants.viewTypes,
-    },
-    skipValidation.current,
-    isInsuranceView
-  );
+  const obj = allStatesGeoJson
+    ? parseUrl(
+        props["*"],
+        {
+          yearsQuarters: pageContext.initData,
+          states: allStatesGeoJson,
+          viewTypes: exploreConstants.viewTypes,
+        },
+        skipValidation.current,
+        isInsuranceView
+      )
+    : null;
 
   const isMobile = CommonService.isMobile;
   const [isLandscapeOrientation, setLandscapeOrientation] = useState(CommonService.isLandscapeOrientation(isMobile));
@@ -141,7 +166,7 @@ function ExploreComponent(props) {
       skipValidation.current = true;
     }
 
-    if (!obj.error) {
+    if (obj && !obj.error) {
       filters = obj.filters;
       endpoints = obj.endpoints;
       filtersForApi = obj.filtersForApi;
@@ -255,38 +280,51 @@ function ExploreComponent(props) {
         <div className="exploreComponents">
           <div className="exploreComponents__map">
             {CommonService.isWindow ? (
-              <MapComponent
-                allDistrictsGeoJson={pageContext.allDistrictsGeoJson}
-                allStatesGeoJson={pageContext.allStatesGeoJson}
-                backToCountry={backToCountry}
-                data={endpoints.mapCount}
-                disableLoading={disableLoading}
-                getRegionInfo={getRegionInfo}
-                loading={loading}
-                onRegionClick={handleRegionClick}
-                processedMapData={processedMapData}
-                quarter={filters.quarter}
-                regionName={filters.district || filters.state}
-                setIsSummaryVisible={setIsSummaryVisible}
-                showFunfactSlider={showFunfactSlider}
-                viewType={filters.viewType}
-                funfactSlideClicked={funfactSlideClicked}
-                isSummaryVisible={isSummaryVisible}
-                setFunfactSlideClicked={setFunfactSlideClicked}
-                setShowFunfactSlider={setShowFunfactSlider}
-                isInsuranceView={isInsuranceView}
-              />
-            ) : null}
-
-            {showLocationFilters ? (
-              <FilterSection
-                backToCountry={backToCountry}
-                filters={filters}
-                meta={pageContext?.initData}
-                onQuarterChange={onQuarterChange}
-                onViewTypeChange={onViewTypeChange}
-                isInsuranceView={isInsuranceView}
-              />
+              geoJsonLoading || !allStatesGeoJson ? (
+                <div className="exploreComponents-placeholder">
+                  <div className="exploreComponents-placeholder-loader"></div>
+                </div>
+              ) : (
+                <>
+                  {mapLoading && (
+                    <div className="exploreComponents-placeholder">
+                      <div className="exploreComponents-placeholder-loader"></div>
+                    </div>
+                  )}
+                  <MapComponent
+                    allDistrictsGeoJson={allDistrictsGeoJson}
+                    allStatesGeoJson={allStatesGeoJson}
+                    backToCountry={backToCountry}
+                    data={endpoints.mapCount}
+                    disableLoading={disableLoading}
+                    getRegionInfo={getRegionInfo}
+                    loading={loading}
+                    onRegionClick={handleRegionClick}
+                    processedMapData={processedMapData}
+                    quarter={filters.quarter}
+                    regionName={filters.district || filters.state}
+                    setIsSummaryVisible={setIsSummaryVisible}
+                    showFunfactSlider={showFunfactSlider}
+                    viewType={filters.viewType}
+                    funfactSlideClicked={funfactSlideClicked}
+                    isSummaryVisible={isSummaryVisible}
+                    setFunfactSlideClicked={setFunfactSlideClicked}
+                    setShowFunfactSlider={setShowFunfactSlider}
+                    isInsuranceView={isInsuranceView}
+                    setMapLoading={setMapLoading}
+                  />
+                  {showLocationFilters ? (
+                    <FilterSection
+                      backToCountry={backToCountry}
+                      filters={filters}
+                      meta={pageContext?.initData}
+                      onQuarterChange={onQuarterChange}
+                      onViewTypeChange={onViewTypeChange}
+                      isInsuranceView={isInsuranceView}
+                    />
+                  ) : null}
+                </>
+              )
             ) : null}
           </div>
 

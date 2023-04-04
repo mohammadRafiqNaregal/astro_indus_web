@@ -24,5 +24,5 @@ RUN touch /var/log/nginx/access.log /var/log/nginx/error.log
 RUN rm /etc/nginx/sites-available/default && rm /etc/nginx/sites-enabled/default \
     && ln -s /etc/nginx/sites-available/phonepe.conf /etc/nginx/sites-enabled/phonepe.conf
 
-CMD telegraf & \
+CMD telegraf & \ 
     nginx -g "daemon off;"

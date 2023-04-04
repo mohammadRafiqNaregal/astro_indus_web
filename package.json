@@ -1,6 +1,6 @@
 {
   "name": "phonepe-pulse-website",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "private": true,
   "description": "phonepe-pulse-website",
   "author": "Gyanender Singh",
@@ -25,6 +25,7 @@
     "@babel/plugin-transform-runtime": "^7.19.6",
     "@babel/preset-env": "^7.20.2",
     "@babel/preset-react": "^7.18.6",
+    "@reach/router": "^1.3.4",
     "axios": "^1.1.3",
     "babel-plugin-transform-decorators-legacy": "^1.3.5",
     "css-to-react-native": "^3.0.0",
@@ -70,6 +71,7 @@
     "eslint-import-resolver-alias": "^1.1.2",
     "eslint-plugin-import": "^2.26.0",
     "eslint-plugin-react": "^7.31.11",
+    "gatsby-plugin-webpack-bundle-analyser-v2": "^1.1.30",
     "husky": "^8.0.1",
     "lint-staged": "^13.0.3",
     "prettier": "^2.7.1",
