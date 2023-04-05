@@ -1,5 +1,6 @@
 import React from "react";
 
+import { withAssetPrefix } from "gatsby";
 import { GatsbyImage } from "gatsby-plugin-image";
 import PropTypes from "prop-types";
 
@@ -26,7 +27,7 @@ export function Card({ title, img, description, link1, link2, btnText1, btnText2
               leadingIcon={downloadIcon}
               target="_blank"
               text={btnText1}
-              url={link1}
+              url={withAssetPrefix(link1)}
               wrapperClass="cta-section-btn"
               trackingId={`${title}:${btnText1}`}
             />
@@ -36,7 +37,7 @@ export function Card({ title, img, description, link1, link2, btnText1, btnText2
                 leadingIcon={downloadIcon}
                 target="_blank"
                 text={btnText2}
-                url={link2}
+                url={withAssetPrefix(link2)}
                 wrapperClass="cta-section-btn"
                 trackingId={`${title}:${btnText2}`}
               />
