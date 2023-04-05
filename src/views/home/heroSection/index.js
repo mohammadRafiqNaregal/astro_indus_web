@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 
+import { withAssetPrefix } from "gatsby";
 import { GatsbyImage } from "gatsby-plugin-image";
 import { PropTypes } from "prop-types";
 import Slider from "react-slick";
@@ -84,12 +85,13 @@ function HeroSection({ heroSliderData, quarterlyUpdateData }) {
                     {/* <Button text={obj.buttonText} url={obj.url} /> */}
                     <Button
                       text={obj.buttonText}
-                      url={obj.url}
+                      url={obj.type === "REPORT" ? withAssetPrefix(obj.url) : obj.url}
                       wrapperClass="top-section-slide-content-btn"
                       textColor="#210d38"
                       bgColor="#e9d6ff"
                       trailingIcon={rightArrow}
                       trackingPrefix="HERO"
+                      external={obj.type === "REPORT"}
                     />
                   </div>
                 </div>

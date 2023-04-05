@@ -9,9 +9,11 @@ export const heroSectionData = [
     buttonText: "Explore Now",
     url: appRoutes.EXPLORE_INSURANCE_FULL,
     imageName: "insurance_thumbnail",
+    type: "EXPLORE",
   },
   {
     bannerName: "transectionBanner",
+    type: "EXPLORE",
   },
   {
     heading: "PhonePe Pulse Conversations",
@@ -19,6 +21,7 @@ export const heroSectionData = [
     buttonText: "View All",
     url: appRoutes.CONVERSATIONS,
     imageName: "decoding-bcg-report",
+    type: "CONVERSATION",
   },
   {
     heading: "Digital Payments in India: A US$10 Tn Opportunity!",
@@ -26,6 +29,7 @@ export const heroSectionData = [
     buttonText: "Download the report now",
     file: `PhonePe_Pulse_BCG_report`,
     imageName: "bcg-report",
+    type: "REPORT",
   },
 ];
 
