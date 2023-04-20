@@ -27,6 +27,7 @@ function Button({
       className={`button-wrapper  ${wrapperClass || ""}`}
       trackingId={trackingId}
       trackingPrefix={trackingPrefix}
+      external={external}
     >
       <button className={`cta-button ${className || ""}`} style={style} {...(onClick && { onClick })}>
         {leadingIcon ? <img alt="leading icon" className="leading-icon" src={leadingIcon} /> : null}

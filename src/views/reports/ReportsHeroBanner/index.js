@@ -1,5 +1,6 @@
 import React from "react";
 
+import { withAssetPrefix } from "gatsby";
 import { GatsbyImage } from "gatsby-plugin-image";
 import PropTypes from "prop-types";
 
@@ -14,6 +15,7 @@ const ReportsHeroBanner = ({ heroBannarData }) => {
       <DotsSquare className="reports-hero-section-dotsSquare" />
       <HeroBanner
         {...heroBannarData}
+        btnUrl={withAssetPrefix(heroBannarData.btnUrl)}
         btnLeadingIcon={downloadIcon}
         image={<GatsbyImage alt="" image={heroBannarData.heroBannarImg} layout="constrained" placeholder="blurred" />}
         trackingId={`${heroBannarData?.textHeading}`}

@@ -5,7 +5,6 @@ import PropTypes from "prop-types";
 import "./month-picker.css";
 
 import Global from "helpers/constants/global";
-import { exploreConstants } from "helpers/explore/constants";
 
 export const monthsMap = {
   jan: 0,
@@ -81,7 +80,7 @@ const MonthPickerComponent = memo(props => {
 
   const { viewType = "" } = filters;
 
-  const viewTypeMap = exploreConstants?.viewTypesTextMap[viewType]?.toLowerCase();
+  const viewTypeMap = `${viewType}s`.toLowerCase();
 
   const availableYears = meta && meta[viewTypeMap];
 

@@ -1,5 +1,8 @@
 import React, { useEffect, useRef, useState } from "react";
 
+import { withAssetPrefix } from "gatsby";
+import { GatsbyImage } from "gatsby-plugin-image";
+import { PropTypes } from "prop-types";
 import Slider from "react-slick";
 
 import Button from "components/Button";
@@ -7,7 +10,6 @@ import DotsSquare from "components/DotsSquare";
 import CommonService from "helpers/common.service";
 import rightArrow from "images/common/rightArrow.svg";
 
-import { data } from "./data";
 import TransectionCountBanner from "../transectionCountBanner";
 
 import "slick-carousel/slick/slick-theme.css";
@@ -16,9 +18,9 @@ import "./index.css";
 
 const AUTOPLAY_TIME = 12000;
 const BANNER_MAP = {
-  transectionBanner: key => <TransectionCountBanner key={key} />,
+  transectionBanner: prop => <TransectionCountBanner {...prop} />,
 };
-function HeroSection() {
+function HeroSection({ heroSliderData, quarterlyUpdateData }) {
   const [timeoutId, setTimeoutId] = useState(null);
   const [activeSlide, setActiveSlide] = useState(0);
   const sliderRef = useRef(null);
@@ -38,7 +40,7 @@ function HeroSection() {
   };
 
   useEffect(() => {
-    if (activeSlide < data.length) {
+    if (activeSlide < heroSliderData.length) {
       const id = setTimeout(() => {
         sliderRef.current?.slickGoTo(activeSlide + 1);
       }, [AUTOPLAY_TIME]);
@@ -50,15 +52,32 @@ function HeroSection() {
     <section className="home-hero-section">
       <div className="home-hero-section-slider-container">
         <Slider {...settings}>
-          {data.map((obj, index) => {
+          {heroSliderData.map((obj, index) => {
             return obj.bannerName ? (
-              BANNER_MAP[obj.bannerName](index)
+              BANNER_MAP[obj.bannerName]({ key: index, quarterlyUpdateData })
             ) : (
               <div key={index}>
                 <div className="top-section-slide">
-                  <div className="top-section-slide-thumbnail">{obj.image}</div>
+                  <div className="top-section-slide-thumbnail">
+                    <GatsbyImage
+                      alt=""
+                      className="slide-thumbnail-image"
+                      image={obj.img}
+                      layout="cover"
+                      placeholder="blurred"
+                      objectFit="contain"
+                    />
+                  </div>
 
                   <div className="top-section-slide-content">
+                    {obj.title && (
+                      <h2
+                        className="top-section-slide-content-heading"
+                        style={obj.titleColor ? { color: obj.titleColor, marginBottom: 0 } : { marginBottom: 0 }}
+                      >
+                        {obj.title}
+                      </h2>
+                    )}
                     <h2 className="top-section-slide-content-heading">{obj.heading}</h2>
 
                     <p className="top-section-slide-content-text">{obj.text}</p>
@@ -66,12 +85,13 @@ function HeroSection() {
                     {/* <Button text={obj.buttonText} url={obj.url} /> */}
                     <Button
                       text={obj.buttonText}
-                      url={obj.url}
+                      url={obj.type === "REPORT" ? withAssetPrefix(obj.url) : obj.url}
                       wrapperClass="top-section-slide-content-btn"
                       textColor="#210d38"
                       bgColor="#e9d6ff"
                       trailingIcon={rightArrow}
                       trackingPrefix="HERO"
+                      external={obj.type === "REPORT"}
                     />
                   </div>
                 </div>
@@ -85,5 +105,10 @@ function HeroSection() {
     </section>
   );
 }
+
+HeroSection.propTypes = {
+  heroSliderData: PropTypes.arrayOf(PropTypes.object),
+  quarterlyUpdateData: PropTypes.object,
+};
 
 export default HeroSection;

@@ -17,6 +17,7 @@ function ParallaxBackground({ image, title, heading, btnText, btnUrl, titleColor
         parallax.style.transform = "translateY(" + coords + "px)";
       };
       window.addEventListener("scroll", parallaxEffect);
+      parallaxEffect();
       return () => window.removeEventListener("scroll", parallaxEffect);
     }
   }, []);

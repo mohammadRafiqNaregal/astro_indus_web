@@ -8,9 +8,9 @@ import { exploreConstants } from "helpers/explore/constants";
 import "./hover-summary.css";
 
 const Summary = memo(props => {
-  const { quarter, viewType } = props || {};
+  const { quarter, viewType, isInsuranceView } = props || {};
 
-  const getTransactionList = useCallback(props => {
+  const getTransactionList = useCallback((props, isInsuranceView) => {
     const { count: ppTransactionCount = 0, amount: totalTransactionValue = 0, name, regionName } = props.hoverInfo;
 
     const averageTransactionValue = ppTransactionCount ? totalTransactionValue / ppTransactionCount : 0;
@@ -21,15 +21,15 @@ const Summary = memo(props => {
         value: name.replace("district", ""),
       },
       {
-        label: "All transactions",
+        label: isInsuranceView ? "Insurance Policies (Nos.)" : "All transactions",
         value: localeString(ppTransactionCount),
       },
       {
-        label: "Total payment value",
+        label: isInsuranceView ? "Total premium value" : "Total payment value",
         value: `₹${abbreviateNumber(totalTransactionValue, false, 0, false)}`,
       },
       {
-        label: "Avg. transaction value",
+        label: isInsuranceView ? "Avg. premium value" : "Avg. transaction value",
         value: `₹${localeString(averageTransactionValue, 0)}`,
       },
     ];
@@ -63,7 +63,10 @@ const Summary = memo(props => {
 
   if (!props.hoverInfo) return <></>;
 
-  const list = viewType === exploreConstants.viewTypes.TRANSACTIONS ? getTransactionList(props) : getUsersList(props);
+  const list =
+    viewType === exploreConstants.viewTypes.TRANSACTIONS || isInsuranceView
+      ? getTransactionList(props, isInsuranceView)
+      : getUsersList(props);
 
   return (
     <div className={`hover-summary-container ${isUsers ? "users" : ""}`} id="hoverInfo">
@@ -93,6 +96,7 @@ Summary.propTypes = {
     registeredUsers: PropTypes.number,
     appOpens: PropTypes.number,
   }).isRequired,
+  isInsuranceView: PropTypes.bool,
 };
 
 export default Summary;

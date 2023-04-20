@@ -1,6 +1,7 @@
 import React from "react";
 
-import { Link } from "gatsby";
+import { Link as ReachRouterLink } from "@reach/router";
+import { Link, withPrefix } from "gatsby";
 import PropTypes from "prop-types";
 
 import { sendCustomEvent } from "helpers/garfield";
@@ -20,7 +21,7 @@ const isUrlAbsolute = url =>
     ? true
     : false;
 
-const LinkComponent = ({ children, url, trackingId, trackingPrefix, onClick, ...rest }) => {
+const LinkComponent = ({ children, url, trackingId, trackingPrefix, onClick, external, prefetch = true, ...rest }) => {
   const handleOnClick = e => {
     if (!window) return;
 
@@ -43,14 +44,18 @@ const LinkComponent = ({ children, url, trackingId, trackingPrefix, onClick, ...
   };
 
   return url ? (
-    isUrlAbsolute(url) ? (
+    external || isUrlAbsolute(url) ? (
       <a href={url} rel="noreferrer" target="_blank" {...rest} onClick={handleOnClick}>
         {children}
       </a>
-    ) : (
+    ) : prefetch ? (
       <Link to={url} {...rest} onClick={handleOnClick}>
         {children}
       </Link>
+    ) : (
+      <ReachRouterLink to={withPrefix(url)} {...rest} onClick={handleOnClick}>
+        {children}
+      </ReachRouterLink>
     )
   ) : (
     <span {...rest} onClick={handleOnClick}>
@@ -65,6 +70,8 @@ LinkComponent.propTypes = {
   trackingId: PropTypes.string,
   trackingPrefix: PropTypes.string,
   onClick: PropTypes.func,
+  external: PropTypes.bool,
+  prefetch: PropTypes.bool,
 };
 
 export default LinkComponent;

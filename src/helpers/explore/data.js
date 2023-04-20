@@ -104,12 +104,21 @@ const processedUsersData = (filters, data) => {
   return data;
 };
 
+const getInsuranceData = data => {
+  const obj = data?.transactionData?.[0]?.paymentInstruments?.[0] || {};
+  obj.avg = obj.amount / obj.count;
+  return obj;
+};
+
 const processRightPaneData = filters => response => {
   if (filters.viewType === exploreConstants.viewTypes.TRANSACTIONS) {
     return processedTransactionData(filters, response.data);
   }
   if (filters.viewType === exploreConstants.viewTypes.USERS) {
     return processedUsersData(filters, response.data);
+  }
+  if (filters.viewType === exploreConstants.viewTypes.INSURANCE) {
+    return getInsuranceData(response.data);
   }
 };
 
@@ -169,7 +178,10 @@ const processedTopEntity = filters => topEntity => {
   const { viewType } = filters;
   const { data } = topEntity;
 
-  if (viewType === exploreConstants.viewTypes.TRANSACTIONS) {
+  if (
+    viewType === exploreConstants.viewTypes.TRANSACTIONS ||
+    filters.viewType === exploreConstants.viewTypes.INSURANCE
+  ) {
     return processedTransactionEntity(filters, data);
   }
   if (viewType === exploreConstants.viewTypes.USERS) {

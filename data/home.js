@@ -1,0 +1,57 @@
+import appRoutes from "../src/helpers/constants/appRoutes";
+
+export const heroSectionData = [
+  {
+    title: "Insurance",
+    titleColor: "#c98bdb",
+    heading: "in India",
+    text: `Discover the latest trends & data-driven insights from the Indian insurance market`,
+    buttonText: "Explore Now",
+    url: appRoutes.EXPLORE_INSURANCE_FULL,
+    imageName: "insurance_thumbnail",
+    type: "EXPLORE",
+  },
+  {
+    bannerName: "transectionBanner",
+    type: "EXPLORE",
+  },
+  {
+    heading: "PhonePe Pulse Conversations",
+    text: `Watch in-depth conversations with experts highlighting the industry's beat of progress!`,
+    buttonText: "View All",
+    url: appRoutes.CONVERSATIONS,
+    imageName: "decoding-bcg-report",
+    type: "CONVERSATION",
+  },
+  {
+    heading: "Digital Payments in India: A US$10 Tn Opportunity!",
+    text: `Check out the new PhonePe Pulse - BCG report on what the future holds for digital payments in India.`,
+    buttonText: "Download the report now",
+    file: `PhonePe_Pulse_BCG_report`,
+    imageName: "bcg-report",
+    type: "REPORT",
+  },
+];
+
+export const postType = { ARTICLE: "ARTICLE", FUN_FACT: "FUN_FACT", VIDEO: "VIDEO" };
+
+export const spotLightdata = [
+  {
+    type: postType.VIDEO,
+    title: "Why we created Pulse?",
+    imageName: "spotlight_1",
+    videoId: "c_1H6vivsiA",
+  },
+  {
+    type: postType.ARTICLE,
+    title: "India is steadily progressing towards the vision of becoming a cashless economy",
+    imageName: "spotlight_4",
+    redirectUrl: `${appRoutes.ARTICLES}changing_landscape_of_financial_services_india/`,
+  },
+  {
+    type: postType.ARTICLE,
+    title: "PhonePe has been built for a billion-population scale from day one",
+    imageName: "spotlight_2",
+    redirectUrl: `${appRoutes.ARTICLES}evolution_and_future_of_india_digital_payment/`,
+  },
+];
