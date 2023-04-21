@@ -12,8 +12,8 @@ sonar-scanner:
   <<: *default_tag
   stage: quality
   script:
-    - npm install -g sonarqube-scanner
-    - npm run sonar
+    - yarn
+    - yarn sonar
   rules:
     - when: manual
 
