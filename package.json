@@ -18,7 +18,8 @@
     "serve": "gatsby serve",
     "clean": "gatsby clean",
     "format": "prettier --write \"**/*.{js,jsx,json,css,md}\"",
-    "lint:js": "eslint \"src/**/*.js\" --fix"
+    "lint:js": "eslint \"src/**/*.js\" --fix",
+    "sonar": "node sonar.js"
   },
   "dependencies": {
     "@babel/eslint-parser": "^7.19.1",
@@ -63,7 +64,8 @@
     "react-helmet": "^6.1.0",
     "react-slick": "^0.29.0",
     "react-swipeable-views": "^0.14.0",
-    "slick-carousel": "^1.8.1"
+    "slick-carousel": "^1.8.1",
+    "sonarqube-scanner": "^3.0.1"
   },
   "devDependencies": {
     "eslint": "^8.24.0",
