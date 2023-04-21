@@ -17,4 +17,6 @@ module.exports = {
   setupFiles: [`<rootDir>/loadershim.js`],
   setupFilesAfterEnv: ["<rootDir>/setup-test-env.js"],
   testEnvironment: `jsdom`,
+  collectCoverage: true,
+  testResultsProcessor: "jest-sonar-reporter",
 };

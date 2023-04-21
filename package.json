@@ -20,7 +20,7 @@
     "format": "prettier --write \"**/*.{js,jsx,json,css,md}\"",
     "lint:js": "eslint \"src/**/*.js\" --fix",
     "test": "jest --coverage",
-    "sonar": "node sonar.js"
+    "sonar": "yarn run test && node sonar.js"
   },
   "dependencies": {
     "@babel/eslint-parser": "^7.19.1",
@@ -48,6 +48,7 @@
     "gatsby-source-filesystem": "^4.24.0",
     "gatsby-transformer-remark": "^5.25.0",
     "gatsby-transformer-sharp": "^4.24.0",
+    "jest-sonar-reporter": "^2.0.0",
     "klaw": "^4.0.1",
     "node-fetch": "2",
     "postcss": "^8.4.17",
