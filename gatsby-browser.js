@@ -89,5 +89,9 @@ export const onRouteUpdate = ({ location, prevLocation }) => {
 };
 
 export const wrapPageElement = ({ element, props }) => {
-  return <Layout {...props}>{element}</Layout>;
+  return (
+    <Layout {...props} pathPrefix={PATH_PREFIX}>
+      {element}
+    </Layout>
+  );
 };

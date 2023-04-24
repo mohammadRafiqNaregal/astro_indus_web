@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 
 import { StaticImage } from "gatsby-plugin-image";
 import { PropTypes } from "prop-types";
@@ -12,13 +12,16 @@ import CommonService from "src/helpers/common.service";
 
 const TransectionCountBanner = ({ quarterlyUpdateData }) => {
   const bannerFormattedNumber = localeString(quarterlyUpdateData.count);
-  const isMobile = CommonService.isMobile;
+  const [isMobile, setIsMobile] = useState(true);
+  useEffect(() => {
+    setIsMobile(CommonService.isMobile);
+  }, [CommonService.isWindow]);
 
   return (
     <div className="transection_count_section">
       <div className="homeComponents__transactiondetails">
         <div className="homeComponents__transactiondetails__transactionvideo">
-          {typeof window === "undefined" || isMobile ? (
+          {isMobile ? (
             <StaticImage
               className="homeComponents__transactiondetails__img"
               objectFit="contain"
