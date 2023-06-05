@@ -13,6 +13,7 @@ sonar-scanner:
   stage: quality
   script:
     - yarn
+    - yarn add -g jest
     - yarn sonar
   rules:
     - when: manual
