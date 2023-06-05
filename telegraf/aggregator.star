@@ -25,6 +25,16 @@ state = {}
 #   }
 # }
 
+def extract_l1(path):
+    """
+    Return the l1 folder for a given url path, examples
+    /index.html => /
+    /a/index.html => /a
+    """
+    if path == '/' or path == '/index.html':
+        return '/'
+    return '/' + path.split('/')[1]
+
 def add(metric):
     """
     The Starlark code should contain a function called add that takes a metric as argument.
@@ -51,6 +61,7 @@ def add(metric):
         return
 
     aggregate = metrics.get(name)
+    agg_urls = metrics.get("agg_urls")
     
     if aggregate == None:
         aggregate = {
@@ -58,9 +69,18 @@ def add(metric):
             "tags": tags,
             "fields": {},
         }
+    if agg_urls == None:
+        agg_urls = {
+            "name": "agg_urls",
+            "tags": tags,
+            "fields": {},
+        }
     if metrics_type == "nginx_logs":
         request_type = fields["request_type"]
+        request_path = fields["request_path"]
         response_code = fields["response_code"]
+        response_time = fields["response_time"]
+        response_size = fields["response_size"]
         if request_type != None:
             if request_type in aggregate["fields"]:
                 aggregate["fields"][request_type] += 1
@@ -78,7 +98,20 @@ def add(metric):
                 aggregate["fields"]["total"] += 1
             else:
                 aggregate["fields"]["total"] = 1
+            if "response_time" in aggregate["fields"]:
+                aggregate["fields"]["response_time"] += float(response_time)
+            else:
+                aggregate["fields"]["response_time"] = float(response_time)
+            if "response_size" in aggregate["fields"]:
+                aggregate["fields"]["response_size"] += float(response_size)
+            else:
+                aggregate["fields"]["response_size"] = float(response_size)
+            if request_path in agg_urls["fields"]:
+                agg_urls["fields"][request_path] += 1
+            else:
+                agg_urls["fields"][request_path] = 1
         metrics[name] = aggregate
+        metrics["agg_urls"] = agg_urls
 
 def push():
     """
@@ -100,7 +133,19 @@ def push():
         metric = metrics[name]
         tags = metric["tags"]
         metrics_type = tags["metrics_type"]
-        if metrics_type == "nginx_logs":
+        if name == "agg_urls":
+            for k, v in metric["fields"].items():
+                req_path_root = extract_l1(k)
+                if k[-1] == '/':
+                    k += 'index.html'
+                fields = {
+                    "count": v
+                }
+                tags["endpoint"] = k
+                # print(fields)
+                m = Metric("web.pp-pulse-website_agg_cat", tags, fields)
+                final_metrics.append(m)
+        elif metrics_type == "nginx_logs":
             for k, v in metric["fields"].items():
                 fields[k] = v / interval.seconds
             m = Metric(name + "_star", tags, fields)

@@ -32,6 +32,24 @@ export const seoParamsMap = {
     url: CommonService.isWindow ? window.location.href : `${BASE_APP_ROUTE}${appRoutes.EXPLORE_BASE}`,
     image: explore_og_image,
   },
+  "/explore/insurance": {
+    title: "All India Insurance Policies Purchased in 2022/23 - Latest Data | PhonePe Pulse",
+    description: `Discover the latest data, trends and insights on all India insurance policies purchased in FY 2022/23 at PhonePe Pulse.`,
+    image: explore_og_image,
+    metaKeywords: [
+      "Insurance policies sold in India",
+      "Insurance industry statistics India",
+      "Insurance market share India",
+      "Insurance penetration India",
+      "Insurance market size India",
+      "Statistics for insurance",
+      "Total premium value insurance India",
+      "Average premium value insurance India",
+      "Pincode insurance data India",
+      "State insurance data India",
+      "District insurance data India",
+    ],
+  },
   "/reports": {
     title: "Download Reports on Digital Payments & User Behaviour",
     description:

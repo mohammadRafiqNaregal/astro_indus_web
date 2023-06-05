@@ -22,7 +22,7 @@ import { seoParamsMap } from "./data";
 //   }
 // };
 
-function SEO({ uri }) {
+function SEO({ uri, pathPrefix }) {
   const { site } = useStaticQuery(
     graphql`
       query {
@@ -37,8 +37,12 @@ function SEO({ uri }) {
     `
   );
 
-  const currentObj = seoParamsMap[uri] || {};
+  const newUri = pathPrefix ? uri.replace(pathPrefix, "") : uri;
+
+  const currentObj = seoParamsMap[newUri] || {};
   const metaDescription = currentObj.description || site.siteMetadata.description;
+  const metaKeywords = currentObj.metaKeywords || [];
+
   return (
     <Helmet
       htmlAttributes={{
@@ -111,6 +115,11 @@ function SEO({ uri }) {
           name: `og:site_name`,
           content: "PhonePe Pulse",
         },
+
+        {
+          name: `keywords`,
+          content: metaKeywords.length > 0 ? metaKeywords.join(`, `) : "",
+        },
       ].concat([])}
     />
   );
@@ -118,6 +127,7 @@ function SEO({ uri }) {
 
 SEO.propTypes = {
   uri: PropTypes.string,
+  pathPrefix: PropTypes.string,
 };
 
 export default SEO;
