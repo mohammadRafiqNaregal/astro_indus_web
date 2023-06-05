@@ -14,7 +14,7 @@ module.exports = {
   testEnvironmentOptions: {
     url: `http://localhost`,
   },
-  setupFiles: [`<rootDir>/loadershim.js`],
+  setupFiles: [`<rootDir>/jest-global-setup.js`],
   setupFilesAfterEnv: ["<rootDir>/setup-test-env.js"],
   testEnvironment: `jsdom`,
   collectCoverage: true,
