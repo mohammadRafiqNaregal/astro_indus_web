@@ -19,8 +19,8 @@
     "clean": "gatsby clean",
     "format": "prettier --write \"**/*.{js,jsx,json,css,md}\"",
     "lint:js": "eslint \"src/**/*.js\" --fix",
-    "test": "jest --coverage",
-    "sonar": "yarn run test && node sonar.js"
+    "test": "NODE_ENV=test jest --coverage",
+    "sonar": "yarn run test && NODE_ENV=test node sonar.js"
   },
   "dependencies": {
     "@babel/eslint-parser": "^7.19.1",

@@ -13,7 +13,6 @@ sonar-scanner:
   stage: quality
   script:
     - yarn
-    - yarn build:ci
     - yarn sonar
   rules:
     - when: manual
