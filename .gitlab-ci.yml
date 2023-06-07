@@ -14,11 +14,10 @@ sonar-scanner:
   script:
     - yarn
     - yarn sonar
-  only:
-    - merge_requests
-    - master
   rules:
-    - when: manual
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+      when: manual
+    - when: never
 
 docker-build-stage:
   <<: *default_tag
