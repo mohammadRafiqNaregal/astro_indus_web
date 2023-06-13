@@ -18,12 +18,12 @@ scanner(
     token: SONAR_TOKEN,
     options: {
       "sonar.projectName": "Pulse website",
-      "sonar.exclusions": "node_modules/**, public/**",
+      "sonar.exclusions": "node_modules/**, public/**, gatsby*.js",
       "sonar.branch.name": GIT_SOURCE_BRANCH.replace(/^origin\//, ""),
       "sonar.branch.target": GIT_TARGET_BRANCH,
       "sonar.test.inclusions": "src/**/*.test.js",
       "sonar.coverage.exclusions":
-        "src/components/**, src/pages/**, src/templates/**, src/views/**, coverage/**, data/**, __mocks__/**, gatsby*.js, *.config.js, sync-assets.js, polyfill-custom.js",
+        "coverage/**, __mocks__/**, gatsby*.js, *.config.js, sync-assets.js, polyfill-custom.js",
       "sonar.javascript.lcov.reportPaths": "coverage/lcov.info",
     },
   },
