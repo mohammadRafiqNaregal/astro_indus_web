@@ -18,7 +18,7 @@ scanner(
     token: SONAR_TOKEN,
     options: {
       "sonar.projectName": "Pulse website",
-      "sonar.exclusions": "node_modules/**, public/**, gatsby*.js",
+      "sonar.exclusions": "node_modules/**, public/**",
       "sonar.branch.name": GIT_SOURCE_BRANCH.replace(/^origin\//, ""),
       "sonar.branch.target": GIT_TARGET_BRANCH,
       "sonar.test.inclusions": "src/**/*.test.js",
