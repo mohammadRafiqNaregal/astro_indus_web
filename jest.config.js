@@ -5,6 +5,11 @@ module.exports = {
   moduleNameMapper: {
     ".+\\.(css|styl|less|sass|scss)$": `identity-obj-proxy`,
     ".+\\.(jpg|jpeg|png|gif|eot|otf|webp|svg|ttf|woff|woff2|mp4|webm|wav|mp3|m4a|aac|oga)$": `<rootDir>/__mocks__/file-mock.js`,
+    "^components(.*)$": "<rootDir>/src/components$1",
+    "^pages(.*)$": "<rootDir>/src/pages$1",
+    "^helpers(.*)$": "<rootDir>/src/helpers$1",
+    "^pageComponents(.*)$": "<rootDir>/src/views$1",
+    "^constants/appRoutes": "<rootDir>/src/helpers/constants/appRoutes.js",
   },
   testPathIgnorePatterns: [`node_modules`, `\\.cache`, `<rootDir>.*/public`],
   transformIgnorePatterns: [`node_modules/(?!(gatsby|gatsby-script|gatsby-link)/)`],
@@ -14,7 +19,6 @@ module.exports = {
   testEnvironmentOptions: {
     url: `http://localhost`,
   },
-  setupFiles: [`<rootDir>/jest-global-setup.js`],
   setupFilesAfterEnv: ["<rootDir>/setup-test-env.js"],
   testEnvironment: `jsdom`,
   collectCoverage: true,

@@ -18,5 +18,11 @@ module.exports = {
       "data-test-slice-alias": alias,
     })
   ),
-  useStaticQuery: jest.fn(),
+  useStaticQuery: jest.fn().mockImplementation(() => ({
+    site: {
+      siteMetadata: {
+        title: `Dummy title for test`,
+      },
+    },
+  })),
 };
