@@ -1,7 +1,7 @@
 const React = require("react");
 const plugin = jest.requireActual("gatsby-plugin-image");
 
-const mockImage = ({ imgClassName, ...props }) =>
+const mockImage = ({ imgClassName, objectFit, ...props }) =>
   React.createElement("img", {
     ...props,
     className: imgClassName,
