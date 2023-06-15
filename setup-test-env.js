@@ -1,10 +1,10 @@
 import "@testing-library/jest-dom";
 
-global.beforeEach(() => {
+global.beforeAll(() => {
   jest.mock("gatsby");
   jest.mock("gatsby-plugin-image");
 });
 
-global.afterEach(() => {
+global.afterAll(() => {
   jest.restoreAllMocks();
 });
