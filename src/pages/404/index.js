@@ -34,7 +34,7 @@ function NotFoundPage() {
   const banner404 = <GatsbyImage alt="not_found_banner" image={image} className="not_found_banner" />;
   return (
     <WrapperElement>
-      <div className="not_found_page">
+      <div className="not_found_page" data-testid="not_found_page">
         <div className="not_found_container">
           <section className="not_found">
             <div className="not_found__video">
