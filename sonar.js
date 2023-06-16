@@ -5,6 +5,8 @@ const {
   SONAR_TOKEN,
   CI_MERGE_REQUEST_SOURCE_BRANCH_NAME: GIT_SOURCE_BRANCH = "UNKNOWN",
   CI_MERGE_REQUEST_TARGET_BRANCH_NAME: GIT_TARGET_BRANCH = "master",
+  CI_COMMIT_BRANCH,
+  CI_DEFAULT_BRANCH,
 } = process.env;
 
 if (!SONAR_URL || !SONAR_TOKEN) {
@@ -19,7 +21,10 @@ scanner(
     options: {
       "sonar.projectName": "Pulse website",
       "sonar.exclusions": "node_modules/**, public/**",
-      "sonar.branch.name": GIT_SOURCE_BRANCH.replace(/^origin\//, ""),
+      "sonar.branch.name":
+        CI_COMMIT_BRANCH === CI_DEFAULT_BRANCH
+          ? CI_COMMIT_BRANCH.replace(/^origin\//, "")
+          : GIT_SOURCE_BRANCH.replace(/^origin\//, ""),
       "sonar.branch.target": GIT_TARGET_BRANCH,
       "sonar.test.inclusions": "src/**/*.test.js",
       "sonar.coverage.exclusions":
