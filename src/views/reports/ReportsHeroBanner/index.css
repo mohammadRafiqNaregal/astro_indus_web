@@ -37,8 +37,9 @@
       display: none;
     }
   }
-
-  @mixin medium-and-down-screen {
+}
+@mixin medium-and-down-screen {
+  .reports-hero-section {
     .hero-banner {
       height: 720px;
 
