@@ -225,8 +225,9 @@
       }
     }
   }
-
-  @mixin medium-and-down-screen {
+}
+@mixin medium-and-down-screen {
+  .explore-page {
     overflow: hidden;
 
     .exploreComponents {

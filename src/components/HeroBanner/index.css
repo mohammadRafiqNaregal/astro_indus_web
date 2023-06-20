@@ -72,8 +72,9 @@
       width: 100%;
     }
   }
-
-  @mixin medium-and-down-screen {
+}
+@mixin medium-and-down-screen {
+  .hero-banner {
     height: 78vh;
 
     &-content {
@@ -271,8 +272,9 @@
       background-color: $secondary-bg-color;
     }
   }
-
-  @mixin medium-and-down-screen {
+}
+@mixin medium-and-down-screen {
+  .overlay-image-banner {
     min-height: 700px;
 
     &-content {
