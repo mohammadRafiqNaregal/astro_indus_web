@@ -124,6 +124,7 @@ export const createPages = async ({ actions, graphql }) => {
 
   let redirectBatch = [
     { f: `${appRoutes.EXPLORE_BASE}`, t: `${appRoutes.EXPLORE_FULL}` },
+    { f: `${appRoutes.EXPLORE_TRANSACTION_BASE}`, t: `${appRoutes.EXPLORE_FULL}` },
     { f: `${appRoutes.EXPLORE_INSURANCE_BASE}`, t: `${appRoutes.EXPLORE_INSURANCE_FULL}` },
   ];
 
@@ -162,6 +163,7 @@ export const onCreatePage = async ({ page, actions }) => {
             prefetch: false,
             isInsuranceView: false,
             navLikTheme: "#F8CD47",
+            renderOnMount: true,
           },
         });
       });
@@ -182,6 +184,7 @@ export const onCreatePage = async ({ page, actions }) => {
           showMobileHeader: false,
           isInsuranceView: true,
           navLikTheme: "#60C47F",
+          renderOnMount: true,
         },
       });
     } catch (ex) {

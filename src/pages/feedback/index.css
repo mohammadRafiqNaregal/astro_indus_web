@@ -188,13 +188,13 @@
         animation: slideInDown 300ms;
       }
 
-      p {
+      &-content {
         margin-top: 40px;
         font-size: 24px;
         line-height: 32px;
         animation: slideInUp 300ms;
 
-        span {
+        .tooltip {
           color: $light-yellow-color;
           cursor: pointer;
         }
@@ -279,7 +279,7 @@
       width: 360px;
     }
 
-    & > p {
+    &-content {
       color: $white-color;
       font-size: 24px;
       line-height: 56px;
@@ -299,7 +299,7 @@
       }
     }
 
-    & > p {
+    &-content {
       font-size: 16px;
       line-height: 22px;
     }

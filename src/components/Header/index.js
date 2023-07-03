@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 
 import { withAssetPrefix, withPrefix } from "gatsby";
 import PropTypes from "prop-types";
@@ -15,8 +15,13 @@ const links = [
     id: "explore",
     text: "EXPLORE DATA",
     subNav: [
-      { text: "PAYMENTS", url: appRoutes.EXPLORE_FULL, color: "#F8CD47" },
-      { text: "INSURANCE", url: appRoutes.EXPLORE_INSURANCE_FULL, color: "#60C47F" },
+      { text: "PAYMENTS", url: appRoutes.EXPLORE_FULL, matchUrl: appRoutes.EXPLORE_BASE, color: "#F8CD47" },
+      {
+        text: "INSURANCE",
+        url: appRoutes.EXPLORE_INSURANCE_FULL,
+        matchUrl: appRoutes.EXPLORE_INSURANCE_BASE,
+        color: "#60C47F",
+      },
     ],
   },
   {
@@ -54,8 +59,9 @@ function Dropdown({ items, prefetch }) {
   );
 }
 
-function Header({ navLikTheme, showMobileHeader, prefetch }) {
+function Header({ navLikTheme, showMobileHeader, prefetch, uri }) {
   const [showDropdown, setShowDropdown] = useState(false);
+  const [activeUrl, setActiveUrl] = useState("");
   const trackingPrefix = "HEADER";
   if (typeof document !== "undefined") {
     if (navLikTheme) {
@@ -65,16 +71,20 @@ function Header({ navLikTheme, showMobileHeader, prefetch }) {
     }
   }
 
-  const isActive = useCallback((id, url, subNav) => {
+  const isActive = useCallback((currentUrl, url, subNav) => {
+    const temp = currentUrl + "/";
     if (typeof window === "undefined") return;
-    const path = window.location.pathname;
-    const regex = new RegExp(withPrefix(url));
     if (subNav?.length) {
-      const flag = subNav.some(obj => new RegExp(withPrefix(obj.url)).test(path));
+      const flag = subNav.some(obj => new RegExp(withPrefix(obj.matchUrl || obj.url)).test(temp));
       return flag;
     }
-    return regex.test(path);
+    const regex = new RegExp(withPrefix(url));
+    return regex.test(temp);
   }, []);
+
+  useEffect(() => {
+    if (uri !== activeUrl) setActiveUrl(uri);
+  }, [uri]);
 
   const handleHover = useCallback(() => {
     setShowDropdown(true);
@@ -110,7 +120,7 @@ function Header({ navLikTheme, showMobileHeader, prefetch }) {
         {links.map(({ id, text, url, external = false, subNav }, index) => (
           <span
             className={`navLinks__item navLinks__${text.replace(/ /, "_")} ${
-              isActive(id, url, subNav) ? "active" : ""
+              isActive(activeUrl, url, subNav) ? "active" : ""
             } ${subNav?.length ? "navLinks__withsubnav" : ""}`}
             key={id}
             {...(subNav?.length ? { onMouseOver: handleHover } : {})}
@@ -143,6 +153,7 @@ Dropdown.propTypes = {
 
 Header.propTypes = {
   navLikTheme: PropTypes.string,
+  uri: PropTypes.string,
   showMobileHeader: PropTypes.bool,
   prefetch: PropTypes.bool,
 };

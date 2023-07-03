@@ -11,10 +11,11 @@ const gitBranch = formatBranch(CI_COMMIT_REF_NAME);
 let assetPrefix = process.env.ASSET_PREFIX;
 let robotsPolicy = [{ userAgent: "*", allow: "/" }];
 
-// TODO: why not buildEnv !== production
 if (buildEnv === "stage" || buildEnv === "preprod") {
   assetPrefix = `${assetPrefix}/${gitBranch}/${buildEnv}`;
   robotsPolicy = [{ userAgent: "*", disallow: "/" }];
+} else if (buildEnv === "production") {
+  assetPrefix = `${assetPrefix}/${process.env.CI_PIPELINE_IID}`;
 }
 
 module.exports = {
@@ -155,7 +156,8 @@ module.exports = {
         dsn: "https://2f3957b4fa9c467e98e6c9a3db3dcd6f@sentry.phonepe.com/20",
         sampleRate: 1.0,
         environment: buildEnv,
-        enabled: buildEnv === "production" || buildEnv === "preprod",
+        enabled: buildEnv !== "development",
+        debug: buildEnv !== "production",
       },
     },
     "gatsby-plugin-split-css",
