@@ -59,11 +59,11 @@ RightPane.propTypes = {
     year: PropTypes.number.year,
     viewType: PropTypes.string.isRequired,
     state: PropTypes.string,
-  }).isRequired,
+  }),
   endpoints: PropTypes.shape({
     rightPane: PropTypes.string.isRequired,
     topEntity: PropTypes.string.isRequired,
-  }).isRequired,
+  }),
   isInsuranceView: PropTypes.bool,
 };
 

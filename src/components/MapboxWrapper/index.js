@@ -384,7 +384,7 @@ MapComponent.propTypes = {
     data: PropTypes.any.isRequired,
     loading: PropTypes.bool.isRequired,
     allStatesGeoJson: PropTypes.object.isRequired,
-    allDistrictsGeoJson: PropTypes.object.isRequired,
+    allDistrictsGeoJson: PropTypes.object,
     regionName: PropTypes.string.isRequired,
     onRegionClick: PropTypes.func.isRequired,
     viewType: PropTypes.string.isRequired,

@@ -1,4 +1,4 @@
-import React, { useCallback, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 
 import PropTypes from "prop-types";
 
@@ -38,6 +38,7 @@ function HeroBanner({
     setSelectedVideoId();
     setSelectedAudioPath();
   };
+  const [showDesc, setShowDesc] = useState(false);
 
   const requireMediaPlayer = btnAction.match(/^player:/);
 
@@ -50,6 +51,9 @@ function HeroBanner({
       setSelectedAudioPath(mediaId);
     }
   }, [btnAction, setSelectedAudioPath, setSelectedVideoId]);
+  useEffect(() => {
+    setShowDesc(showDescInMobile || !CommonService.isMobile);
+  }, [showDescInMobile, CommonService.isMobile]);
 
   switch (bannerType) {
     case bannerTypeConst.HERO_IMAGE:
@@ -65,7 +69,7 @@ function HeroBanner({
             <div className="hero-banner-text">
               <h2 className="hero-banner-text-heading">{textHeading}</h2>
 
-              {(showDescInMobile || !CommonService.isMobile) && <p className="hero-banner-text-desc">{text}</p>}
+              {showDesc && <p className="hero-banner-text-desc">{text}</p>}
 
               <Button
                 className="hero-banner-text-btn"

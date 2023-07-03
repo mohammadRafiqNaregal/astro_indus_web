@@ -36,17 +36,17 @@ function Feedback() {
           <div className="feedbackComponents__success">
             <img alt="feedback" src={FeedbackImage} />
 
-            <p>
+            <div className="feedbackComponents__success-content">
               We would love to hear what you thought of Pulse, and what features {"you'd"} like to see next!
               <br />
               <br />
               Please share your feedback at{" "}
-              <span className="tooltip" onClick={doCopy} onMouseEnter={mouseInFunc}>
+              <div className="tooltip" onClick={doCopy} onMouseEnter={mouseInFunc}>
                 <div className="tooltiptext" ref={tooltipRef}>
                   {defaultTooltip}
                 </div>
                 pulse@phonepe.com
-              </span>
+              </div>
               <input
                 ref={hiddenInputRef}
                 style={{
@@ -57,7 +57,7 @@ function Feedback() {
                 value="pulse@phonepe.com"
                 readOnly
               />
-            </p>
+            </div>
           </div>
         </div>
       </div>

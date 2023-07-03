@@ -4,6 +4,7 @@ const appRoutes = {
   DATA_APIS: "/data-api/",
   EXPLORE_BASE: `/explore/`,
   EXPLORE_FULL: `/explore/transaction/2022/4/`,
+  EXPLORE_TRANSACTION_BASE: `/explore/transaction/`,
   EXPLORE_INSURANCE_BASE: `/explore/insurance/`,
   EXPLORE_INSURANCE_FULL: `/explore/insurance/2022/4/`,
   FUN_FACTS: "/fun-facts/",

@@ -132,7 +132,9 @@ const uploadFile = async (filePath, bearerToken) => {
     encrypt: false,
     externalContext: {
       externalRefId:
-        buildEnv === "production" ? `pulse/${filePath}` : `${gitBranch}/${buildEnv}${pathPrefix || ""}/${filePath}`,
+        buildEnv === "production"
+          ? `${process.env.CI_PIPELINE_IID}/pulse/${filePath}`
+          : `${gitBranch}/${buildEnv}${pathPrefix || ""}/${filePath}`,
       externalType: "SINGLE",
     },
     customRespHeaders: customHeaders,

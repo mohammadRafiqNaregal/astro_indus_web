@@ -22,7 +22,7 @@ function TopEntities(props) {
 }
 
 TopEntities.propTypes = {
-  viewType: PropTypes.string.isRequired,
+  viewType: PropTypes.string,
   topEntity: PropTypes.any,
   currentTab: PropTypes.string,
 };

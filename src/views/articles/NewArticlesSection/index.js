@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 
 import { GatsbyImage } from "gatsby-plugin-image";
 import PropTypes from "prop-types";
@@ -40,7 +40,7 @@ export function ArticleCard({ cardType, title, image, tag, articleId }) {
 }
 
 function NewArticlesSection({ articleListData }) {
-  const isMobile = CommonService.isMobile;
+  const [mobileFlag, setMobileFlag] = useState(false);
   const [showMoreCardsVisible, setShowMoreCardsVisible] = useState(true);
 
   const [whats_new_articles_col_1, whats_new_articles_col_2] = useMemo(() => {
@@ -50,7 +50,9 @@ function NewArticlesSection({ articleListData }) {
       articleListData.filter(({ id }) => (id & 1) !== n).sort((a, b) => b.id - a.id),
     ];
   }, [articleListData]);
-
+  useEffect(() => {
+    setMobileFlag(CommonService.isMobile);
+  }, []);
   return (
     <section className="newArticles-section-wrapper">
       <div className="newArticles-section-container max-content-width">
@@ -59,7 +61,7 @@ function NewArticlesSection({ articleListData }) {
         </div>
 
         <div className="newArticles-card-container">
-          {isMobile ? (
+          {mobileFlag ? (
             <div className="left-column">
               {articleListData
                 .sort((a, b) => b.id - a.id)

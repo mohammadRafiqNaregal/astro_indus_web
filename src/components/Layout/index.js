@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 
 import PropTypes from "prop-types";
 
@@ -9,16 +9,31 @@ import "./index.css";
 import SEO from "../SEO";
 
 export default function Layout({ children, pageContext = {}, uri, pathPrefix }) {
-  const { showFooter = true, navLikTheme, showMobileHeader = true, prefetch = true } = pageContext;
+  const {
+    showFooter = true,
+    navLikTheme,
+    showMobileHeader = true,
+    prefetch = true,
+    renderOnMount = false,
+  } = pageContext;
+  const [mobileHeaderFlag, setMobileHeaderFlag] = useState(true);
+  const [footerFlag, setFooterFlag] = useState(true);
+  const [isMounted, setIsMounted] = useState(false);
+  useEffect(() => {
+    setMobileHeaderFlag(showMobileHeader);
+    setFooterFlag(showFooter);
+    setIsMounted(true);
+  }, [uri]);
   return (
-    <div className="layout">
-      <Header navLikTheme={navLikTheme} showMobileHeader={showMobileHeader} prefetch={prefetch} />
+    <main className="layout">
+      <Header navLikTheme={navLikTheme} showMobileHeader={mobileHeaderFlag} prefetch={prefetch} uri={uri} />
       <SEO uri={uri} pathPrefix={pathPrefix} />
+      <section className={`content ${mobileHeaderFlag ? "" : "hideMobileHeader"}`}>
+        {!renderOnMount || (renderOnMount && isMounted) ? children : null}
+      </section>
 
-      <div className={`content ${showMobileHeader ? "" : "hideMobileHeader"}`}>{children}</div>
-
-      {showFooter ? <Footer /> : null}
-    </div>
+      {footerFlag ? <Footer /> : null}
+    </main>
   );
 }
 
@@ -30,6 +45,7 @@ Layout.propTypes = {
     navLikTheme: PropTypes.string,
     showMobileHeader: PropTypes.bool,
     prefetch: PropTypes.bool,
+    renderOnMount: PropTypes.bool,
   }),
   uri: PropTypes.string,
 };

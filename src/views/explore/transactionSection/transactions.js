@@ -129,7 +129,7 @@ RenderCategories.propTypes = {
       name: PropTypes.string.isRequired,
       ppTransactionCount: PropTypes.number.isRequired,
     })
-  ).isRequired,
+  ),
 };
 
 TransactionSection.propTypes = {

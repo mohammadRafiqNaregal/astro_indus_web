@@ -1,10 +1,9 @@
 FROM docker.phonepe.com:5000/pp-focal-nodejs-16
 
 COPY proxy.conf /etc/apt/apt.conf.d/proxy.conf
+ENV no_proxy=".phonepe.nm5,.phonepe.mh1,.phonepe.nmg,.phonepe.mhg,.phonepe.com"
 
 RUN apt-get update && apt-get install curl build-essential nginx nginx-extras -y
-COPY telegraf/telegraf_1.22.4-1_amd64.deb /tmp/telegraf_1.22.4-1_amd64.deb
-RUN dpkg -i /tmp/telegraf_1.22.4-1_amd64.deb
 
 COPY public/ /var/www/phonepe/
 
