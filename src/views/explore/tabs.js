@@ -6,10 +6,10 @@ import SwipeableViews from "react-swipeable-views";
 import { abbreviateNumber } from "helpers/common";
 import { exploreConstants } from "helpers/explore/constants";
 
-const TabBody = memo(({ list, currentTab, viewType }) => (
+const TabBody = memo(({ list, currentTab, viewType, isInsuranceView }) => (
   <div className="topEntities-content__filterDetailsSection__content">
     <h2 className="topEntities-content__filterDetailsSection__content__title">
-      Top {list?.length} {currentTab}
+      Top {list?.length} {currentTab === "pincodes" ? "postal codes" : currentTab}
     </h2>
 
     <ul className="topEntities-content__filterDetailsSection__content__grid">
@@ -24,12 +24,19 @@ const TabBody = memo(({ list, currentTab, viewType }) => (
           </p>
         </li>
       ))}
+      {isInsuranceView && (
+        <p className="topEntities-content__disclaimer">
+          <strong>Disclaimer :</strong> Policies till Sep 7, 2021 sold by Corporate Agent PhonePe Private Limited and
+          Post Sept. 07, 2021 by PhonePe Insurance Broking Services- Direct Broker (Life and General)- IRDAI Reg. No.
+          Reg. 766. Valid till Aug 10, 2024.
+        </p>
+      )}
     </ul>
   </div>
 ));
 
 const Tabs = memo(props => {
-  const { viewType = exploreConstants.viewTypes.TRANSACTIONS, topEntity = {}, selectedTab } = props;
+  const { viewType = exploreConstants.viewTypes.TRANSACTIONS, topEntity = {}, selectedTab, isInsuranceView } = props;
   const tabs = useMemo(() => {
     return Object.keys(topEntity).filter(el => topEntity[el]) || [];
   }, [topEntity]);
@@ -54,7 +61,7 @@ const Tabs = memo(props => {
         if (!topEntity[tab]) return <></>;
         return (
           <label className={tab === currentTab ? "active" : ""} htmlFor={`filterRdo${tab}`} key={index}>
-            {tab}
+            {tab === "pincodes" ? "Postal codes" : tab}
 
             <input
               checked={tab === currentTab}
@@ -71,7 +78,9 @@ const Tabs = memo(props => {
       <SwipeableViews index={currentTabIndex} onChangeIndex={handleIndexChange}>
         {Object.keys(topEntity).map((tab, index) => {
           const list = topEntity[tab]?.list;
-          return <TabBody currentTab={tab} key={index} list={list} viewType={viewType} />;
+          return (
+            <TabBody currentTab={tab} key={index} list={list} viewType={viewType} isInsuranceView={isInsuranceView} />
+          );
         })}
       </SwipeableViews>
     </>
@@ -92,9 +101,11 @@ TabBody.propTypes = {
   ).isRequired,
   currentTab: PropTypes.string.isRequired,
   viewType: PropTypes.string.isRequired,
+  isInsuranceView: PropTypes.bool,
 };
 
 Tabs.propTypes = {
+  isInsuranceView: PropTypes.bool,
   viewType: PropTypes.string.isRequired,
   topEntity: PropTypes.objectOf(
     PropTypes.shape({

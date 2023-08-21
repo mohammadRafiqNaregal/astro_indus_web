@@ -1,9 +1,9 @@
 export const quarterlyUpdateData = {
-  quaterStr: "Q4",
-  quaterNum: 4,
-  year: "2022",
-  count: 7000e7,
-  bannerAbbreviatedNumber: "7000+ Crore",
-  speakString: "7000 plus Crores",
+  quaterStr: "Q2",
+  quaterNum: 2,
+  year: "2023",
+  count: 10000e7,
+  bannerAbbreviatedNumber: "10000+ Crore",
+  speakString: "10000 plus Crores",
   //update GATSBY_EXPLORE_FULL_PATH in env files
 };

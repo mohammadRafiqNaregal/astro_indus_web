@@ -46,7 +46,12 @@ const RightPane = memo(props => {
         <UsersSection data={rightPaneData} filters={filters} loading={rightPaneLoading} />
       )}
 
-      <TopEntities currentTab={currentTab} topEntity={topEntity} viewType={filters?.viewType} />
+      <TopEntities
+        currentTab={currentTab}
+        topEntity={topEntity}
+        viewType={filters?.viewType}
+        isInsuranceView={isInsuranceView}
+      />
     </>
   );
 });

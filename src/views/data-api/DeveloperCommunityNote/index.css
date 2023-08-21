@@ -30,6 +30,13 @@
   .info-text {
     padding: 0 24px;
     font-size: 21px;
+
+    .disclaimer {
+      font-size: 16px;
+      font-style: italic;
+      font-weight: $font-weight-light;
+      margin-top: 30px;
+    }
   }
 
   .underline {
@@ -45,6 +52,10 @@
     .info-text {
       font-size: 21px;
       text-align: center;
+
+      .disclaimer {
+        font-size: 12px;
+      }
     }
 
     .underline {
