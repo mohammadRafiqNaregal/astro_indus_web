@@ -48,7 +48,7 @@
     "no-unused-vars": "warn",
     "react-hooks/exhaustive-deps": "off",
     "no-prototype-builtins": "off",
-    "react/no-unescaped-entities": "warn",
+    "react/no-unescaped-entities": "off",
     "react/prop-types": "error",
     "react/require-default-props": "off",
     "no-useless-escape": "off"

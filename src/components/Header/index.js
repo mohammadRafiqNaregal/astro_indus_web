@@ -5,7 +5,9 @@ import PropTypes from "prop-types";
 
 import LinkComponent from "components/LinkComponent";
 import appRoutes from "constants/appRoutes";
+import insuranceLogo from "images/header/insuranceLogo.svg";
 import Logo from "images/header/Logo.svg";
+import paymentLogo from "images/header/paymentLogo.svg";
 import Phonepe_Logo from "images/header/PhonePe.svg";
 
 import "./index.css";
@@ -15,12 +17,19 @@ const links = [
     id: "explore",
     text: "EXPLORE DATA",
     subNav: [
-      { text: "PAYMENTS", url: appRoutes.EXPLORE_FULL, matchUrl: appRoutes.EXPLORE_BASE, color: "#F8CD47" },
       {
         text: "INSURANCE",
         url: appRoutes.EXPLORE_INSURANCE_FULL,
         matchUrl: appRoutes.EXPLORE_INSURANCE_BASE,
         color: "#60C47F",
+        logo: insuranceLogo,
+      },
+      {
+        text: "PAYMENTS",
+        url: appRoutes.EXPLORE_FULL,
+        matchUrl: appRoutes.EXPLORE_BASE,
+        color: "#F8CD47",
+        logo: paymentLogo,
       },
     ],
   },
@@ -48,9 +57,10 @@ const links = [
 function Dropdown({ items, prefetch }) {
   return (
     <div className="dropdown">
-      {items.map(({ text, url, color }, index) => (
-        <div className="dropdown-item" key={index}>
+      {items.map(({ text, url, color, logo }, index) => (
+        <div className={`dropdown-item ${logo ? "has-logo" : ""}`} key={index}>
           <LinkComponent key={url} style={{ color }} url={url} trackingPrefix="HEADER" prefetch={prefetch}>
+            {logo && <img className="dropdown-item-img" src={logo} alt="" />}
             {text}
           </LinkComponent>
         </div>

@@ -29,7 +29,7 @@ export const dataApiGuideData = [
   },
   {
     title: "Top",
-    subTitle: "Totals of top States / Districts / Pin Codes",
+    subTitle: "Totals of top States / Districts / Postal Codes",
     image: (
       <StaticImage
         alt="aggregated data"
