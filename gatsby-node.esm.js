@@ -176,6 +176,7 @@ export const onCreatePage = async ({ page, actions }) => {
             ...initData,
             insurances: {
               ...initData.transactions,
+              2020: { months: [4, 5, 6, 7, 8, 9, 10, 11, 12], quarters: [2, 3, 4] },
               2018: undefined,
               2019: undefined,
             },
