@@ -8,7 +8,7 @@ import Header from "components/Header";
 import "./index.css";
 import SEO from "../SEO";
 
-export default function Layout({ children, pageContext = {}, uri, pathPrefix }) {
+export default function Layout({ children, pageContext = {}, uri, pathPrefix, location }) {
   const {
     showFooter = true,
     navLikTheme,
@@ -27,7 +27,7 @@ export default function Layout({ children, pageContext = {}, uri, pathPrefix }) 
   return (
     <main className="layout">
       <Header navLikTheme={navLikTheme} showMobileHeader={mobileHeaderFlag} prefetch={prefetch} uri={uri} />
-      <SEO uri={uri} pathPrefix={pathPrefix} />
+      <SEO uri={location?.pathname || "/"} pathPrefix={pathPrefix} />
       <section className={`content ${mobileHeaderFlag ? "" : "hideMobileHeader"}`}>
         {!renderOnMount || (renderOnMount && isMounted) ? children : null}
       </section>
@@ -46,6 +46,9 @@ Layout.propTypes = {
     showMobileHeader: PropTypes.bool,
     prefetch: PropTypes.bool,
     renderOnMount: PropTypes.bool,
+  }),
+  location: PropTypes.shape({
+    pathname: PropTypes.string,
   }),
   uri: PropTypes.string,
 };

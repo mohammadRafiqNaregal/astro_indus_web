@@ -1,6 +1,6 @@
 import React from "react";
 
-import { graphql, useStaticQuery } from "gatsby";
+import { graphql, useStaticQuery, withAssetPrefix } from "gatsby";
 import PropTypes from "prop-types";
 import Helmet from "react-helmet";
 
@@ -37,7 +37,8 @@ function SEO({ uri, pathPrefix }) {
     `
   );
 
-  const newUri = pathPrefix ? uri.replace(pathPrefix, "") : uri;
+  let newUri = pathPrefix ? uri.replace(pathPrefix, "") : uri;
+  newUri = newUri.replace(/\/$/, "");
 
   const currentObj = seoParamsMap[newUri] || {};
   const metaDescription = currentObj.description || site.siteMetadata.description;
@@ -80,7 +81,7 @@ function SEO({ uri, pathPrefix }) {
         {
           property: `og:image`,
           itemprop: "image",
-          content: currentObj.image || default_og_image,
+          content: withAssetPrefix(currentObj.image || default_og_image),
         },
         {
           name: `twitter:card`,
