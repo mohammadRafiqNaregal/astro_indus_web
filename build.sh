@@ -33,5 +33,5 @@ sed -i "s,METRICS_INGESTION_HOST,${METRICS_INGESTION_HOST},g" ./telegraf/telegra
 sed -i "s,METRICS_INGESTION_PREFIX,${METRICS_INGESTION_PREFIX},g" ./telegraf/telegraf.conf
 sed -i "s,METRICS_INGESTION_NAMESPACE,${METRICS_INGESTION_NAMESPACE},g" ./telegraf/telegraf.conf
 
-docker build --network=host -t docker.phonepe.com:5000/pp-pulse-website:$APP_VERSION-$BUILD_ENV . &&
+docker build -t docker.phonepe.com:5000/pp-pulse-website:$APP_VERSION-$BUILD_ENV . &&
 docker push docker.phonepe.com:5000/pp-pulse-website:$APP_VERSION-$BUILD_ENV
