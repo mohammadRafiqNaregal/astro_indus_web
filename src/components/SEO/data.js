@@ -12,6 +12,7 @@ import JoyOfGivingHeaderImage from "images/articles/detailedArticle/joy_of_givin
 import peeking_into_indian_basket from "images/articles/detailedArticle/peeking_into_ind_basket_header.png";
 import seo_qr_payments_header from "images/articles/detailedArticle/qr_payments_header.png";
 import the_changing_landscape_of_insurance_in_india_header from "images/articles/detailedArticle/the_changing_landscape_of_insurance_in_india_header.png";
+import innovation_leading_to_accelerated_growth_header from "images/articles/innovation_leading_to_accelerated_growth_header.png";
 import explore_og_image from "images/og_image/explore.png";
 
 // TODO: remove this
@@ -155,6 +156,13 @@ export const seoParamsMap = {
       "Learn how people has started to purchase Gold from PhonePe App. Know why online purchase of Gold has changed it's consumption rate over the years",
     url: `${BASE_APP_ROUTE}${appRoutes.ARTICLES}not_just_investment_gold_is_a_sentiment/`,
     image: seo_gold_insight_header,
+  },
+  "/articles/innovation_leading_to_accelerated_growth": {
+    title: "Innovation leading to accelerated growth: The merchant journey",
+    description:
+      "PhonePe's innovative offerings empowers merchants, boosts financial inclusion, and enhances economic growth, aligning with India's superpower aspirations.",
+    url: `${BASE_APP_ROUTE}${appRoutes.ARTICLES}innovation_leading_to_accelerated_growth/`,
+    image: innovation_leading_to_accelerated_growth_header,
   },
   "/fun-facts": {
     title: "Fun Facts and Insights on Customer and Merchant's Statistics",

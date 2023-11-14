@@ -44,14 +44,14 @@ export const spotLightdata = [
   },
   {
     type: postType.ARTICLE,
-    title: "India is steadily progressing towards the vision of becoming a cashless economy",
-    imageName: "spotlight_4",
-    redirectUrl: `${appRoutes.ARTICLES}changing_landscape_of_financial_services_india/`,
+    title: "Innovation leading to accelerated growth: The merchant journey",
+    imageName: "spotlight_2",
+    redirectUrl: `${appRoutes.ARTICLES}innovation_leading_to_accelerated_growth/`,
   },
   {
     type: postType.ARTICLE,
-    title: "PhonePe has been built for a billion-population scale from day one",
-    imageName: "spotlight_2",
-    redirectUrl: `${appRoutes.ARTICLES}evolution_and_future_of_india_digital_payment/`,
+    title: "India is steadily progressing towards the vision of becoming a cashless economy",
+    imageName: "spotlight_4",
+    redirectUrl: `${appRoutes.ARTICLES}changing_landscape_of_financial_services_india/`,
   },
 ];

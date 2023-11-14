@@ -12,8 +12,8 @@ export const convHeroBannerData = {
 
 export const convParallaxData = {
   btnText: "CHECK OUT",
-  btnUrl: `${appRoutes.ARTICLES}deep_dive_into_merchant_digitisation_journey_india`,
-  heading: "Deep dive into the merchant digitisation journey in India",
+  btnUrl: `${appRoutes.ARTICLES}innovation_leading_to_accelerated_growth`,
+  heading: "Innovation leading to accelerated growth: The merchant journey",
   imageName: "parallaxImage",
   title: "ARTICLE",
   titleColor: "#60C47F",

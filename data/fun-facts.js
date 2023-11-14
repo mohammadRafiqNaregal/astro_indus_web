@@ -24,6 +24,27 @@ const fun_facts = [
     date: "15th September, 2022",
   },
   {
+    cardName: "Card_23",
+    heading: "Karnataka on the big stage!",
+    title: "",
+    description:
+      "Karnataka takes the cake with the maximum number of policies sold at 11.31 lakh policies, till Q3 2023.",
+  },
+  {
+    cardName: "Card_24",
+    heading: "Crown jewel of the Seven Sisters!",
+    title: "",
+    description:
+      "With an average premium value of Rs.2300 recorded till Q3 2023, Arunachal Pradesh records a 49% higher APV than its counterparts in the North-East.",
+  },
+  {
+    cardName: "Card_25",
+    heading: "Cricket Fever is on!",
+    title: "",
+    description:
+      "Did you know that on 11th May 2023 during the Indian Premier League, PhonePe processed 8703 transactions per second which is the highest seen in the year of 2023?",
+  },
+  {
     cardName: "Card_3",
     heading: "North East pays for its shopping digitally",
     title: "The North East region has witnessed a 43% increase",

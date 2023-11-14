@@ -1,5 +1,5 @@
 const indexData = {
-  heroPick: "evolution_and_future_of_india_digital_payment",
+  heroPick: "innovation_leading_to_accelerated_growth",
   popularPicks: [
     "deep_dive_into_merchant_digitisation_journey_india",
     "digitisation_potential_of_north_east_India",
