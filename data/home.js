@@ -2,6 +2,15 @@ import appRoutes from "../src/helpers/constants/appRoutes";
 
 export const heroSectionData = [
   {
+    title: "Explore Pulse 2.0",
+    subHeading: "Walkthrough video",
+    text: `Top trends & insights from India’s leading payments app`,
+    buttonText: "Explore Now",
+    url: appRoutes.ABOUT_US,
+    imageName: "pulse-2",
+    type: "EXPLORE",
+  },
+  {
     title: "Insurance",
     titleColor: "#c98bdb",
     heading: "in India",
@@ -33,14 +42,14 @@ export const heroSectionData = [
   },
 ];
 
-export const postType = { ARTICLE: "ARTICLE", FUN_FACT: "FUN_FACT", VIDEO: "VIDEO" };
+export const postType = { ARTICLE: "ARTICLE", FUN_FACT: "FUN FACT", VIDEO: "VIDEO", CONVERSATION: "CONVERSATION" };
 
 export const spotLightdata = [
   {
     type: postType.VIDEO,
-    title: "Why we created Pulse?",
+    title: "Know more about Pulse",
     imageName: "spotlight_1",
-    videoId: "c_1H6vivsiA",
+    videoId: "Yy03rjSUIB8",
   },
   {
     type: postType.ARTICLE,
