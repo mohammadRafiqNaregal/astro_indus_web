@@ -78,7 +78,9 @@ function HeroSection({ heroSliderData, quarterlyUpdateData }) {
                         {obj.title}
                       </h2>
                     )}
-                    <h2 className="top-section-slide-content-heading">{obj.heading}</h2>
+                    {obj.heading && <h2 className="top-section-slide-content-heading">{obj.heading}</h2>}
+
+                    {obj.subHeading && <h3 className="top-section-slide-content-sub-heading">{obj.subHeading}</h3>}
 
                     <p className="top-section-slide-content-text">{obj.text}</p>
 

@@ -18,7 +18,7 @@ function IndexPage() {
                 allowFullScreen
                 frameBorder="0"
                 height="315"
-                src="https://www.youtube.com/embed/c_1H6vivsiA"
+                src="https://www.youtube.com/embed/Yy03rjSUIB8?rel=0"
                 title="YouTube video player"
                 width="560"
               />
@@ -58,6 +58,20 @@ function IndexPage() {
               PhonePe Pulse is your window to the world of how India transacts with interesting trends, deep insights
               and in-depth analysis based on our data put together by the PhonePe team.
             </p>
+          </section>
+
+          <section>
+            <div className="aboutComponents__content__details__videoWrapper">
+              <iframe
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+                frameBorder="0"
+                height="315"
+                src="https://www.youtube.com/embed/c_1H6vivsiA?rel=0"
+                title="YouTube video player"
+                width="560"
+              />
+            </div>
           </section>
         </div>
       </div>

@@ -64,7 +64,7 @@ export function SpotlightCard({ cardType, title, image, cardDataType, redirectUr
         <LinkComponent url={redirectUrl} trackingPrefix="SPOTLIGHT" trackingId={title}>
           <div className={`card-container ${cardType}`}>
             <div className={`card-content ${cardType}-content`}>
-              <p className="type-title">{cardDataType === postType.ARTICLE ? "ARTICLE" : "FUN FACT"}</p>
+              <p className="type-title">{cardDataType}</p>
 
               <div className="subtitle-section">
                 <p>{title}</p>
