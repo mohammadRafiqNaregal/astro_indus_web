@@ -148,7 +148,12 @@ const uploadFile = async (filePath, bearerToken) => {
   };
   return fetch(docstoreURL, options)
     .then(res => res.json())
-    .then(json => console.log(json));
+    .then(json => console.log(json))
+    .catch(err => {
+      console.error("File upload error: ", docstoreURL);
+      console.log("err", err);
+      process.exit(1);
+    });
 };
 
 const onFileRead = item => {
