@@ -150,7 +150,7 @@ const uploadFile = async (filePath, bearerToken) => {
     .then(res => res.json())
     .then(json => console.log(json))
     .catch(err => {
-      console.error("File upload error: ", docstoreURL);
+      console.error("File upload error: ", docstoreURL, filePath);
       console.log("err", err);
       process.exit(1);
     });

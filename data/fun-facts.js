@@ -1,5 +1,6 @@
 import appRoutes from "../src/helpers/constants/appRoutes";
 
+// Card will be rendered from left to right using the array[0] as left most visible card.
 const fun_facts = [
   {
     cardName: "Card_0",
@@ -22,6 +23,27 @@ const fun_facts = [
     title: "Cash has witnessed a 50% decrease",
     description: "with 60% users shifting to UPI as compared to pre-covid times",
     date: "15th September, 2022",
+  },
+  {
+    cardName: "Card_28",
+    heading: "Look Beyond the Metros!",
+    title: "",
+    description:
+      "Tier 3 cities in India are the largest contributor to the offline beauty category, accounting for 60% of the transactions.",
+  },
+  {
+    cardName: "Card_27",
+    heading: "Dusk Deals Going Strong!",
+    title: "",
+    description:
+      "A staggering 44% of FMCG transactions in our country happen between 5-9 pm. PM truly is the power hour when we talk about shopping!",
+  },
+  {
+    cardName: "Card_26",
+    heading: "Breaking Beauty Stereotypes!",
+    title: "",
+    description:
+      "Did you know that a whopping 44% of transactions in the beauty and personal care category are done by men? Talk about breaking stereotypes and owning the grooming game!",
   },
   {
     cardName: "Card_23",
