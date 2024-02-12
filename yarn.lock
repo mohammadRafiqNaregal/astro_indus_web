@@ -1422,134 +1422,109 @@
   resolved "https://artifactory.phonepe.com/repository/npm-all/@csstools/selector-specificity/-/selector-specificity-2.2.0.tgz#2cbcf822bf3764c9658c4d2e568bd0c0cb748016"
   integrity sha512-+OJ9konv95ClSTOJCmMZqpd5+YGsB2S+x6w3E1oaM8UuR5j8nTNHYSz8c9BEPGDOCMQYIEEGlVPj/VY64iTbGw==
 
-"@deck.gl/aggregation-layers@8.9.16":
-  version "8.9.16"
-  resolved "https://artifactory.phonepe.com/repository/npm-all/@deck.gl/aggregation-layers/-/aggregation-layers-8.9.16.tgz#819ebecce9534719a4c69881d0257bf7a50ed1bb"
-  integrity sha512-uLMMgrDlasX7gYNzIysRGbh1ZL+6VPaD9vZhTb0KipMpEFNS31oeq46C5mMq6kCMcI8ZXbiiEl0DpH2hAqfyvQ==
+"@deck.gl/aggregation-layers@8.6.8":
+  version "8.6.8"
+  resolved "https://artifactory.phonepe.com/repository/npm-all/@deck.gl/aggregation-layers/-/aggregation-layers-8.6.8.tgz#a1ffaf7c3f8b42f64f8c57df039959db746e2337"
+  integrity sha512-1mkkXLKleDlXcoURVAPFj4luXyMzB51TLmQirin6irJbdE1dPsNE43+9IiLzF6vbhzsl0NUEssxSfzklFmEqQQ==
   dependencies:
-    "@luma.gl/constants" "^8.5.20"
-    "@luma.gl/shadertools" "^8.5.20"
-    "@math.gl/web-mercator" "^3.6.2"
+    "@luma.gl/shadertools" "^8.5.10"
+    "@math.gl/web-mercator" "^3.5.4"
     d3-hexbin "^0.2.1"
 
-"@deck.gl/carto@8.9.16":
-  version "8.9.16"
-  resolved "https://artifactory.phonepe.com/repository/npm-all/@deck.gl/carto/-/carto-8.9.16.tgz#0a5cd51c56190ff4caba15f9d59081c0d387dd96"
-  integrity sha512-hEvFr8NwybA2G36wipig2ajjTeeeXCSy8zFl67SLMB6OPQbGGRGAfzJxYcLNWD4aojL1xaC1Bqx/QRtS9eji2g==
+"@deck.gl/carto@8.6.8":
+  version "8.6.8"
+  resolved "https://artifactory.phonepe.com/repository/npm-all/@deck.gl/carto/-/carto-8.6.8.tgz#92312a6cdfe3d34fa0926b1a3fe773c137a1ad9b"
+  integrity sha512-+uzKekLYuqpYqhSOAnIssg5rKVdGeU+r+TMNKP3B3ENgeO5tGC6+I/fiFTNA7Lw/YaKE/XZStUwW5TK+8G+70Q==
   dependencies:
-    "@loaders.gl/gis" "^3.4.2"
-    "@loaders.gl/loader-utils" "^3.4.2"
-    "@loaders.gl/mvt" "^3.4.2"
-    "@loaders.gl/tiles" "^3.4.2"
-    "@luma.gl/constants" "^8.5.20"
-    "@math.gl/web-mercator" "^3.6.2"
+    "@loaders.gl/loader-utils" "^3.1.5"
+    "@loaders.gl/mvt" "^3.1.5"
+    "@loaders.gl/tiles" "^3.1.5"
+    "@math.gl/web-mercator" "^3.5.6"
     cartocolor "^4.0.2"
-    d3-array "^3.2.0"
-    d3-color "^3.1.0"
-    d3-format "^3.1.0"
-    d3-scale "^4.0.0"
-    h3-js "^3.7.0"
-    moment-timezone "^0.5.33"
-    pbf "^3.2.1"
-    quadbin "^0.1.9"
+    d3-scale "^3.2.3"
 
-"@deck.gl/core@8.9.16":
-  version "8.9.16"
-  resolved "https://artifactory.phonepe.com/repository/npm-all/@deck.gl/core/-/core-8.9.16.tgz#646288efa0bb3fdabd0ecc1b69ebaaebd56f4418"
-  integrity sha512-htup6wwFAwcI2h4hjsnkZY4w8q4ZSYFWl1LRDawU05ygn9BWwYt6g9MzOs5R5E8pnpzC64G8Yy0xx2GI85RBtw==
+"@deck.gl/core@8.6.8":
+  version "8.6.8"
+  resolved "https://artifactory.phonepe.com/repository/npm-all/@deck.gl/core/-/core-8.6.8.tgz#ce0082213429ee542132c7bf059db7baef4ee7a7"
+  integrity sha512-0YoNdAc9rlM5qfGjncyPPxbENNX9haXVYb2eCuczXiqciMjaGdk8Vg15GHTmiKgse0LAayVJcYj7IkBaz6MPsA==
   dependencies:
-    "@loaders.gl/core" "^3.4.2"
-    "@loaders.gl/images" "^3.4.2"
-    "@luma.gl/constants" "^8.5.20"
-    "@luma.gl/core" "^8.5.20"
-    "@luma.gl/webgl" "^8.5.20"
-    "@math.gl/core" "^3.6.2"
-    "@math.gl/sun" "^3.6.2"
-    "@math.gl/web-mercator" "^3.6.2"
-    "@probe.gl/env" "^3.5.0"
-    "@probe.gl/log" "^3.5.0"
-    "@probe.gl/stats" "^3.5.0"
+    "@loaders.gl/core" "^3.1.5"
+    "@loaders.gl/images" "^3.1.5"
+    "@luma.gl/core" "^8.5.10"
+    "@math.gl/web-mercator" "^3.5.6"
     gl-matrix "^3.0.0"
-    math.gl "^3.6.2"
-    mjolnir.js "^2.7.0"
+    math.gl "^3.5.4"
+    mjolnir.js "^2.5.0"
+    probe.gl "^3.4.0"
 
-"@deck.gl/extensions@8.9.16":
-  version "8.9.16"
-  resolved "https://artifactory.phonepe.com/repository/npm-all/@deck.gl/extensions/-/extensions-8.9.16.tgz#2176598d4288b57d1e147902106c6c7287940859"
-  integrity sha512-N7Ln7sOQIYpgd+ChqrjS+tyRN0pOS0bp7NDP7C5ilffkQo4DuTsKGE9jBWQm24KFNfeVXUdvIKeHqCZ3L3Vn/w==
+"@deck.gl/extensions@8.6.8":
+  version "8.6.8"
+  resolved "https://artifactory.phonepe.com/repository/npm-all/@deck.gl/extensions/-/extensions-8.6.8.tgz#d2fae46241ab19077bd506d3a849f0fbde00c97d"
+  integrity sha512-BUfh3Nsb4BaiftplwESu0hJXd99YCmACytD0F5h/6PI5+gtDQC90Jm93wqwpUKzU9wABSwhRWRfVFyNK1KTIHQ==
   dependencies:
-    "@luma.gl/shadertools" "^8.5.20"
+    "@luma.gl/shadertools" "^8.5.10"
 
-"@deck.gl/geo-layers@8.9.16":
-  version "8.9.16"
-  resolved "https://artifactory.phonepe.com/repository/npm-all/@deck.gl/geo-layers/-/geo-layers-8.9.16.tgz#b481aa930546759114b81879d6b89dad12bec66e"
-  integrity sha512-hSnBZ3hHdQTc0IQGq9rSxUpnBnElgfWJA/t+sS08plX5vBtrrcKCiohzkgM4lFVLWGlJtLckWzMHk6EkJb84zw==
+"@deck.gl/geo-layers@8.6.8":
+  version "8.6.8"
+  resolved "https://artifactory.phonepe.com/repository/npm-all/@deck.gl/geo-layers/-/geo-layers-8.6.8.tgz#4b88efa4acf1e8127c701931de75272237ff02b7"
+  integrity sha512-rWrKVrcQijbivPGU8clNsUieRBGb4j1XsIVCpoznMz3e9T1p2DeHqVjrz4XoXGiZVAVKzZP7PJx4nYkzbhqocA==
   dependencies:
-    "@loaders.gl/3d-tiles" "^3.4.2"
-    "@loaders.gl/gis" "^3.4.2"
-    "@loaders.gl/loader-utils" "^3.4.2"
-    "@loaders.gl/mvt" "^3.4.2"
-    "@loaders.gl/schema" "^3.4.2"
-    "@loaders.gl/terrain" "^3.4.2"
-    "@loaders.gl/tiles" "^3.4.2"
-    "@loaders.gl/wms" "^3.4.2"
-    "@luma.gl/constants" "^8.5.20"
-    "@luma.gl/experimental" "^8.5.20"
-    "@math.gl/core" "^3.6.2"
-    "@math.gl/culling" "^3.6.2"
-    "@math.gl/web-mercator" "^3.6.2"
-    "@types/geojson" "^7946.0.8"
-    h3-js "^3.7.0"
+    "@loaders.gl/3d-tiles" "^3.1.5"
+    "@loaders.gl/gis" "^3.1.5"
+    "@loaders.gl/loader-utils" "^3.1.5"
+    "@loaders.gl/mvt" "^3.1.5"
+    "@loaders.gl/terrain" "^3.1.5"
+    "@loaders.gl/tiles" "^3.1.5"
+    "@luma.gl/experimental" "^8.5.10"
+    "@math.gl/culling" "^3.5.6"
+    "@math.gl/web-mercator" "^3.5.6"
+    h3-js "^3.6.0"
     long "^3.2.0"
+    math.gl "^3.5.6"
 
-"@deck.gl/google-maps@8.9.16":
-  version "8.9.16"
-  resolved "https://artifactory.phonepe.com/repository/npm-all/@deck.gl/google-maps/-/google-maps-8.9.16.tgz#f106e65c44782019d59cbd4cb65f70519ab6e271"
-  integrity sha512-ePeBW+v9iniVb6ABvBou3HHeojoez88NNWPv5SrbTDk7CbOFxfim58dAkIZUgRZcEBz16BsxWZ7Z8peDsM/dcA==
+"@deck.gl/google-maps@8.6.8":
+  version "8.6.8"
+  resolved "https://artifactory.phonepe.com/repository/npm-all/@deck.gl/google-maps/-/google-maps-8.6.8.tgz#7ba1d14081d4ccf74de70a79d9b503b17626f44d"
+  integrity sha512-fnSD5089y61MDGhMZB9rs3e3ZnTiTJAJnWn+NDVCEf9noP1fQw09wtAzrMP0dhaX4P7DZ+1grsslOkGlWw4Mvw==
 
-"@deck.gl/json@8.9.16":
-  version "8.9.16"
-  resolved "https://artifactory.phonepe.com/repository/npm-all/@deck.gl/json/-/json-8.9.16.tgz#5ff49a3c4623274e8861ef0ef2fdb9e42040a8af"
-  integrity sha512-6vy3iq9hk2UD85a82Pgdpk6wNMkRwbWNTcoG4sSOfKLdBncHOOoUFPRXcPr0eYGfnmfUc9jra0Oc6jUXOxGnxg==
+"@deck.gl/json@8.6.8":
+  version "8.6.8"
+  resolved "https://artifactory.phonepe.com/repository/npm-all/@deck.gl/json/-/json-8.6.8.tgz#c568f71e1cc84bf1c03e4139fddbb587ed947408"
+  integrity sha512-CTWRWrLCqT2ewL+bFpDuN9EB8MDzqKzGM/5dXI8JXQvYPygfYi6iRaNenaRnRMgoD00ciG+LdAYxarus6i4WkQ==
   dependencies:
     d3-dsv "^1.0.8"
     expression-eval "^2.0.0"
 
-"@deck.gl/layers@8.9.16":
-  version "8.9.16"
-  resolved "https://artifactory.phonepe.com/repository/npm-all/@deck.gl/layers/-/layers-8.9.16.tgz#f61633358852225080821d3fff50fbe2e1eb10ee"
-  integrity sha512-YGBQlgkPjpi3HaTFNgngstyprWNo9GTIPQC+UQ7md+Q6r+h4W2GTGtdNTJvw7oucLu1G4J/rlVLjXfRcFziyCA==
+"@deck.gl/layers@8.6.8":
+  version "8.6.8"
+  resolved "https://artifactory.phonepe.com/repository/npm-all/@deck.gl/layers/-/layers-8.6.8.tgz#5fe54402fca8f4f2020df199fae699134f5c92f3"
+  integrity sha512-g3+ADzs6ekjTRWy9a/29iS4pTm+oOLsj9vCtXIkFXKj41UkN93KQI+QU+ihU0p52jzD6CHViKKJJGt5g8X2Xhg==
   dependencies:
-    "@loaders.gl/images" "^3.4.2"
-    "@loaders.gl/schema" "^3.4.2"
-    "@luma.gl/constants" "^8.5.20"
-    "@mapbox/tiny-sdf" "^2.0.5"
-    "@math.gl/core" "^3.6.2"
-    "@math.gl/polygon" "^3.6.2"
-    "@math.gl/web-mercator" "^3.6.2"
-    earcut "^2.2.4"
+    "@loaders.gl/images" "^3.1.5"
+    "@mapbox/tiny-sdf" "^1.1.0"
+    "@math.gl/polygon" "^3.5.6"
+    earcut "^2.0.6"
 
-"@deck.gl/mapbox@8.9.16":
-  version "8.9.16"
-  resolved "https://artifactory.phonepe.com/repository/npm-all/@deck.gl/mapbox/-/mapbox-8.9.16.tgz#36e2f250e620780a677f58b20db866893a873ab5"
-  integrity sha512-JrBs6JwuaSzvWZY+TSueAEbe0rA3z79bMNfxyKjMVnxzPWsXO4rZCUN6xSJyVLk5E6CWN+7GI/2mTuAOkqNduw==
+"@deck.gl/mapbox@8.6.8":
+  version "8.6.8"
+  resolved "https://artifactory.phonepe.com/repository/npm-all/@deck.gl/mapbox/-/mapbox-8.6.8.tgz#94e25be7c1de2dd193e8cc01e0c5e6fe17372784"
+  integrity sha512-RQRDxmCeFmH859ryRhYrClvAVVMsxj42ZQjHzJjE3YISDbD9rO3omBXCaw2GgivCTBET523vqh2HgQzZ08qUpg==
+
+"@deck.gl/mesh-layers@8.6.8":
+  version "8.6.8"
+  resolved "https://artifactory.phonepe.com/repository/npm-all/@deck.gl/mesh-layers/-/mesh-layers-8.6.8.tgz#327698840e7a1cac869465bc59415245144e967f"
+  integrity sha512-G8ft6U5BSazJOjaKqzPqcQ8Lqxl63LwGGjxNdemeOA29KrfIMEfKRlQi+sWCcnK0moT5/vMhXeg4ufL87OyttQ==
   dependencies:
-    "@types/mapbox-gl" "^2.6.3"
+    "@loaders.gl/gltf" "^3.1.5"
+    "@luma.gl/experimental" "^8.5.10"
+    "@luma.gl/shadertools" "^8.5.10"
 
-"@deck.gl/mesh-layers@8.9.16":
-  version "8.9.16"
-  resolved "https://artifactory.phonepe.com/repository/npm-all/@deck.gl/mesh-layers/-/mesh-layers-8.9.16.tgz#c5bc580a8771f863437c36e7c9cd8857bafddd5d"
-  integrity sha512-Teq/XCSZl3Nkw3vTE/LgJ4+7YJ6654ilzoUCLZvXjdBGVfONWMi1+FH/57cXRv2EEMLgRZcMd0cXODC50V2ebA==
+"@deck.gl/react@8.6.8":
+  version "8.6.8"
+  resolved "https://artifactory.phonepe.com/repository/npm-all/@deck.gl/react/-/react-8.6.8.tgz#52cf34c3ee4b33f83a433be37543dc9ed67765d9"
+  integrity sha512-cVpVFB0crOh+XV+B/lMXf7TdIOEk7YokyxdNFciF3SSIAfFDdyKlfTutKhu/lCnlxSkHGAi7CMzWhnq9jwvNHA==
   dependencies:
-    "@loaders.gl/gltf" "^3.4.2"
-    "@luma.gl/constants" "^8.5.20"
-    "@luma.gl/experimental" "^8.5.20"
-    "@luma.gl/shadertools" "^8.5.20"
-
-"@deck.gl/react@8.9.16":
-  version "8.9.16"
-  resolved "https://artifactory.phonepe.com/repository/npm-all/@deck.gl/react/-/react-8.9.16.tgz#fff7b3a25d498771fa556a8d75ebfeb045cbaf6f"
-  integrity sha512-kNVgZ+gFYPrm97jaPCGQ+2sK1vcghiCuutu+FVQgPPhmclFXszhgtyqcU1Ut5993LoMs9KXGFh1iP7lvBjUMgg==
+    prop-types "^15.6.0"
 
 "@discoveryjs/json-ext@0.5.7":
   version "0.5.7"
@@ -2172,241 +2147,217 @@
   resolved "https://artifactory.phonepe.com/repository/npm-all/@lmdb/lmdb-win32-x64/-/lmdb-win32-x64-2.5.3.tgz#c72e8b6faae31d925d23a6db0379cc3fe0216fdd"
   integrity sha512-cK+Elf3RjEzrm3SerAhrFWL5oQAsZSJ/LmjL1joIpTfEP1etJJ9CTRvdaV6XLYAxaEkfdhk/9hOvHLbR9yIhCA==
 
-"@loaders.gl/3d-tiles@^3.4.2":
-  version "3.4.4"
-  resolved "https://artifactory.phonepe.com/repository/npm-all/@loaders.gl/3d-tiles/-/3d-tiles-3.4.4.tgz#e80f930fd7c318add0ef9df0699c623611c6fec6"
-  integrity sha512-o6z8h5541OYTQT546p1FJlMjiqFvTu29C6W9F9X3rPIUdnBirTpCubgpHcAw53AIDOrvlIxBKH/KDkqoxFIylQ==
+"@loaders.gl/3d-tiles@^3.1.5":
+  version "3.4.14"
+  resolved "https://artifactory.phonepe.com/repository/npm-all/@loaders.gl/3d-tiles/-/3d-tiles-3.4.14.tgz#c04781acf377e13c16b41eeaa14e46dfc96c90ca"
+  integrity sha512-cxStTSLIJgRZnkTBYTcp9FPVBQWQlJMzW1LRlaKWiwAHkOKBElszzApIIEvRvZGSrs8k8TUi6BJ1Y41iiANF7w==
   dependencies:
-    "@loaders.gl/draco" "3.4.4"
-    "@loaders.gl/gltf" "3.4.4"
-    "@loaders.gl/loader-utils" "3.4.4"
-    "@loaders.gl/math" "3.4.4"
-    "@loaders.gl/tiles" "3.4.4"
+    "@loaders.gl/draco" "3.4.14"
+    "@loaders.gl/gltf" "3.4.14"
+    "@loaders.gl/loader-utils" "3.4.14"
+    "@loaders.gl/math" "3.4.14"
+    "@loaders.gl/tiles" "3.4.14"
     "@math.gl/core" "^3.5.1"
     "@math.gl/geospatial" "^3.5.1"
     long "^5.2.1"
 
-"@loaders.gl/core@^3.4.2":
-  version "3.4.4"
-  resolved "https://artifactory.phonepe.com/repository/npm-all/@loaders.gl/core/-/core-3.4.4.tgz#65c182fcf9e7e6536ac7d27d87635a8721843a95"
-  integrity sha512-uutqjvf91WJZx7WbSmJy75AHFNCPDnnweFnVmdAEflF6ohc+uAdjltqz6tGD3PxbT8LjNLTOk60kxyC/QwDBqQ==
+"@loaders.gl/core@^3.1.5":
+  version "3.4.14"
+  resolved "https://artifactory.phonepe.com/repository/npm-all/@loaders.gl/core/-/core-3.4.14.tgz#79e5c54112f5bfe398da1718dc4fb661ffa213fd"
+  integrity sha512-5PFcjv7xC8AYL17juDMrvo8n0Fcwg9s8F4BaM2YCNUsb9RCI2SmLuIFJMcx1GgHO5vL0WiTIKO+JT4n1FuNR6w==
   dependencies:
     "@babel/runtime" "^7.3.1"
-    "@loaders.gl/loader-utils" "3.4.4"
-    "@loaders.gl/worker-utils" "3.4.4"
+    "@loaders.gl/loader-utils" "3.4.14"
+    "@loaders.gl/worker-utils" "3.4.14"
     "@probe.gl/log" "^4.0.1"
 
-"@loaders.gl/draco@3.4.4":
-  version "3.4.4"
-  resolved "https://artifactory.phonepe.com/repository/npm-all/@loaders.gl/draco/-/draco-3.4.4.tgz#cf2db51cf413a866363475da439382ef6878e579"
-  integrity sha512-VtJffpDbcdA0/uJzzJIET3B5j96cz6g5f93Wg2tlGtvnKZvJs4bjyojur4p7u5ElHJARm36F91N7Td4jGvMbYw==
+"@loaders.gl/draco@3.4.14":
+  version "3.4.14"
+  resolved "https://artifactory.phonepe.com/repository/npm-all/@loaders.gl/draco/-/draco-3.4.14.tgz#8555d9179db334faaded00d2902c318478a93b07"
+  integrity sha512-HwNFFt+dKZqFtzI0uVGvRkudFEZXxybJ+ZRsNkBbzAWoMM5L1TpuLs6DPsqPQUIT9HXNHzov18cZI0gK5bTJpg==
   dependencies:
     "@babel/runtime" "^7.3.1"
-    "@loaders.gl/loader-utils" "3.4.4"
-    "@loaders.gl/schema" "3.4.4"
-    "@loaders.gl/worker-utils" "3.4.4"
+    "@loaders.gl/loader-utils" "3.4.14"
+    "@loaders.gl/schema" "3.4.14"
+    "@loaders.gl/worker-utils" "3.4.14"
     draco3d "1.5.5"
 
-"@loaders.gl/gis@3.4.4", "@loaders.gl/gis@^3.4.2":
-  version "3.4.4"
-  resolved "https://artifactory.phonepe.com/repository/npm-all/@loaders.gl/gis/-/gis-3.4.4.tgz#74390f4271e26b0bcc83bbe5786947658c3093bd"
-  integrity sha512-QwGOdpaE/jb1KsgHEkkiUD7C+dHWSDJKfMKM5OStIMPABX0Cxd8MSqyQ8+BOFWM7kdqXdMvgRjB9912R6T4AHQ==
+"@loaders.gl/gis@3.4.14", "@loaders.gl/gis@^3.1.5":
+  version "3.4.14"
+  resolved "https://artifactory.phonepe.com/repository/npm-all/@loaders.gl/gis/-/gis-3.4.14.tgz#a9b3eed45e2a4465a754e3404061222c51b1334a"
+  integrity sha512-5cmhIwioPpSkfNzFRM3PbFDecjpYIhtEOFbryu3rE37npKHLTD2tF4ocQxUPB+QVED6GLwWBdzJIs64UWGrqjw==
   dependencies:
-    "@loaders.gl/loader-utils" "3.4.4"
-    "@loaders.gl/schema" "3.4.4"
+    "@loaders.gl/loader-utils" "3.4.14"
+    "@loaders.gl/schema" "3.4.14"
     "@mapbox/vector-tile" "^1.3.1"
     "@math.gl/polygon" "^3.5.1"
     pbf "^3.2.1"
 
-"@loaders.gl/gltf@3.4.4", "@loaders.gl/gltf@^3.4.2":
-  version "3.4.4"
-  resolved "https://artifactory.phonepe.com/repository/npm-all/@loaders.gl/gltf/-/gltf-3.4.4.tgz#9b68965432bebda85db05fd354cb348fab37f7a0"
-  integrity sha512-8dbyZChWXku+OoL64rccFa60uxBhbRLdDelfCZqopRxwI/JF8ZCAEGuoFAftw84sU97JmfJbnCtcMMc8bebv4w==
+"@loaders.gl/gltf@3.4.14", "@loaders.gl/gltf@^3.1.5":
+  version "3.4.14"
+  resolved "https://artifactory.phonepe.com/repository/npm-all/@loaders.gl/gltf/-/gltf-3.4.14.tgz#8677d6793cf0827dee52711e55fbdc445e9f9bb8"
+  integrity sha512-jv+B5S/taiwzXAOu5D9nk1jjU9+JCCr/6/nGguCE2Ya3IX7CI1Nlnp20eKKhW8ZCEokZavMNT0bNbiJ5ahEFjA==
   dependencies:
-    "@loaders.gl/draco" "3.4.4"
-    "@loaders.gl/images" "3.4.4"
-    "@loaders.gl/loader-utils" "3.4.4"
-    "@loaders.gl/textures" "3.4.4"
+    "@loaders.gl/draco" "3.4.14"
+    "@loaders.gl/images" "3.4.14"
+    "@loaders.gl/loader-utils" "3.4.14"
+    "@loaders.gl/textures" "3.4.14"
     "@math.gl/core" "^3.5.1"
 
-"@loaders.gl/images@3.4.4", "@loaders.gl/images@^3.4.2":
-  version "3.4.4"
-  resolved "https://artifactory.phonepe.com/repository/npm-all/@loaders.gl/images/-/images-3.4.4.tgz#ce0d56caac49ebf63f76a6234f1df4a7b8c99441"
-  integrity sha512-ViMh58oZ2GLsKCoYBH4nYMvi5fHeVZXiLAABVP+AVU54Jrf+PZYm8y8KaC22zBmGEZ15hGhJF/dNeOpgqZ+V4w==
+"@loaders.gl/images@3.4.14", "@loaders.gl/images@^3.1.5":
+  version "3.4.14"
+  resolved "https://artifactory.phonepe.com/repository/npm-all/@loaders.gl/images/-/images-3.4.14.tgz#d7a4950f11b48d028cf3719cf6498945f4a05c14"
+  integrity sha512-tL447hTWhOKBOB87SE4hvlC8OkbRT0mEaW1a/wIS9f4HnYDa/ycRLMV+nvdvYMZur4isNPam44oiRqi7GcILkg==
   dependencies:
-    "@loaders.gl/loader-utils" "3.4.4"
+    "@loaders.gl/loader-utils" "3.4.14"
 
-"@loaders.gl/loader-utils@3.4.4", "@loaders.gl/loader-utils@^3.4.2":
-  version "3.4.4"
-  resolved "https://artifactory.phonepe.com/repository/npm-all/@loaders.gl/loader-utils/-/loader-utils-3.4.4.tgz#06a9185e6b9a6457aaaf4f5526dca25c9021ff25"
-  integrity sha512-EFY/YBniNyfZk0ojnBitl+xRL3Du8tinOwdFnWD0rVIf61+bFifFI0fJys8/tgrlF6sfiKdYbupow8G/a3xF2g==
+"@loaders.gl/loader-utils@3.4.14", "@loaders.gl/loader-utils@^3.1.5":
+  version "3.4.14"
+  resolved "https://artifactory.phonepe.com/repository/npm-all/@loaders.gl/loader-utils/-/loader-utils-3.4.14.tgz#d94decc279fd2304b8762c87d8d9626058d91f21"
+  integrity sha512-HCTY2/F83RLbZWcTvWLVJ1vke3dl6Bye20HU1AqkA37J2vzHwOZ8kj6eee8eeSkIkf7VIFwjyhVJxe0flQE/Bw==
   dependencies:
     "@babel/runtime" "^7.3.1"
-    "@loaders.gl/worker-utils" "3.4.4"
+    "@loaders.gl/worker-utils" "3.4.14"
     "@probe.gl/stats" "^4.0.1"
 
-"@loaders.gl/math@3.4.4":
-  version "3.4.4"
-  resolved "https://artifactory.phonepe.com/repository/npm-all/@loaders.gl/math/-/math-3.4.4.tgz#4e427fdd1bd954b4667303df71ae21cbe1dacad3"
-  integrity sha512-l5ZGV7gAznj0nFjfiKIP9qIrSKLLiaRvGC2pmbM4J+2A674Sj59WwoZiASYNevOlByjScIwyZWe62wcneuyIWw==
+"@loaders.gl/math@3.4.14":
+  version "3.4.14"
+  resolved "https://artifactory.phonepe.com/repository/npm-all/@loaders.gl/math/-/math-3.4.14.tgz#c27993f0dbe5a88f3ffa07e5240ce27ea5e92392"
+  integrity sha512-OBEVX6Q5pMipbCAiZyX2+q1zRd0nw8M2dclpny05on8700OaKMwfs47wEUnbfCU3iyHad3sgsAxN3EIh+kuo9Q==
   dependencies:
-    "@loaders.gl/images" "3.4.4"
-    "@loaders.gl/loader-utils" "3.4.4"
+    "@loaders.gl/images" "3.4.14"
+    "@loaders.gl/loader-utils" "3.4.14"
     "@math.gl/core" "^3.5.1"
 
-"@loaders.gl/mvt@^3.4.2":
-  version "3.4.4"
-  resolved "https://artifactory.phonepe.com/repository/npm-all/@loaders.gl/mvt/-/mvt-3.4.4.tgz#7c7559912ed3ef6e995e0baae20cc7c6b090375b"
-  integrity sha512-qxGe+EmuaDlXBs/EeBFzIKipgv+YrAm2BlHzyxLOsdBVmay9q31OYCqdigVw3Fc5h30D65hOfBC6k1lKo4OUyw==
+"@loaders.gl/mvt@^3.1.5":
+  version "3.4.14"
+  resolved "https://artifactory.phonepe.com/repository/npm-all/@loaders.gl/mvt/-/mvt-3.4.14.tgz#fee16db321301e94b329c6be9db9420db0be17c8"
+  integrity sha512-tozGmWvsJacjaLavjX4S/5yNDV9S4wJb7+vPG/nXWX2gTtgZ1mxcFQAtAJjokqpy37d1ZhLt+TXh0HrLoTmRgw==
   dependencies:
-    "@loaders.gl/gis" "3.4.4"
-    "@loaders.gl/loader-utils" "3.4.4"
-    "@loaders.gl/schema" "3.4.4"
+    "@loaders.gl/gis" "3.4.14"
+    "@loaders.gl/loader-utils" "3.4.14"
+    "@loaders.gl/schema" "3.4.14"
     "@math.gl/polygon" "^3.5.1"
     pbf "^3.2.1"
 
-"@loaders.gl/schema@3.4.4", "@loaders.gl/schema@^3.4.2":
-  version "3.4.4"
-  resolved "https://artifactory.phonepe.com/repository/npm-all/@loaders.gl/schema/-/schema-3.4.4.tgz#551c74a03a6d0f82913125bf2aca3254de67e0cb"
-  integrity sha512-+lESS+cUSgXst9kxaW2LTxWMVMrT96cv0TWfsSryA11EVsxr50aSPWC+K0BHe7k60+80pQWEt4iyMRgVHM+6tg==
+"@loaders.gl/schema@3.4.14":
+  version "3.4.14"
+  resolved "https://artifactory.phonepe.com/repository/npm-all/@loaders.gl/schema/-/schema-3.4.14.tgz#6f145065a2abaf402aa419cfa25ec7f1fdeed487"
+  integrity sha512-r6BEDfUvbvzgUnh/MtkR5RzrkIwo1x1jtPFRTSJVsIZO7arXXlu3blffuv5ppEkKpNZ1Xzd9WtHp/JIkuctsmw==
   dependencies:
     "@types/geojson" "^7946.0.7"
 
-"@loaders.gl/terrain@^3.4.2":
-  version "3.4.4"
-  resolved "https://artifactory.phonepe.com/repository/npm-all/@loaders.gl/terrain/-/terrain-3.4.4.tgz#4af56000d7b0722a421282621ad3c625fc7142c4"
-  integrity sha512-IXX9uBlhRaehKMkFBmIclbexygTkRtDXTGg1r5p+SOITTnt1QYCM2J2q49Fntpi19reyVl9n+DzA81Pb8YeNLg==
+"@loaders.gl/terrain@^3.1.5":
+  version "3.4.14"
+  resolved "https://artifactory.phonepe.com/repository/npm-all/@loaders.gl/terrain/-/terrain-3.4.14.tgz#8cd469b356b94c0d31ffc987c9166ccd33fe1d86"
+  integrity sha512-vhchEVkPaWXnqd2ofujG2AEnBsk4hEw6LWSaFY7E3VMzNhI9l2EHvyU3+Hs03jYbXM4oLlQPGqd/T7x+5IMtig==
   dependencies:
     "@babel/runtime" "^7.3.1"
-    "@loaders.gl/images" "3.4.4"
-    "@loaders.gl/loader-utils" "3.4.4"
-    "@loaders.gl/schema" "3.4.4"
+    "@loaders.gl/images" "3.4.14"
+    "@loaders.gl/loader-utils" "3.4.14"
+    "@loaders.gl/schema" "3.4.14"
     "@mapbox/martini" "^0.2.0"
 
-"@loaders.gl/textures@3.4.4":
-  version "3.4.4"
-  resolved "https://artifactory.phonepe.com/repository/npm-all/@loaders.gl/textures/-/textures-3.4.4.tgz#9d5199ad49d4c2e30f21b170a717844dd143ffc0"
-  integrity sha512-CD1CPKvXJy3TzzCq42xpwrpYdjimJ7bKf5GSwDs2+qx/fZDnmJBk9z/762VzXyUwTpgGFk3XzbEwkP6H4vkESg==
+"@loaders.gl/textures@3.4.14":
+  version "3.4.14"
+  resolved "https://artifactory.phonepe.com/repository/npm-all/@loaders.gl/textures/-/textures-3.4.14.tgz#a229ff70592b7a90af96fdd361cda48b9c95bec9"
+  integrity sha512-iKDHL2ZlOUud4/e3g0p0SyvkukznopYy6La3O6I9vDfKp8peuKMRRcTfFfd/zH0OqQC0hIhCXNz46vRLu7h6ng==
   dependencies:
-    "@loaders.gl/images" "3.4.4"
-    "@loaders.gl/loader-utils" "3.4.4"
-    "@loaders.gl/schema" "3.4.4"
-    "@loaders.gl/worker-utils" "3.4.4"
+    "@loaders.gl/images" "3.4.14"
+    "@loaders.gl/loader-utils" "3.4.14"
+    "@loaders.gl/schema" "3.4.14"
+    "@loaders.gl/worker-utils" "3.4.14"
     ktx-parse "^0.0.4"
     texture-compressor "^1.0.2"
 
-"@loaders.gl/tiles@3.4.4", "@loaders.gl/tiles@^3.4.2":
-  version "3.4.4"
-  resolved "https://artifactory.phonepe.com/repository/npm-all/@loaders.gl/tiles/-/tiles-3.4.4.tgz#8e0597a7cda501e4a1a6a35d6434f27407a487d3"
-  integrity sha512-Z2doHX4+9RTDpQZJ2EHqxcwXxvqWkJoD8i4wh/DvSZgp9Ccot4L7wb907gHyYvDZ3lzQc0mx7LVcC6BBNvKS8w==
+"@loaders.gl/tiles@3.4.14", "@loaders.gl/tiles@^3.1.5":
+  version "3.4.14"
+  resolved "https://artifactory.phonepe.com/repository/npm-all/@loaders.gl/tiles/-/tiles-3.4.14.tgz#8513426ae4965a9c6200f9d61902ce7af4f276cf"
+  integrity sha512-an3scxl65r74LW4WoIGgluBmQpMY9eb381y9mZmREphTP6bWEj96fL/tiR+G6TiE6HJqTv8O3PH6xwI9OQmEJg==
   dependencies:
-    "@loaders.gl/loader-utils" "3.4.4"
-    "@loaders.gl/math" "3.4.4"
+    "@loaders.gl/loader-utils" "3.4.14"
+    "@loaders.gl/math" "3.4.14"
     "@math.gl/core" "^3.5.1"
     "@math.gl/culling" "^3.5.1"
     "@math.gl/geospatial" "^3.5.1"
     "@math.gl/web-mercator" "^3.5.1"
     "@probe.gl/stats" "^4.0.1"
 
-"@loaders.gl/wms@^3.4.2":
-  version "3.4.4"
-  resolved "https://artifactory.phonepe.com/repository/npm-all/@loaders.gl/wms/-/wms-3.4.4.tgz#447124ee599d3c45ca668f3aa36776f449b47108"
-  integrity sha512-CVYldmVQq9rADw6ex5rLc0mrhqvq5LogUGQHAdRgU2HfpdLEVYjHOJuPzmZfDVQHMNw6a9QQBo54thjSQn5BbA==
-  dependencies:
-    "@babel/runtime" "^7.3.1"
-    "@loaders.gl/images" "3.4.4"
-    "@loaders.gl/loader-utils" "3.4.4"
-    "@loaders.gl/schema" "3.4.4"
-    "@loaders.gl/xml" "3.4.4"
-    "@turf/rewind" "^5.1.5"
-    deep-strict-equal "^0.2.0"
-    lerc "^4.0.1"
-
-"@loaders.gl/worker-utils@3.4.4":
-  version "3.4.4"
-  resolved "https://artifactory.phonepe.com/repository/npm-all/@loaders.gl/worker-utils/-/worker-utils-3.4.4.tgz#4447814e4746aa206771307429fd1174e720131e"
-  integrity sha512-ltqMd+BsAk3QGPLycZODukL1wNyBEb04X6wpI3rC5NWByzwSippwWTW4g4QnS3Q9zgMFV4jR/YV6CRp/GiVzvQ==
+"@loaders.gl/worker-utils@3.4.14":
+  version "3.4.14"
+  resolved "https://artifactory.phonepe.com/repository/npm-all/@loaders.gl/worker-utils/-/worker-utils-3.4.14.tgz#5391a416a3d60e03b9edcedb285af44312d40d2e"
+  integrity sha512-PUSwxoAYbskisXd0KfYEQ902b0igBA2UAWdP6PzPvY+tJmobfh74dTNwrrBQ1rGXQxxmGx6zc6/ksX6mlIzIrg==
   dependencies:
     "@babel/runtime" "^7.3.1"
 
-"@loaders.gl/xml@3.4.4":
-  version "3.4.4"
-  resolved "https://artifactory.phonepe.com/repository/npm-all/@loaders.gl/xml/-/xml-3.4.4.tgz#e15b3bc25c2f60776ab2557752cb0981b98725ec"
-  integrity sha512-y8idCKtyjVsIIpDDxZ8K53nLNJpzEffBadPNWfuhWWXCggOuQZhrnBWKnNrBu9GeO1ShYwrN8ea7GKdALl4fhA==
-  dependencies:
-    "@babel/runtime" "^7.3.1"
-    "@loaders.gl/loader-utils" "3.4.4"
-    "@loaders.gl/schema" "3.4.4"
-    fast-xml-parser "^4.1.3"
+"@luma.gl/constants@8.5.21":
+  version "8.5.21"
+  resolved "https://artifactory.phonepe.com/repository/npm-all/@luma.gl/constants/-/constants-8.5.21.tgz#81825e9bd9bdf4a9449bcface8b504389f65f634"
+  integrity sha512-aJxayGxTT+IRd1vfpcgD/cKSCiVJjBNiuiChS96VulrmCvkzUOLvYXr42y5qKB4RyR7vOIda5uQprNzoHrhQAA==
 
-"@luma.gl/constants@8.5.20", "@luma.gl/constants@^8.5.20":
-  version "8.5.20"
-  resolved "https://artifactory.phonepe.com/repository/npm-all/@luma.gl/constants/-/constants-8.5.20.tgz#91de116f68110fb28a000b59747d34d54bc06ab2"
-  integrity sha512-5yG+ybkUZ4j6kLPWMZjN4Hun2yLB0MyEpNCRKAUN9/yS9UIWA7unyVxjSf2vnE7k/7dywtxlbXegASNFgNVGxw==
-
-"@luma.gl/core@^8.5.20":
-  version "8.5.20"
-  resolved "https://artifactory.phonepe.com/repository/npm-all/@luma.gl/core/-/core-8.5.20.tgz#8b6cea7b5d7230e8b2848c310fc092af2c652571"
-  integrity sha512-xJr96G6vhYcznYHC84fbeOG3fgNM4lFwj9bd0VPcg/Kfe8otUeN1Hl0AKHCCtNn48PiMSg3LKbaiRfNUMhaffQ==
+"@luma.gl/core@^8.5.10":
+  version "8.5.21"
+  resolved "https://artifactory.phonepe.com/repository/npm-all/@luma.gl/core/-/core-8.5.21.tgz#dc630f1ea18900287ac8da60724d0d8f783b31b1"
+  integrity sha512-11jQJQEMoR/IN2oIsd4zFxiQJk6FE+xgVIMUcsCTBuzafTtQZ8Po9df8mt+MVewpDyBlTVs6g8nxHRH4np1ukA==
   dependencies:
     "@babel/runtime" "^7.0.0"
-    "@luma.gl/constants" "8.5.20"
-    "@luma.gl/engine" "8.5.20"
-    "@luma.gl/gltools" "8.5.20"
-    "@luma.gl/shadertools" "8.5.20"
-    "@luma.gl/webgl" "8.5.20"
+    "@luma.gl/constants" "8.5.21"
+    "@luma.gl/engine" "8.5.21"
+    "@luma.gl/gltools" "8.5.21"
+    "@luma.gl/shadertools" "8.5.21"
+    "@luma.gl/webgl" "8.5.21"
 
-"@luma.gl/engine@8.5.20":
-  version "8.5.20"
-  resolved "https://artifactory.phonepe.com/repository/npm-all/@luma.gl/engine/-/engine-8.5.20.tgz#5ef3fa7b69a3bcfeda5991ed9f1d75445cbfbf13"
-  integrity sha512-+0ryJ/4gL1pWaEgZimY21jUPt1LYiO6Cqte8TNUprCfAHoAStsuzD7jwgEqnM6jJOUEdIxQ3w0z3Dzw/0KIE+w==
+"@luma.gl/engine@8.5.21":
+  version "8.5.21"
+  resolved "https://artifactory.phonepe.com/repository/npm-all/@luma.gl/engine/-/engine-8.5.21.tgz#bc8e55371fb95e33fec195c08abf35598c55da42"
+  integrity sha512-IG3WQSKXFNUEs8QG7ZjHtGiOtsakUu+BAxtJ6997A6/F06yynZ44tPe5NU70jG9Yfu3kV0LykPZg7hO3vXZDiA==
   dependencies:
     "@babel/runtime" "^7.0.0"
-    "@luma.gl/constants" "8.5.20"
-    "@luma.gl/gltools" "8.5.20"
-    "@luma.gl/shadertools" "8.5.20"
-    "@luma.gl/webgl" "8.5.20"
+    "@luma.gl/constants" "8.5.21"
+    "@luma.gl/gltools" "8.5.21"
+    "@luma.gl/shadertools" "8.5.21"
+    "@luma.gl/webgl" "8.5.21"
     "@math.gl/core" "^3.5.0"
     "@probe.gl/env" "^3.5.0"
     "@probe.gl/stats" "^3.5.0"
     "@types/offscreencanvas" "^2019.7.0"
 
-"@luma.gl/experimental@^8.5.20":
-  version "8.5.20"
-  resolved "https://artifactory.phonepe.com/repository/npm-all/@luma.gl/experimental/-/experimental-8.5.20.tgz#1bb4c458eaadc81f357aead7b7d3067f7c665c94"
-  integrity sha512-V1Jp68rYMPtwMdf+50r3NSYsGV3srjwZ+lcK2ew4DshjedDbYwLqTGMWcOyBhY3K3aCl2LH3Fhn0hAY+3NTLGA==
+"@luma.gl/experimental@^8.5.10":
+  version "8.5.21"
+  resolved "https://artifactory.phonepe.com/repository/npm-all/@luma.gl/experimental/-/experimental-8.5.21.tgz#1ab5ad084202ae3c05e16b7e4b430c791f86a50d"
+  integrity sha512-uFKPChGofyihOKxtqJy78QCQCDFnuMTK4QHrUX/qiTnvFSO8BgtTUevKvWGN9lBvq+uDD0lSieeF9yBzhQfAzw==
   dependencies:
-    "@luma.gl/constants" "8.5.20"
+    "@luma.gl/constants" "8.5.21"
     "@math.gl/core" "^3.5.0"
     earcut "^2.0.6"
 
-"@luma.gl/gltools@8.5.20":
-  version "8.5.20"
-  resolved "https://artifactory.phonepe.com/repository/npm-all/@luma.gl/gltools/-/gltools-8.5.20.tgz#eb35b44b185a83e2e46f1a4f61b51661b95aaf32"
-  integrity sha512-5pP6ph9FSX5gHiVWQM1DmYRUnriklzKUG9yaqlQsKEqCFsOcKB0EfK3MfBVXIfsOdP/1bJZ9Dlz/zV19soWVhg==
+"@luma.gl/gltools@8.5.21":
+  version "8.5.21"
+  resolved "https://artifactory.phonepe.com/repository/npm-all/@luma.gl/gltools/-/gltools-8.5.21.tgz#1077305a30712f20cd904c2e4cbe5b9263b7d138"
+  integrity sha512-6qZ0LaT2Mxa4AJT5F44TFoaziokYiHUwO45vnM/NYUOIu9xevcmS6VtToawytMEACGL6PDeDyVqP3Y80SDzq5g==
   dependencies:
     "@babel/runtime" "^7.0.0"
-    "@luma.gl/constants" "8.5.20"
+    "@luma.gl/constants" "8.5.21"
     "@probe.gl/env" "^3.5.0"
     "@probe.gl/log" "^3.5.0"
     "@types/offscreencanvas" "^2019.7.0"
 
-"@luma.gl/shadertools@8.5.20", "@luma.gl/shadertools@^8.5.20":
-  version "8.5.20"
-  resolved "https://artifactory.phonepe.com/repository/npm-all/@luma.gl/shadertools/-/shadertools-8.5.20.tgz#ee09f3880acdd1599619dead3ca5fbe4116bb8b6"
-  integrity sha512-q1lrCZy1ncIFb4mMjsYgISLzNP6eMnhLUY+Oltj/qjAMcPEssCeHN2+XGfP/CVtU+O7sC+5JY2bQGaTs6HQ/Qw==
+"@luma.gl/shadertools@8.5.21", "@luma.gl/shadertools@^8.5.10":
+  version "8.5.21"
+  resolved "https://artifactory.phonepe.com/repository/npm-all/@luma.gl/shadertools/-/shadertools-8.5.21.tgz#9a8e087e39e34f055f9fdda9fac527c04f637b4e"
+  integrity sha512-WQah7yFDJ8cNCLPYpIm3r0wSlXLvjoA279fcknmATvvkW3/i8PcCJ/nYEBJO3hHEwwMQxD16+YZu/uwGiifLMg==
   dependencies:
     "@babel/runtime" "^7.0.0"
     "@math.gl/core" "^3.5.0"
 
-"@luma.gl/webgl@8.5.20", "@luma.gl/webgl@^8.5.20":
-  version "8.5.20"
-  resolved "https://artifactory.phonepe.com/repository/npm-all/@luma.gl/webgl/-/webgl-8.5.20.tgz#7eef0d695a2a62d0bbe57227c239930a4acf179f"
-  integrity sha512-p/kt9KztywH4l+09XHoZ4cPFOoE7xlZXIBMT8rxRVgfe1w0lvi7QYh4tOG7gk+iixQ34EyDQacoHCsabdpmqQg==
+"@luma.gl/webgl@8.5.21":
+  version "8.5.21"
+  resolved "https://artifactory.phonepe.com/repository/npm-all/@luma.gl/webgl/-/webgl-8.5.21.tgz#fe67bf19a41231840ca677ae702969c7a9a5d7a0"
+  integrity sha512-ZVLO4W5UuaOlzZIwmFWhnmZ1gYoU97a+heMqxLrSSmCUAsSu3ZETUex9gOmzdM1WWxcdWaa3M68rvKCNEgwz0Q==
   dependencies:
     "@babel/runtime" "^7.0.0"
-    "@luma.gl/constants" "8.5.20"
-    "@luma.gl/gltools" "8.5.20"
+    "@luma.gl/constants" "8.5.21"
+    "@luma.gl/gltools" "8.5.21"
     "@probe.gl/env" "^3.5.0"
     "@probe.gl/stats" "^3.5.0"
 
@@ -2420,17 +2371,10 @@
   resolved "https://artifactory.phonepe.com/repository/npm-all/@mapbox/point-geometry/-/point-geometry-0.1.0.tgz#8a83f9335c7860effa2eeeca254332aa0aeed8f2"
   integrity sha512-6j56HdLTwWGO0fJPlrZtdU/B13q8Uwmo18Ck2GnGgN9PCFyKTZ3UbXeEdRFh18i9XQ92eH2VdtpJHpBD3aripQ==
 
-"@mapbox/tile-cover@3.0.1":
-  version "3.0.1"
-  resolved "https://artifactory.phonepe.com/repository/npm-all/@mapbox/tile-cover/-/tile-cover-3.0.1.tgz#ad0dbe69d02e4e9ff74bf228b3ee8fa533034210"
-  integrity sha512-R8aoFY/87HWBOL9E2eBqzOY2lpfWYXCcTNgBpIxAv67rqQeD4IfnHD0iPXg/Z1cqXrklegEYZCp/7ZR/RsWqBQ==
-  dependencies:
-    tilebelt "^1.0.1"
-
-"@mapbox/tiny-sdf@^2.0.5":
-  version "2.0.6"
-  resolved "https://artifactory.phonepe.com/repository/npm-all/@mapbox/tiny-sdf/-/tiny-sdf-2.0.6.tgz#9a1d33e5018093e88f6a4df2343e886056287282"
-  integrity sha512-qMqa27TLw+ZQz5Jk+RcwZGH7BQf5G/TrutJhspsca/3SHwmgKQ1iq+d3Jxz5oysPVYTGP6aXxCo5Lk9Er6YBAA==
+"@mapbox/tiny-sdf@^1.1.0":
+  version "1.2.5"
+  resolved "https://artifactory.phonepe.com/repository/npm-all/@mapbox/tiny-sdf/-/tiny-sdf-1.2.5.tgz#424c620a96442b20402552be70a7f62a8407cc59"
+  integrity sha512-cD8A/zJlm6fdJOk6DqPUV8mcpyJkRz2x2R+/fYcWDYG3oWbG7/L7Yl/WqQ1VZCjnL9OTIMAn6c+BC5Eru4sQEw==
 
 "@mapbox/vector-tile@^1.3.1":
   version "1.3.1"
@@ -2439,7 +2383,7 @@
   dependencies:
     "@mapbox/point-geometry" "~0.1.0"
 
-"@math.gl/core@3.6.3", "@math.gl/core@^3.5.0", "@math.gl/core@^3.5.1", "@math.gl/core@^3.6.2":
+"@math.gl/core@3.6.3", "@math.gl/core@^3.5.0", "@math.gl/core@^3.5.1":
   version "3.6.3"
   resolved "https://artifactory.phonepe.com/repository/npm-all/@math.gl/core/-/core-3.6.3.tgz#a6bf796ed421093099749d609de8d99a3ac20a53"
   integrity sha512-jBABmDkj5uuuE0dTDmwwss7Cup5ZwQ6Qb7h1pgvtkEutTrhkcv8SuItQNXmF45494yIHeoGue08NlyeY6wxq2A==
@@ -2448,7 +2392,7 @@
     "@math.gl/types" "3.6.3"
     gl-matrix "^3.4.0"
 
-"@math.gl/culling@^3.5.1", "@math.gl/culling@^3.6.2":
+"@math.gl/culling@^3.5.1", "@math.gl/culling@^3.5.6":
   version "3.6.3"
   resolved "https://artifactory.phonepe.com/repository/npm-all/@math.gl/culling/-/culling-3.6.3.tgz#91cdfa496748e8873a2e6261415a27a27b6af5f2"
   integrity sha512-3UERXHbaPlM6pnTk2MI7LeQ5CoelDZzDzghTTcv+HdQCZsT/EOEuEdYimETHtSxiyiOmsX2Un65UBLYT/rbKZg==
@@ -2466,26 +2410,19 @@
     "@math.gl/core" "3.6.3"
     gl-matrix "^3.4.0"
 
-"@math.gl/polygon@^3.5.1", "@math.gl/polygon@^3.6.2":
+"@math.gl/polygon@^3.5.1", "@math.gl/polygon@^3.5.6":
   version "3.6.3"
   resolved "https://artifactory.phonepe.com/repository/npm-all/@math.gl/polygon/-/polygon-3.6.3.tgz#0c19c0b059cedde1cd760cc3796e9180f75bcbde"
   integrity sha512-FivQ1ZnYcAss1wVifOkHP/ZnlfQy1IL/769uzNtiHxwUbW0kZG3yyOZ9I7fwyzR5Hvqt3ErJKHjSYZr0uVlz5g==
   dependencies:
     "@math.gl/core" "3.6.3"
 
-"@math.gl/sun@^3.6.2":
-  version "3.6.3"
-  resolved "https://artifactory.phonepe.com/repository/npm-all/@math.gl/sun/-/sun-3.6.3.tgz#30c15612313b56349c568f21f39c0e0f0e77b2df"
-  integrity sha512-mrx6CGYYeTNSQttvcw0KVUy+35YDmnjMqpO/o0t06Vcghrt0HNruB/ScRgUSbJrgkbOg1Vcqm23HBd++clzQzw==
-  dependencies:
-    "@babel/runtime" "^7.12.0"
-
 "@math.gl/types@3.6.3":
   version "3.6.3"
   resolved "https://artifactory.phonepe.com/repository/npm-all/@math.gl/types/-/types-3.6.3.tgz#9fa9866feabcbb76de107d78ff3a89c0243ac374"
   integrity sha512-3uWLVXHY3jQxsXCr/UCNPSc2BG0hNUljhmOBt9l+lNFDp7zHgm0cK2Tw4kj2XfkJy4TgwZTBGwRDQgWEbLbdTA==
 
-"@math.gl/web-mercator@^3.5.1", "@math.gl/web-mercator@^3.6.2":
+"@math.gl/web-mercator@^3.5.1", "@math.gl/web-mercator@^3.5.4", "@math.gl/web-mercator@^3.5.6":
   version "3.6.3"
   resolved "https://artifactory.phonepe.com/repository/npm-all/@math.gl/web-mercator/-/web-mercator-3.6.3.tgz#ef91168e030eecffc788618d686e8a6c1d7a0bf8"
   integrity sha512-UVrkSOs02YLehKaehrxhAejYMurehIHPfFQvPFZmdJHglHOU4V2cCUApTVEwOksvCp161ypEqVp+9H6mGhTTcw==
@@ -2897,7 +2834,7 @@
   dependencies:
     "@babel/runtime" "^7.0.0"
 
-"@probe.gl/log@^3.5.0":
+"@probe.gl/log@3.6.0", "@probe.gl/log@^3.5.0":
   version "3.6.0"
   resolved "https://artifactory.phonepe.com/repository/npm-all/@probe.gl/log/-/log-3.6.0.tgz#c645bfd22b4769dc65161caa17f13bd2b231e413"
   integrity sha512-hjpyenpEvOdowgZ1qMeCJxfRD4JkKdlXz0RC14m42Un62NtOT+GpWyKA4LssT0+xyLULCByRAtG2fzZorpIAcA==
@@ -2913,7 +2850,7 @@
     "@babel/runtime" "^7.0.0"
     "@probe.gl/env" "4.0.4"
 
-"@probe.gl/stats@^3.5.0":
+"@probe.gl/stats@3.6.0", "@probe.gl/stats@^3.5.0":
   version "3.6.0"
   resolved "https://artifactory.phonepe.com/repository/npm-all/@probe.gl/stats/-/stats-3.6.0.tgz#a1bb12860fa6f40b9c028f9eb575d7ada0b4dbdd"
   integrity sha512-JdALQXB44OP4kUBN/UrQgzbJe4qokbVF4Y8lkIA8iVCFnjVowWIgkD/z/0QO65yELT54tTrtepw1jScjKB+rhQ==
@@ -3136,51 +3073,6 @@
   resolved "https://artifactory.phonepe.com/repository/npm-all/@trysound/sax/-/sax-0.2.0.tgz#cccaab758af56761eb7bf37af6f03f326dd798ad"
   integrity sha512-L7z9BgrNEcYyUYtF+HaEfiS5ebkh9jXqbszz7pC0hRBPaatV0XjSD3+eHrpqFemQfgwiFF0QPIarnIihIDn7OA==
 
-"@turf/boolean-clockwise@^5.1.5":
-  version "5.1.5"
-  resolved "https://artifactory.phonepe.com/repository/npm-all/@turf/boolean-clockwise/-/boolean-clockwise-5.1.5.tgz#3302b7dac62c5e291a0789e29af7283387fa9deb"
-  integrity sha512-FqbmEEOJ4rU4/2t7FKx0HUWmjFEVqR+NJrFP7ymGSjja2SQ7Q91nnBihGuT+yuHHl6ElMjQ3ttsB/eTmyCycxA==
-  dependencies:
-    "@turf/helpers" "^5.1.5"
-    "@turf/invariant" "^5.1.5"
-
-"@turf/clone@^5.1.5":
-  version "5.1.5"
-  resolved "https://artifactory.phonepe.com/repository/npm-all/@turf/clone/-/clone-5.1.5.tgz#253e8d35477181976e33adfab50a0f02a7f0e367"
-  integrity sha512-//pITsQ8xUdcQ9pVb4JqXiSqG4dos5Q9N4sYFoWghX21tfOV2dhc5TGqYOhnHrQS7RiKQL1vQ48kIK34gQ5oRg==
-  dependencies:
-    "@turf/helpers" "^5.1.5"
-
-"@turf/helpers@^5.1.5":
-  version "5.1.5"
-  resolved "https://artifactory.phonepe.com/repository/npm-all/@turf/helpers/-/helpers-5.1.5.tgz#153405227ab933d004a5bb9641a9ed999fcbe0cf"
-  integrity sha512-/lF+JR+qNDHZ8bF9d+Cp58nxtZWJ3sqFe6n3u3Vpj+/0cqkjk4nXKYBSY0azm+GIYB5mWKxUXvuP/m0ZnKj1bw==
-
-"@turf/invariant@^5.1.5":
-  version "5.2.0"
-  resolved "https://artifactory.phonepe.com/repository/npm-all/@turf/invariant/-/invariant-5.2.0.tgz#f0150ff7290b38577b73d088b7932c1ee0aa90a7"
-  integrity sha512-28RCBGvCYsajVkw2EydpzLdcYyhSA77LovuOvgCJplJWaNVyJYH6BOR3HR9w50MEkPqb/Vc/jdo6I6ermlRtQA==
-  dependencies:
-    "@turf/helpers" "^5.1.5"
-
-"@turf/meta@^5.1.5":
-  version "5.2.0"
-  resolved "https://artifactory.phonepe.com/repository/npm-all/@turf/meta/-/meta-5.2.0.tgz#3b1ad485ee0c3b0b1775132a32c384d53e4ba53d"
-  integrity sha512-ZjQ3Ii62X9FjnK4hhdsbT+64AYRpaI8XMBMcyftEOGSmPMUVnkbvuv3C9geuElAXfQU7Zk1oWGOcrGOD9zr78Q==
-  dependencies:
-    "@turf/helpers" "^5.1.5"
-
-"@turf/rewind@^5.1.5":
-  version "5.1.5"
-  resolved "https://artifactory.phonepe.com/repository/npm-all/@turf/rewind/-/rewind-5.1.5.tgz#9ea3db4a68b73c1fd1dd11f57631b143cfefa1c9"
-  integrity sha512-Gdem7JXNu+G4hMllQHXRFRihJl3+pNl7qY+l4qhQFxq+hiU1cQoVFnyoleIqWKIrdK/i2YubaSwc3SCM7N5mMw==
-  dependencies:
-    "@turf/boolean-clockwise" "^5.1.5"
-    "@turf/clone" "^5.1.5"
-    "@turf/helpers" "^5.1.5"
-    "@turf/invariant" "^5.1.5"
-    "@turf/meta" "^5.1.5"
-
 "@turist/fetch@^7.2.0":
   version "7.2.0"
   resolved "https://artifactory.phonepe.com/repository/npm-all/@turist/fetch/-/fetch-7.2.0.tgz#57df869df1cd9b299588554eec4b8543effcc714"
@@ -3297,7 +3189,7 @@
   resolved "https://artifactory.phonepe.com/repository/npm-all/@types/estree/-/estree-1.0.1.tgz#aa22750962f3bf0e79d753d3cc067f010c95f194"
   integrity sha512-LG4opVs2ANWZ1TJoKc937iMmNstM/d0ae1vNbnBvBhqCSezgVUOzcLCqbI5elV8Vy6WKwKjaqR+zO9VKirBBCA==
 
-"@types/geojson@*", "@types/geojson@^7946.0.7", "@types/geojson@^7946.0.8":
+"@types/geojson@^7946.0.7":
   version "7946.0.10"
   resolved "https://artifactory.phonepe.com/repository/npm-all/@types/geojson/-/geojson-7946.0.10.tgz#6dfbf5ea17142f7f9a043809f1cd4c448cb68249"
   integrity sha512-Nmh0K3iWQJzniTuPRcJn5hxXkfB1T1pgB89SBig5PlJQU5yocazeu4jATJlaA0GYFKWMqDdvYemoSnF2pXgLVA==
@@ -3411,13 +3303,6 @@
   version "4.14.195"
   resolved "https://artifactory.phonepe.com/repository/npm-all/@types/lodash/-/lodash-4.14.195.tgz#bafc975b252eb6cea78882ce8a7b6bf22a6de632"
   integrity sha512-Hwx9EUgdwf2GLarOjQp5ZH8ZmblzcbTBC2wtQWNKARBSxM9ezRIAUpeDTgoQRAFB0+8CNWXVA9+MaSOzOF3nPg==
-
-"@types/mapbox-gl@^2.6.3":
-  version "2.7.11"
-  resolved "https://artifactory.phonepe.com/repository/npm-all/@types/mapbox-gl/-/mapbox-gl-2.7.11.tgz#c9b9ed2ed24970aeef947609fdfcfcf826a3aa49"
-  integrity sha512-4vSwPSTQIawZTFRiTY2R74aZwAiM9gE6KGj871xdyAPpa+DmEObXxQQXqL2PsMH31/rP9nxJ2Kv0boeTVJMXVw==
-  dependencies:
-    "@types/geojson" "*"
 
 "@types/mdast@^3.0.0", "@types/mdast@^3.0.3":
   version "3.0.11"
@@ -4770,11 +4655,6 @@ bser@2.1.1:
   dependencies:
     node-int64 "^0.4.0"
 
-buf-compare@^1.0.0:
-  version "1.0.1"
-  resolved "https://artifactory.phonepe.com/repository/npm-all/buf-compare/-/buf-compare-1.0.1.tgz#fef28da8b8113a0a0db4430b0b6467b69730b34a"
-  integrity sha512-Bvx4xH00qweepGc43xFvMs5BKASXTbHaHm6+kDYIK9p/4iFwjATQkmPKHQSgJZzKbAymhztRbXUf1Nqhzl73/Q==
-
 buffer-alloc-unsafe@^1.1.0:
   version "1.1.0"
   resolved "https://artifactory.phonepe.com/repository/npm-all/buffer-alloc-unsafe/-/buffer-alloc-unsafe-1.1.0.tgz#bd7dc26ae2972d0eda253be061dba992349c19f0"
@@ -5431,14 +5311,6 @@ cookie@^0.4.1, cookie@~0.4.1:
   resolved "https://artifactory.phonepe.com/repository/npm-all/cookie/-/cookie-0.4.2.tgz#0e41f24de5ecf317947c82fc789e06a884824432"
   integrity sha512-aSWTXFzaKWkvHO1Ny/s+ePFpvKsPnjc551iI41v3ny/ow6tBG5Vd+FuqGNhh1LxOmVzOlGUriIlOaokOvhaStA==
 
-core-assert@^0.2.0:
-  version "0.2.1"
-  resolved "https://artifactory.phonepe.com/repository/npm-all/core-assert/-/core-assert-0.2.1.tgz#f85e2cf9bfed28f773cc8b3fa5c5b69bdc02fe3f"
-  integrity sha512-IG97qShIP+nrJCXMCgkNZgH7jZQ4n8RpPyPeXX++T6avR/KhLhgLiHKoEn5Rc1KjfycSfA9DMa6m+4C4eguHhw==
-  dependencies:
-    buf-compare "^1.0.0"
-    is-error "^2.2.0"
-
 core-js-compat@3.9.0:
   version "3.9.0"
   resolved "https://artifactory.phonepe.com/repository/npm-all/core-js-compat/-/core-js-compat-3.9.0.tgz#29da39385f16b71e1915565aa0385c4e0963ad56"
@@ -5755,17 +5627,17 @@ cuint@^0.2.2:
   resolved "https://artifactory.phonepe.com/repository/npm-all/cuint/-/cuint-0.2.2.tgz#408086d409550c2631155619e9fa7bcadc3b991b"
   integrity sha512-d4ZVpCW31eWwCMe1YT3ur7mUDnTXbgwyzaL320DrcRT45rfjYxkt5QWLrmOJ+/UEAI2+fQgKe/fCjR8l4TpRgw==
 
-"d3-array@2 - 3", "d3-array@2.10.0 - 3", d3-array@^3.2.0:
-  version "3.2.3"
-  resolved "https://artifactory.phonepe.com/repository/npm-all/d3-array/-/d3-array-3.2.3.tgz#39f1f4954e4a09ff69ac597c2d61906b04e84740"
-  integrity sha512-JRHwbQQ84XuAESWhvIPaUV4/1UYTBOLiOPGWqgFDHZS1D5QN9c57FbH3QpEnQMYiOXNzKUQyGTZf+EVO7RT5TQ==
+d3-array@2, d3-array@^2.3.0:
+  version "2.12.1"
+  resolved "https://artifactory.phonepe.com/repository/npm-all/d3-array/-/d3-array-2.12.1.tgz#e20b41aafcdffdf5d50928004ececf815a465e81"
+  integrity sha512-B0ErZK/66mHtEsR1TkPEEkwdy+WDesimkM5gpZr5Dsg54BiTA5RXtYW5qTLIAcekaS9xfZrzBLF/OAkB3Qn1YQ==
   dependencies:
-    internmap "1 - 2"
+    internmap "^1.0.0"
 
-"d3-color@1 - 3", d3-color@^3.1.0:
-  version "3.1.0"
-  resolved "https://artifactory.phonepe.com/repository/npm-all/d3-color/-/d3-color-3.1.0.tgz#395b2833dfac71507f12ac2f7af23bf819de24e2"
-  integrity sha512-zg/chbXyeBtMQ1LbD/WSoW2DpC3I0mpmPdW+ynRTj/x2DAWYrIY7qeZIHidozwV24m4iavr15lNwIwLxRmOxhA==
+"d3-color@1 - 2":
+  version "2.0.0"
+  resolved "https://artifactory.phonepe.com/repository/npm-all/d3-color/-/d3-color-2.0.0.tgz#8d625cab42ed9b8f601a1760a389f7ea9189d62e"
+  integrity sha512-SPXi0TSKPD4g9tw0NMZFnR95XVgUZiBH+uUTqQuDu1OsE2zomHU7ho0FISciaPvosimixwHFl3WHLGabv6dDgQ==
 
 d3-dsv@^1.0.8:
   version "1.2.0"
@@ -5776,47 +5648,47 @@ d3-dsv@^1.0.8:
     iconv-lite "0.4"
     rw "1"
 
-"d3-format@1 - 3", d3-format@^3.1.0:
-  version "3.1.0"
-  resolved "https://artifactory.phonepe.com/repository/npm-all/d3-format/-/d3-format-3.1.0.tgz#9260e23a28ea5cb109e93b21a06e24e2ebd55641"
-  integrity sha512-YyUI6AEuY/Wpt8KWLgZHsIU86atmikuoOmCfommt0LYHiQSPjvX2AcFc38PX0CBpr2RCyZhjex+NS/LPOv6YqA==
+"d3-format@1 - 2":
+  version "2.0.0"
+  resolved "https://artifactory.phonepe.com/repository/npm-all/d3-format/-/d3-format-2.0.0.tgz#a10bcc0f986c372b729ba447382413aabf5b0767"
+  integrity sha512-Ab3S6XuE/Q+flY96HXT0jOXcM4EAClYFnRGY5zsjRGNy6qCYrQsMffs7cV5Q9xejb35zxW5hf/guKw34kvIKsA==
 
 d3-hexbin@^0.2.1:
   version "0.2.2"
   resolved "https://artifactory.phonepe.com/repository/npm-all/d3-hexbin/-/d3-hexbin-0.2.2.tgz#9c5837dacfd471ab05337a9e91ef10bfc4f98831"
   integrity sha512-KS3fUT2ReD4RlGCjvCEm1RgMtp2NFZumdMu4DBzQK8AZv3fXRM6Xm8I4fSU07UXvH4xxg03NwWKWdvxfS/yc4w==
 
-"d3-interpolate@1.2.0 - 3":
-  version "3.0.1"
-  resolved "https://artifactory.phonepe.com/repository/npm-all/d3-interpolate/-/d3-interpolate-3.0.1.tgz#3c47aa5b32c5b3dfb56ef3fd4342078a632b400d"
-  integrity sha512-3bYs1rOD33uo8aqJfKP3JWPAibgw8Zm2+L9vBKEHJ2Rg+viTR7o5Mmv5mZcieN+FRYaAOWX5SJATX6k1PWz72g==
+"d3-interpolate@1.2.0 - 2":
+  version "2.0.1"
+  resolved "https://artifactory.phonepe.com/repository/npm-all/d3-interpolate/-/d3-interpolate-2.0.1.tgz#98be499cfb8a3b94d4ff616900501a64abc91163"
+  integrity sha512-c5UhwwTs/yybcmTpAVqwSFl6vrQ8JZJoT5F7xNFK9pymv5C0Ymcc9/LIJHtYIggg/yS9YHw8i8O8tgb9pupjeQ==
   dependencies:
-    d3-color "1 - 3"
+    d3-color "1 - 2"
 
-d3-scale@^4.0.0:
-  version "4.0.2"
-  resolved "https://artifactory.phonepe.com/repository/npm-all/d3-scale/-/d3-scale-4.0.2.tgz#82b38e8e8ff7080764f8dcec77bd4be393689396"
-  integrity sha512-GZW464g1SH7ag3Y7hXjf8RoUuAFIqklOAq3MRl4OaWabTFJY9PN/E1YklhXLh+OQ3fM9yS2nOkCoS+WLZ6kvxQ==
+d3-scale@^3.2.3:
+  version "3.3.0"
+  resolved "https://artifactory.phonepe.com/repository/npm-all/d3-scale/-/d3-scale-3.3.0.tgz#28c600b29f47e5b9cd2df9749c206727966203f3"
+  integrity sha512-1JGp44NQCt5d1g+Yy+GeOnZP7xHo0ii8zsQp6PGzd+C1/dl0KGsp9A7Mxwp+1D1o4unbTTxVdU/ZOIEBoeZPbQ==
   dependencies:
-    d3-array "2.10.0 - 3"
-    d3-format "1 - 3"
-    d3-interpolate "1.2.0 - 3"
-    d3-time "2.1.1 - 3"
-    d3-time-format "2 - 4"
+    d3-array "^2.3.0"
+    d3-format "1 - 2"
+    d3-interpolate "1.2.0 - 2"
+    d3-time "^2.1.1"
+    d3-time-format "2 - 3"
 
-"d3-time-format@2 - 4":
-  version "4.1.0"
-  resolved "https://artifactory.phonepe.com/repository/npm-all/d3-time-format/-/d3-time-format-4.1.0.tgz#7ab5257a5041d11ecb4fe70a5c7d16a195bb408a"
-  integrity sha512-dJxPBlzC7NugB2PDLwo9Q8JiTR3M3e4/XANkreKSUxF8vvXKqm1Yfq4Q5dl8budlunRVlUUaDUgFt7eA8D6NLg==
+"d3-time-format@2 - 3":
+  version "3.0.0"
+  resolved "https://artifactory.phonepe.com/repository/npm-all/d3-time-format/-/d3-time-format-3.0.0.tgz#df8056c83659e01f20ac5da5fdeae7c08d5f1bb6"
+  integrity sha512-UXJh6EKsHBTjopVqZBhFysQcoXSv/5yLONZvkQ5Kk3qbwiUYkdX17Xa1PT6U1ZWXGGfB1ey5L8dKMlFq2DO0Ag==
   dependencies:
-    d3-time "1 - 3"
+    d3-time "1 - 2"
 
-"d3-time@1 - 3", "d3-time@2.1.1 - 3":
-  version "3.1.0"
-  resolved "https://artifactory.phonepe.com/repository/npm-all/d3-time/-/d3-time-3.1.0.tgz#9310db56e992e3c0175e1ef385e545e48a9bb5c7"
-  integrity sha512-VqKjzBLejbSMT4IgbmVgDjpkYrNWUYJnbCGo874u7MMKIWsILRX+OpX/gTk8MqjpT1A/c6HY2dCA77ZN0lkQ2Q==
+"d3-time@1 - 2", d3-time@^2.1.1:
+  version "2.1.1"
+  resolved "https://artifactory.phonepe.com/repository/npm-all/d3-time/-/d3-time-2.1.1.tgz#e9d8a8a88691f4548e68ca085e5ff956724a6682"
+  integrity sha512-/eIQe/eR4kCQwq7yxi7z4c6qEXf2IYGcjoWB5OOQy4Tq9Uv39/947qlDcN2TLkiTzQWzvnsuYPB9TrWaNfipKQ==
   dependencies:
-    d3-array "2 - 3"
+    d3-array "2"
 
 d@1, d@^1.0.1:
   version "1.0.1"
@@ -5886,22 +5758,22 @@ decimal.js@^10.4.2:
   resolved "https://registry.npmjs.org/decimal.js/-/decimal.js-10.4.3.tgz#1044092884d245d1b7f65725fa4ad4c6f781cc23"
   integrity sha512-VBBaLc1MgL5XpzgIP7ny5Z6Nx3UrRkIViUkPUdtl9aya5amy3De1gsUUSB1g3+3sExYNjCAsAznmukyxCb1GRA==
 
-deck.gl@^8.8.17:
-  version "8.9.16"
-  resolved "https://artifactory.phonepe.com/repository/npm-all/deck.gl/-/deck.gl-8.9.16.tgz#6f71ba45840bee4f85737fadd1865c5e351bc5df"
-  integrity sha512-9tYBBass8WOD9B7Quzc978+kqlVCBve6rNIPr56ozcNqlebJtQJdsEWjasIyuj2JvdnoYmmLXThAk2gU5Kgdnw==
+deck.gl@8.6.8:
+  version "8.6.8"
+  resolved "https://artifactory.phonepe.com/repository/npm-all/deck.gl/-/deck.gl-8.6.8.tgz#4f8beec5f8b74d974a50c715610de4722efe93f2"
+  integrity sha512-oag+fBMsx4hj05aL/FpxCjZV4tQdSHPkjAEaJ8QvJ6ecrD0FbaJ9W1H2ZNJJchz0odeOSRZzYUmQXtDduCdmFg==
   dependencies:
-    "@deck.gl/aggregation-layers" "8.9.16"
-    "@deck.gl/carto" "8.9.16"
-    "@deck.gl/core" "8.9.16"
-    "@deck.gl/extensions" "8.9.16"
-    "@deck.gl/geo-layers" "8.9.16"
-    "@deck.gl/google-maps" "8.9.16"
-    "@deck.gl/json" "8.9.16"
-    "@deck.gl/layers" "8.9.16"
-    "@deck.gl/mapbox" "8.9.16"
-    "@deck.gl/mesh-layers" "8.9.16"
-    "@deck.gl/react" "8.9.16"
+    "@deck.gl/aggregation-layers" "8.6.8"
+    "@deck.gl/carto" "8.6.8"
+    "@deck.gl/core" "8.6.8"
+    "@deck.gl/extensions" "8.6.8"
+    "@deck.gl/geo-layers" "8.6.8"
+    "@deck.gl/google-maps" "8.6.8"
+    "@deck.gl/json" "8.6.8"
+    "@deck.gl/layers" "8.6.8"
+    "@deck.gl/mapbox" "8.6.8"
+    "@deck.gl/mesh-layers" "8.6.8"
+    "@deck.gl/react" "8.6.8"
 
 decode-uri-component@^0.2.0:
   version "0.2.2"
@@ -6013,13 +5885,6 @@ deep-is@^0.1.3, deep-is@~0.1.3:
   version "0.1.4"
   resolved "https://artifactory.phonepe.com/repository/npm-all/deep-is/-/deep-is-0.1.4.tgz#a6f2dce612fadd2ef1f519b73551f17e85199831"
   integrity sha512-oIPzksmTg4/MriiaYGO+okXDT7ztn/w3Eptv/+gSIdMdKsJo0u4CfYNFJPy+4SKMuCqGw2wxnA+URMg3t8a/bQ==
-
-deep-strict-equal@^0.2.0:
-  version "0.2.0"
-  resolved "https://artifactory.phonepe.com/repository/npm-all/deep-strict-equal/-/deep-strict-equal-0.2.0.tgz#4a078147a8ab57f6a0d4f5547243cd22f44eb4e4"
-  integrity sha512-3daSWyvZ/zwJvuMGlzG1O+Ow0YSadGfb3jsh9xoCutv2tWyB9dA4YvR9L9/fSdDZa2dByYQe+TqapSGUrjnkoA==
-  dependencies:
-    core-assert "^0.2.0"
 
 deepmerge@^4.2.2:
   version "4.3.1"
@@ -6266,7 +6131,7 @@ duplexer@^0.1.2:
   resolved "https://artifactory.phonepe.com/repository/npm-all/duplexer/-/duplexer-0.1.2.tgz#3abe43aef3835f8ae077d136ddce0f276b0400e6"
   integrity sha512-jtD6YG370ZCIi/9GTaJKQxWTZD045+4R4hTk/x1UyoqadyJ9x9CgSi1RlVDQF8U2sxLLSnFkCaMihqljHIWgMg==
 
-earcut@^2.0.6, earcut@^2.2.4:
+earcut@^2.0.6:
   version "2.2.4"
   resolved "https://artifactory.phonepe.com/repository/npm-all/earcut/-/earcut-2.2.4.tgz#6d02fd4d68160c114825d06890a92ecaae60343a"
   integrity sha512-/pjZsA1b4RPHbeWZQn66SWS8nZZWLQQ23oE3Eam7aroEFGEvwKAsJfZ9ytiEMycfzXWpca4FA9QIOehf7PocBQ==
@@ -7134,13 +6999,6 @@ fast-levenshtein@^2.0.6, fast-levenshtein@~2.0.6:
   version "2.0.6"
   resolved "https://artifactory.phonepe.com/repository/npm-all/fast-levenshtein/-/fast-levenshtein-2.0.6.tgz#3d8a5c66883a16a30ca8643e851f19baa7797917"
   integrity sha512-DCXu6Ifhqcks7TZKY3Hxp3y6qphY5SJZmrWMDrKcERSOXWQdMhU9Ig/PYrzyw/ul9jOIyh0N4M0tbC5hodg8dw==
-
-fast-xml-parser@^4.1.3:
-  version "4.2.2"
-  resolved "https://artifactory.phonepe.com/repository/npm-all/fast-xml-parser/-/fast-xml-parser-4.2.2.tgz#cb7310d1e9cf42d22c687b0fae41f3c926629368"
-  integrity sha512-DLzIPtQqmvmdq3VUKR7T6omPK/VCRNqgFlGtbESfyhcH2R4I8EzK1/K6E8PkRCK2EabWrUHK32NjYRbEFnnz0Q==
-  dependencies:
-    strnum "^1.0.5"
 
 fastest-levenshtein@^1.0.12, fastest-levenshtein@^1.0.16:
   version "1.0.16"
@@ -8321,7 +8179,7 @@ gzip-size@^6.0.0:
   dependencies:
     duplexer "^0.1.2"
 
-h3-js@^3.7.0:
+h3-js@^3.6.0:
   version "3.7.2"
   resolved "https://artifactory.phonepe.com/repository/npm-all/h3-js/-/h3-js-3.7.2.tgz#61d4feb7bb42868ca9cdb2d5cf9d9dda94f9e5a3"
   integrity sha512-LPjlHSwB9zQZrMqKloCZmmmt3yZzIK7nqPcXqwU93zT3TtYG6jP4tZBzAPouxut7lLjdFbMQ75wRBiKfpsnY7w==
@@ -8801,10 +8659,10 @@ internal-slot@^1.0.3, internal-slot@^1.0.4, internal-slot@^1.0.5:
     has "^1.0.3"
     side-channel "^1.0.4"
 
-"internmap@1 - 2":
-  version "2.0.3"
-  resolved "https://artifactory.phonepe.com/repository/npm-all/internmap/-/internmap-2.0.3.tgz#6685f23755e43c524e251d29cbc97248e3061009"
-  integrity sha512-5Hh7Y1wQbvY5ooGgPbDaL5iYLAPzMTUrjMulskHLH6wnv/A+1q5rgEaiuqEjB+oxGXIVZs1FF+R/KPN3ZSQYYg==
+internmap@^1.0.0:
+  version "1.0.1"
+  resolved "https://artifactory.phonepe.com/repository/npm-all/internmap/-/internmap-1.0.1.tgz#0017cc8a3b99605f0302f2b198d272e015e5df95"
+  integrity sha512-lDB5YccMydFBtasVtxnZ3MRBHuaoE8GKsppq+EchKL2U4nK/DmEpPHNH8MZe5HkMtpSiTSOZwfN0tzYjO/lJEw==
 
 invariant@^2.2.2, invariant@^2.2.3, invariant@^2.2.4:
   version "2.2.4"
@@ -8938,11 +8796,6 @@ is-docker@^2.0.0, is-docker@^2.1.1, is-docker@^2.2.1:
   version "2.2.1"
   resolved "https://artifactory.phonepe.com/repository/npm-all/is-docker/-/is-docker-2.2.1.tgz#33eeabe23cfe86f14bde4408a02c0cfb853acdaa"
   integrity sha512-F+i2BKsFrH66iaUFc0woD8sLy8getkwTwtOBjvs56Cx4CgJDeKQeqfz8wAYiSb8JOprWhHH5p77PbmYCvvUuXQ==
-
-is-error@^2.2.0:
-  version "2.2.2"
-  resolved "https://artifactory.phonepe.com/repository/npm-all/is-error/-/is-error-2.2.2.tgz#c10ade187b3c93510c5470a5567833ee25649843"
-  integrity sha512-IOQqts/aHWbiisY5DuPJQ0gcbvaLFCa7fBa9xoLfxBZvQ+ZI/Zh9xoI7Gk+G64N0FdK4AbibytHht2tWgpJWLg==
 
 is-extendable@^0.1.0:
   version "0.1.1"
@@ -9934,11 +9787,6 @@ latest-version@5.1.0, latest-version@^5.1.0:
   dependencies:
     package-json "^6.3.0"
 
-lerc@^4.0.1:
-  version "4.0.1"
-  resolved "https://artifactory.phonepe.com/repository/npm-all/lerc/-/lerc-4.0.1.tgz#a7cc8d4d8e16320d3888fdc743320bdf29c54f2b"
-  integrity sha512-b351eOjY3DKm1H2hDVhXswsd2RCK6bgREBK6Z639ctClOuYXTi9a44l8yO3zm1pYM2o4WrriloTAKgyrb/0EyA==
-
 leven@^3.1.0:
   version "3.1.0"
   resolved "https://artifactory.phonepe.com/repository/npm-all/leven/-/leven-3.1.0.tgz#77891de834064cccba82ae7842bb6b14a13ed7f2"
@@ -10298,7 +10146,7 @@ markdown-table@^2.0.0:
   dependencies:
     repeat-string "^1.0.0"
 
-math.gl@^3.6.2:
+math.gl@^3.5.4, math.gl@^3.5.6:
   version "3.6.3"
   resolved "https://artifactory.phonepe.com/repository/npm-all/math.gl/-/math.gl-3.6.3.tgz#f87e0d24cb33c1a215185ae3a4e16839f1ce6db2"
   integrity sha512-Yq9CyECvSDox9+5ETi2+x1bGTY5WvGUGL3rJfC4KPoCZAM51MGfrCm6rIn4yOJUVfMPs2a5RwMD+yGS/n1g3gg==
@@ -10722,7 +10570,7 @@ mitt@^1.2.0:
   resolved "https://artifactory.phonepe.com/repository/npm-all/mitt/-/mitt-1.2.0.tgz#cb24e6569c806e31bd4e3995787fe38a04fdf90d"
   integrity sha512-r6lj77KlwqLhIUku9UWYes7KJtsczvolZkzp8hbaDPPaE24OmWl5s539Mytlj22siEQKosZ26qCBgda2PKwoJw==
 
-mjolnir.js@^2.7.0:
+mjolnir.js@^2.5.0:
   version "2.7.1"
   resolved "https://artifactory.phonepe.com/repository/npm-all/mjolnir.js/-/mjolnir.js-2.7.1.tgz#4e12590fe168b377c9c669b9c31aa5a62f8b8460"
   integrity sha512-72BeUWgTv2cj5aZQKpwL8caNUFhXZ9bDm1hxpNj70XJQ62IBnTZmtv/WPxJvtaVNhzNo+D2U8O6ryNI0zImYcw==
@@ -10747,14 +10595,7 @@ mkdirp@^1.0.4:
   resolved "https://registry.npmjs.org/mkdirp/-/mkdirp-1.0.4.tgz#3eb5ed62622756d79a5f0e2a221dfebad75c2f7e"
   integrity sha512-vVqVZQyf3WLx2Shd0qJ9xuvqgAyKPLAiqITEtqW0oIUjzo3PePDd6fW9iFz30ef7Ysp/oiWqbhszeGWW2T6Gzw==
 
-moment-timezone@^0.5.33:
-  version "0.5.43"
-  resolved "https://artifactory.phonepe.com/repository/npm-all/moment-timezone/-/moment-timezone-0.5.43.tgz#3dd7f3d0c67f78c23cd1906b9b2137a09b3c4790"
-  integrity sha512-72j3aNyuIsDxdF1i7CEgV2FfxM1r6aaqJyLB2vwb33mXYyoyLly+F1zbWqhA3/bVIoJ4szlUoMbUnVdid32NUQ==
-  dependencies:
-    moment "^2.29.4"
-
-moment@^2.29.1, moment@^2.29.4:
+moment@^2.29.1:
   version "2.29.4"
   resolved "https://artifactory.phonepe.com/repository/npm-all/moment/-/moment-2.29.4.tgz#3dbe052889fe7c1b2ed966fcb3a77328964ef108"
   integrity sha512-5LC9SOxjSc2HF6vO2CyuTDNivEdoz2IvyJJGj6X8DJ0eFyfszE0QiEd+iXmBvUP3WHxSjFH/vIsA0EN00cgr8w==
@@ -12244,6 +12085,16 @@ probe-image-size@^7.2.3:
     needle "^2.5.2"
     stream-parser "~0.3.1"
 
+probe.gl@^3.4.0:
+  version "3.6.0"
+  resolved "https://artifactory.phonepe.com/repository/npm-all/probe.gl/-/probe.gl-3.6.0.tgz#e816234412b27a70b9be029cb82c8cf96cd72659"
+  integrity sha512-19JydJWI7+DtR4feV+pu4Mn1I5TAc0xojuxVgZdXIyfmTLfUaFnk4OloWK1bKbPtkgGKLr2lnbnCXmpZEcEp9g==
+  dependencies:
+    "@babel/runtime" "^7.0.0"
+    "@probe.gl/env" "3.6.0"
+    "@probe.gl/log" "3.6.0"
+    "@probe.gl/stats" "3.6.0"
+
 process-nextick-args@~2.0.0:
   version "2.0.1"
   resolved "https://artifactory.phonepe.com/repository/npm-all/process-nextick-args/-/process-nextick-args-2.0.1.tgz#7820d9b16120cc55ca9ae7792680ae7dba6d7fe2"
@@ -12367,13 +12218,6 @@ qs@6.11.0:
   integrity sha512-MvjoMCJwEarSbUYk5O+nmoSzSutSsTwF85zcHPQ9OrlFoZOYIjaqBAJIqIXjptyD5vThxGq52Xu/MaJzRkIk4Q==
   dependencies:
     side-channel "^1.0.4"
-
-quadbin@^0.1.9:
-  version "0.1.9"
-  resolved "https://artifactory.phonepe.com/repository/npm-all/quadbin/-/quadbin-0.1.9.tgz#322bd5f8b63960ef0a31a8b69863b0a0ab0b2e22"
-  integrity sha512-5V6m6+cL/6+uBl3hYL+CWF06rRvlHkIepYKGQjTLYaHhu9InPppql0+0ROiCaOQdz8gPNlgge3glk5Qg1mWOYw==
-  dependencies:
-    "@mapbox/tile-cover" "3.0.1"
 
 query-string@^6.14.1:
   version "6.14.1"
@@ -13810,11 +13654,6 @@ strip-outer@^1.0.1:
   dependencies:
     escape-string-regexp "^1.0.2"
 
-strnum@^1.0.5:
-  version "1.0.5"
-  resolved "https://artifactory.phonepe.com/repository/npm-all/strnum/-/strnum-1.0.5.tgz#5c4e829fe15ad4ff0d20c3db5ac97b73c9b072db"
-  integrity sha512-J8bbNyKKXl5qYcR36TIO8W3mVGVHrmmxsd5PAItGkmyzwJvybiw2IVq5nqd0i4LSNSkB/sx9VHllbfFdr9k1JA==
-
 strtok3@^6.2.4:
   version "6.3.0"
   resolved "https://artifactory.phonepe.com/repository/npm-all/strtok3/-/strtok3-6.3.0.tgz#358b80ffe6d5d5620e19a073aa78ce947a90f9a0"
@@ -14154,11 +13993,6 @@ through@^2.3.6, through@^2.3.8:
   version "2.3.8"
   resolved "https://artifactory.phonepe.com/repository/npm-all/through/-/through-2.3.8.tgz#0dd4c9ffaabc357960b1b724115d7e0e86a2e1f5"
   integrity sha512-w89qg7PI8wAdvX60bMDP+bFoD5Dvhm9oLheFp5O4a2QF0cSBGsBX4qZmadPMvVqlLJBBci+WqGGOAPvcDeNSVg==
-
-tilebelt@^1.0.1:
-  version "1.0.1"
-  resolved "https://artifactory.phonepe.com/repository/npm-all/tilebelt/-/tilebelt-1.0.1.tgz#3bbf7113b3fec468efb0d9148f4bb71ef126a21a"
-  integrity sha512-cxHzpa5JgsugY9NUVRH43gPaGJw/29LecAn4X7UGOP64+kB8pU4VQ3bIhSyfb5Mk4jDxwl3yk330L/EIhbJ5aw==
 
 timers-ext@^0.1.7:
   version "0.1.7"
