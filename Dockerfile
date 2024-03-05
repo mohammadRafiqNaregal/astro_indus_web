@@ -1,6 +1,6 @@
 FROM docker.phonepe.com:5000/pp-focal-nodejs-18
 
-COPY proxy.conf /etc/apt/apt.conf.d/proxy.conf
+COPY --chmod=0755 proxy.conf /etc/apt/apt.conf.d/proxy.conf
 ENV no_proxy=".phonepe.nm5,.phonepe.mh1,.phonepe.nmg,.phonepe.mhg,.phonepe.com"
 
 RUN apt-get update && apt-get install curl build-essential nginx nginx-extras -y
@@ -9,12 +9,12 @@ COPY public/ /var/www/phonepe/
 
 RUN chmod -R 0755 /var/www/phonepe/
 
-COPY nginx-conf/nginx.conf /etc/nginx/sites-available/phonepe.conf
-COPY nginx-conf/csp.conf /etc/nginx/conf.d/csp.conf
-COPY nginx-conf/compression.conf /etc/nginx/conf.d/compression.conf
-COPY nginx-conf/redirects.conf /etc/nginx/phonepe/redirects.conf
-COPY telegraf/aggregator.star /etc/telegraf/aggregator.star
-COPY telegraf/telegraf.conf /etc/telegraf/telegraf.conf
+COPY --chmod=0755 nginx-conf/nginx.conf /etc/nginx/sites-available/phonepe.conf
+COPY --chmod=0755 nginx-conf/csp.conf /etc/nginx/conf.d/csp.conf
+COPY --chmod=0755 nginx-conf/compression.conf /etc/nginx/conf.d/compression.conf
+COPY --chmod=0755 nginx-conf/redirects.conf /etc/nginx/phonepe/redirects.conf
+COPY --chmod=0755 telegraf/aggregator.star /etc/telegraf/aggregator.star
+COPY --chmod=0755 telegraf/telegraf.conf /etc/telegraf/telegraf.conf
 
 RUN touch /var/log/nginx/access.log /var/log/nginx/error.log
 
