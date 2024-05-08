@@ -147,7 +147,14 @@ const uploadFile = async (filePath, bearerToken) => {
     headers: postHeaders,
   };
   return fetch(docstoreURL, options)
-    .then(res => res.json())
+    .then(res => {
+      try {
+        return res.json();
+      } catch (err) {
+        console.log("File upload response", res);
+        throw err;
+      }
+    })
     .then(json => console.log(json))
     .catch(err => {
       console.error("File upload error: ", docstoreURL, filePath);
