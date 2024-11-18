@@ -1,4 +1,4 @@
-FROM docker.phonepe.com:5000/pp-focal-nodejs-18
+FROM docker.phonepe.com/core/ubuntu/focal/nodejs/18
 
 COPY --chmod=0755 proxy.conf /etc/apt/apt.conf.d/proxy.conf
 ENV no_proxy=".phonepe.nm5,.phonepe.mh1,.phonepe.nmg,.phonepe.mhg,.phonepe.com"
