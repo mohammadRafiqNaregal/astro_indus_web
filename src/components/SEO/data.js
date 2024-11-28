@@ -13,6 +13,7 @@ import peeking_into_indian_basket from "images/articles/detailedArticle/peeking_
 import seo_qr_payments_header from "images/articles/detailedArticle/qr_payments_header.png";
 import the_changing_landscape_of_insurance_in_india_header from "images/articles/detailedArticle/the_changing_landscape_of_insurance_in_india_header.png";
 import innovation_leading_to_accelerated_growth_header from "images/articles/innovation_leading_to_accelerated_growth_header.png";
+import unlocking_the_essence_of_the_bharatiya_consumer from "images/articles/unlocking_the_essence_of_the_bharatiya_consumer.jpg";
 import explore_og_image from "images/og_image/explore.png";
 
 // TODO: remove this
@@ -163,6 +164,13 @@ export const seoParamsMap = {
       "PhonePe's innovative offerings empowers merchants, boosts financial inclusion, and enhances economic growth, aligning with India's superpower aspirations.",
     url: `${BASE_APP_ROUTE}${appRoutes.ARTICLES}innovation_leading_to_accelerated_growth/`,
     image: innovation_leading_to_accelerated_growth_header,
+  },
+  "/articles/unlocking_the_essence_of_the_bharatiya_consumer": {
+    title: "Unlocking the Essence of the Bharatiya Consumer: A Generational Insight",
+    description:
+      "Explore how generational preferences, behaviours, and aspirations are reshaping India's digital economy and consumer landscape.",
+    url: `${BASE_APP_ROUTE}${appRoutes.ARTICLES}unlocking_the_essence_of_the_bharatiya_consumer/`,
+    image: unlocking_the_essence_of_the_bharatiya_consumer,
   },
   "/fun-facts": {
     title: "Fun Facts and Insights on Customer and Merchant's Statistics",
