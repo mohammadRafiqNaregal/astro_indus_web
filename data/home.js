@@ -2,6 +2,15 @@ import appRoutes from "../src/helpers/constants/appRoutes";
 
 export const heroSectionData = [
   {
+    title: "Unlocking the Essence",
+    subHeading: "of the Bharatiya Consumer",
+    text: `A Generational Insight Into India's Evolving Consumer Landscape`,
+    buttonText: "Explore Now",
+    url: `${appRoutes.ARTICLES}unlocking_the_essence_of_the_bharatiya_consumer/`,
+    imageName: "dentsu-x-phonepe",
+    type: "EXPLORE",
+  },
+  {
     title: "Explore Pulse 2.0",
     subHeading: "Walkthrough video",
     text: `Top trends & insights from India’s leading payments app`,
@@ -59,8 +68,8 @@ export const spotLightdata = [
   },
   {
     type: postType.ARTICLE,
-    title: "India is steadily progressing towards the vision of becoming a cashless economy",
+    title: "Generational habits are redefining India’s digital economy",
     imageName: "spotlight_4",
-    redirectUrl: `${appRoutes.ARTICLES}changing_landscape_of_financial_services_india/`,
+    redirectUrl: `${appRoutes.ARTICLES}unlocking_the_essence_of_the_bharatiya_consumer/`,
   },
 ];
