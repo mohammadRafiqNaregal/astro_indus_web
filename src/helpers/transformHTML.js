@@ -1,5 +1,6 @@
 import React from "react";
 
+import { withPrefix } from "gatsby";
 import { GatsbyImage } from "gatsby-plugin-image";
 
 import LinkComponent from "src/components/LinkComponent";
@@ -48,6 +49,13 @@ export function transformArticleHTML(htmlAST, images, key = "root") {
     } else if (tagName === "p") {
       return <React.Fragment key={key}>{children}</React.Fragment>;
     } else if (tagName === "a") {
+      if (properties.dataExternal === "true") {
+        return (
+          <a {...properties} href={withPrefix(properties.href)}>
+            {children}
+          </a>
+        );
+      }
       return (
         <LinkComponent key={key} url={properties.href} {...properties}>
           {children}
