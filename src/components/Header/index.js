@@ -18,18 +18,18 @@ const links = [
     text: "EXPLORE DATA",
     subNav: [
       {
-        text: "INSURANCE",
-        url: appRoutes.EXPLORE_INSURANCE_FULL,
-        matchUrl: appRoutes.EXPLORE_INSURANCE_BASE,
-        color: "#60C47F",
-        logo: insuranceLogo,
-      },
-      {
         text: "PAYMENTS",
         url: appRoutes.EXPLORE_FULL,
         matchUrl: appRoutes.EXPLORE_BASE,
         color: "#F8CD47",
         logo: paymentLogo,
+      },
+      {
+        text: "INSURANCE",
+        url: appRoutes.EXPLORE_INSURANCE_FULL,
+        matchUrl: appRoutes.EXPLORE_INSURANCE_BASE,
+        color: "#60C47F",
+        logo: insuranceLogo,
       },
     ],
   },

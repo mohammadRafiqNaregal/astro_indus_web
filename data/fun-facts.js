@@ -25,6 +25,26 @@ const fun_facts = [
     date: "15th September, 2022",
   },
   {
+    cardName: "Card_29",
+    heading: "Rahul...Naam Toh Suna Hoga?",
+    title: "",
+    description: `"Rahul" is the most common first name among PhonePe users, with over 1.4 million users sharing it!`,
+  },
+  {
+    cardName: "Card_30",
+    heading: "Fitness Boom!",
+    title: "",
+    description:
+      "In 2023, Indians spent heavily on fitness-related products via PhonePe merchants. As of Q4 2024, spending saw a 40%+ YoY growth, reflecting India’s growing focus on health!",
+  },
+  {
+    cardName: "Card_25",
+    heading: "Cricket Fever is on!",
+    title: "",
+    description:
+      "On 25th April 2024, the day of the RCB vs SRH match, PhonePe hit a record 11,000+ transactions per second—the highest of the Tata IPL season!",
+  },
+  {
     cardName: "Card_28",
     heading: "Look Beyond the Metros!",
     title: "",
@@ -60,13 +80,6 @@ const fun_facts = [
       "With an average premium value of Rs.2300 recorded till Q3 2023, Arunachal Pradesh records a 49% higher APV than its counterparts in the North-East.",
   },
   {
-    cardName: "Card_25",
-    heading: "Cricket Fever is on!",
-    title: "",
-    description:
-      "Did you know that on 11th May 2023 during the Indian Premier League, PhonePe processed 8703 transactions per second which is the highest seen in the year of 2023?",
-  },
-  {
     cardName: "Card_3",
     heading: "North East pays for its shopping digitally",
     title: "The North East region has witnessed a 43% increase",
@@ -78,9 +91,8 @@ const fun_facts = [
     cardName: "Card_4",
     heading: "No more Monday blues!",
     title: "Average spend of a PhonePe user",
-    description: "increases by 35% from Sunday to Monday",
+    description: "PhonePe users increase their spending by 26% from Sunday to Monday—no Monday blues here!",
     date: "27th April, 2022",
-    link: `${appRoutes.ARTICLES}peeking_into_indian_basket/`,
   },
   {
     cardName: "Card_5",
