@@ -93,4 +93,20 @@ exploreConstants.FILTER_KEYS_FOR_APIS = [
   exploreConstants.FILTER_KEYS.METRIC,
 ];
 
-export { exploreConstants };
+const districtMapVersions = [
+  {
+    version: "v1",
+    startYear: 2010,
+    startQuarter: 1,
+    endYear: 2024,
+    endQuarter: 2,
+  },
+  {
+    version: "v2",
+    startYear: 2024,
+    startQuarter: 3,
+  },
+  // Additional versions can be added here
+];
+
+export { exploreConstants, districtMapVersions };

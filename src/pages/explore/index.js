@@ -21,7 +21,7 @@ import "./index.css";
 const showLocationFilters = CommonService.isWindow;
 
 const getGeoJsons = (setAllDistrictsGeoJson, setAllStatesGeoJson, setGeoJsonLoading) => {
-  fetch(withAssetPrefix("/map/district_with_parent_geo_min.json"))
+  fetch(withAssetPrefix("/map/district_with_parent_geo_min_versioned.json"))
     .then(res => res.json())
     .then(data => setAllDistrictsGeoJson(data));
   fetch(withAssetPrefix("/map/geojson_states_min.json"))
@@ -302,6 +302,7 @@ function ExploreComponent(props) {
                     onRegionClick={handleRegionClick}
                     processedMapData={processedMapData}
                     quarter={filters.quarter}
+                    year={filters.year}
                     regionName={filters.district || filters.state}
                     setIsSummaryVisible={setIsSummaryVisible}
                     showFunfactSlider={showFunfactSlider}

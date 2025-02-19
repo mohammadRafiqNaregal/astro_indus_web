@@ -9,6 +9,7 @@ import { exploreConstants } from "helpers/explore/constants";
 
 import BottomLeftActionBar from "./components/bottomLeftActionBar";
 import Summary from "./components/hover-summary";
+import { getDistrictMapVersion } from "./helper";
 import { GeoJson } from "./layers/geojson";
 import { Hexagon } from "./layers/hexagon";
 import { textLayer } from "./layers/text";
@@ -59,12 +60,15 @@ const MapComponent = memo(props => {
     geoJsonDistricts = useRef(undefined),
     textLayerStates = useRef(undefined),
     oldRegionName = useRef(undefined),
+    oldDistrictMapVersion = useRef(undefined),
     oldHexagonData = useRef(undefined);
 
   const { parentProps, handleHover } = props;
 
   const {
     data,
+    quarter,
+    year,
     allStatesGeoJson,
     allDistrictsGeoJson,
     regionName,
@@ -124,7 +128,12 @@ const MapComponent = memo(props => {
 
   useEffect(() => {
     return () => {
-      oldRegionName.current = oldHexagonData.current = hexagon.current = geoJson.current = undefined;
+      oldRegionName.current =
+        oldHexagonData.current =
+        hexagon.current =
+        geoJson.current =
+        oldDistrictMapVersion.current =
+          undefined;
     };
   }, []);
 
@@ -182,6 +191,8 @@ const MapComponent = memo(props => {
     setShowFunfactSlider(false);
   });
 
+  oldDistrictMapVersion.current = getDistrictMapVersion(year, quarter);
+
   hexagon.current =
     data && oldHexagonData.current === data
       ? hexagon.current
@@ -209,9 +220,14 @@ const MapComponent = memo(props => {
       onClick: handleClick,
     });
 
-  if (regionName && oldRegionName.current !== regionName) {
+  if (
+    (regionName && oldRegionName.current !== regionName) ||
+    oldDistrictMapVersion !== getDistrictMapVersion(year, quarter)
+  ) {
     oldRegionName.current = regionName;
-    const districtsOfState = allDistrictsGeoJson?.features?.filter(feature => feature.properties.parent === regionName);
+    const districtsOfState = allDistrictsGeoJson?.[getDistrictMapVersion(year, quarter)]?.features?.filter(
+      feature => feature.properties.parent === regionName
+    );
     geoJsonDistricts.current = GeoJson({
       id: "geoJsonDistricts",
 
@@ -382,6 +398,8 @@ MapComponent.displayName = "MapComponent";
 MapComponent.propTypes = {
   parentProps: PropTypes.shape({
     data: PropTypes.any.isRequired,
+    quarter: PropTypes.any.isRequired,
+    year: PropTypes.any.isRequired,
     loading: PropTypes.bool.isRequired,
     allStatesGeoJson: PropTypes.object.isRequired,
     allDistrictsGeoJson: PropTypes.object,

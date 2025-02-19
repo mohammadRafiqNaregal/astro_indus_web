@@ -1,3 +1,5 @@
+import { districtMapVersions } from "src/helpers/explore/constants";
+
 function trimCoords(arr) {
   for (var i = 0; i < arr.length; i++)
     if (Array.isArray(arr[i])) trimCoords(arr[i]);
@@ -12,5 +14,17 @@ function trimGeoJson(response) {
 
   return f;
 }
+
+export const getDistrictMapVersion = (year, quarter) => {
+  // Using Array.find() to find the first matching version
+  const map = districtMapVersions.find(
+    ({ startYear, startQuarter, endYear, endQuarter }) =>
+      (year > startYear || (year === startYear && quarter >= startQuarter)) &&
+      (!endYear || year < endYear || (year === endYear && quarter <= endQuarter))
+  );
+
+  // If a version is found, return the version name, otherwise return 'v1' (default version)
+  return map ? map.version : "v1";
+};
 
 export default trimGeoJson;
