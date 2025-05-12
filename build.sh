@@ -16,12 +16,12 @@ fi
 set -x
 n 18
 node -v
-yarn config set registry https://artifactory.phonepe.com/repository/npm-all
+# yarn config set registry https://artifactory.phonepe.com/repository/npm-all
 yarn install
 APP_VERSION=$CI_PIPELINE_IID
 yarn build:ci
 set +x
-OLYMPUS_CLIENT_SECRET_KEY=$OLYMPUS_CLIENT_SECRET_KEY node sync-assets.js
+OLYMPUS_CLIENT_SECRET_KEY=$OLYMPUS_CLIENT_SECRET_KEY yarn sync
 set -x
 
 if [[ "$CI_ENVIRONMENT_NAME" == "preprod" ]]; then
