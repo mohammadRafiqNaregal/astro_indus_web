@@ -26,7 +26,7 @@ const TabBody = memo(({ list, currentTab, viewType, isInsuranceView }) => (
       ))}
       {isInsuranceView && (
         <p className="topEntities-content__disclaimer">
-          <strong>Disclaimer :</strong> Policies till Sep 7, 2021 sold by Corporate Agent PhonePe Private Limited and
+          <strong>Disclaimer :</strong> Policies till Sep 7, 2021 sold by Corporate Agent PhonePe Limited (Formerly known as 'PhonePe Private Limited') and
           Post Sept. 07, 2021 by PhonePe Insurance Broking Services- Direct Broker (Life and General)- IRDAI Reg. No.
           Reg. 766. Valid till Aug 10, 2024.
         </p>

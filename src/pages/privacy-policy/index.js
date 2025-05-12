@@ -15,7 +15,7 @@ function IndexPage() {
 
             <p className="privacy-policy__content__details__copy">
               PhonePe Pulse available at <u>{pulseWebsiteUrl}</u> (hereinafter referred to as “Pulse Website” or
-              “Website”) is a website offered by PhonePe Private Limited (“PhonePe”), a company incorporated under the
+              “Website”) is a website offered by PhonePe Limited (Formerly known as 'PhonePe Private Limited') (“PhonePe”), a company incorporated under the
               Companies Act, 1956 with its registered office at Unit No.001, Ground Floor, Boston House, Suren Road,
               Off. Andheri-Kurla Road, Andheri (East) Mumbai – 400 093, India. This policy describes how PhonePe and its
               Affiliates/Entities/Subsidiaries/Associates collect, store, use and otherwise process your information
