@@ -22,7 +22,7 @@ function IndexPage() {
 
             <p className="tncComponents__content__details__copy">
               These terms of use (“Terms”) govern the use of and/or access to the PhonePe Pulse website (“Pulse
-              Website”) offered by PhonePe Private Limited (“PhonePe”), a company incorporated under the Companies Act,
+              Website”) offered by PhonePe Limited (Formerly known as 'PhonePe Private Limited') (“PhonePe”), a company incorporated under the Companies Act,
               1956 with its registered office at Unit No. 001, Ground Floor, Boston House, Suren Road, Off.
               Andheri-Kurla Road, Andheri (East) Mumbai - 400093, India.
             </p>
