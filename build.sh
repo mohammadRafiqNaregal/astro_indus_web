@@ -17,7 +17,7 @@ set -x
 n 18
 node -v
 # yarn config set registry https://artifactory.phonepe.com/repository/npm-all
-yarn --ignore-engines --update-checksums
+yarn --ignore-engines
 APP_VERSION=$CI_PIPELINE_IID
 yarn build:ci
 set +x

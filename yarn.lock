@@ -3791,9 +3791,9 @@
   optionalDependencies:
     "@rollup/rollup-linux-x64-gnu" "^4.9.6"
 
-"@phonepe/sync-assets@https://artifactory.phonepe.com/repository/npm-snapshots/@phonepe/sync-assets/-/sync-assets-2.3.1.tgz":
-  version "2.3.1"
-  resolved "https://artifactory.phonepe.com/repository/npm-snapshots/@phonepe/sync-assets/-/sync-assets-2.3.1.tgz#d8943a8dba207dccc5afdb92de69f4d661c45c9c"
+"@phonepe/sync-assets@https://artifactory.phonepe.com/repository/npm-snapshots/@phonepe/sync-assets/-/sync-assets-2.3.1-alpha.0.tgz":
+  version "2.3.1-alpha.0"
+  resolved "https://artifactory.phonepe.com/repository/npm-snapshots/@phonepe/sync-assets/-/sync-assets-2.3.1-alpha.0.tgz#2a00ff467b506f42915a81971cd9e4fc98decc98"
   dependencies:
     "@babel/core" "^7.25.7"
     "@babel/preset-env" "^7.25.7"
