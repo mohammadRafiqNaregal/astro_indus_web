@@ -87,7 +87,7 @@ const SyncAssetConfig = {
     clientKey: OLYMPUS_CLIENT_SECRET_KEY,
   },
   docstoreConfig: {
-    url: docstoreURL,
+    url: new URL(docstoreURL).origin,
     namespace: "pulsestatic",
     cdnCacheTTL: cacheTTLController,
     extInclude: [
