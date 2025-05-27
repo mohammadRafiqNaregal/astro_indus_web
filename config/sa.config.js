@@ -111,6 +111,10 @@ const SyncAssetConfig = {
     headers: getHeaders,
     extRefIDPrefix: "test-sa-0",  // TODO: update post basic testing
   },
+  metricsConfig: {
+    host: process.env.METRICS_INGESTION_HOST,
+    path: "/ingestion/v3/telegraf/metrics/bulk",
+  },
   uploadDir: publicDir,
   saveFile,
   loglevel: 'verbose'
