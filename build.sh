@@ -4,6 +4,7 @@ set -e
 
 echo "NODE_ENV:$NODE_ENV"
 echo "BUILD_ENV:$BUILD_ENV"
+export no_proxy=".phonepe.nm5,.phonepe.mh1,.phonepe.nmg,.phonepe.mhg,.phonepe.com,.phonepe.mhr"
 
 ROSEY_KEY=`awk '/web-ci/{print $2}' /rosey/config.yml`
 OLYMPUS_CLIENT_KEY=`curl --header "Authorization: Bearer ${ROSEY_KEY}" "https://rosey.phonepe.com/configs/web-ci/pulseWebsite/nm5/raw" | awk '/olympusClientKey/{print $2}'`
