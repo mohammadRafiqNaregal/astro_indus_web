@@ -3782,9 +3782,10 @@
     chrome-trace-event "^1.0.2"
     nullthrows "^1.1.1"
 
-"@phonepe/sync-assets@https://artifactory.phonepe.com/repository/npm-snapshots/@phonepe/sync-assets/-/sync-assets-2.3.1-alpha.2.tgz":
-  version "2.3.1-alpha.2"
-  resolved "https://artifactory.phonepe.com/repository/npm-snapshots/@phonepe/sync-assets/-/sync-assets-2.3.1-alpha.2.tgz#b93a883c7e04a78f7c82d3f3aa3251064f0fbda7"
+"@phonepe/sync-assets@^2.3.3":
+  version "2.3.3"
+  resolved "https://artifactory.phonepe.com/repository/npm-all/@phonepe/sync-assets/-/sync-assets-2.3.3.tgz#370b26ee0e89613498984ac77b95c21e70d25c36"
+  integrity sha512-L72TqIZCMupRRJQBV/kdUNrien/i+4XUmhGowsaIw7oHharoZgA250gvZ26NJimHxq8it+zYVa/NBFTr0tBweA==
   dependencies:
     "@babel/core" "^7.25.7"
     "@babel/preset-env" "^7.25.7"
