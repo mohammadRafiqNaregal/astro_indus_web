@@ -3,10 +3,11 @@ const appRoutes = {
   REPORTS: "/reports/",
   DATA_APIS: "/data-api/",
   EXPLORE_BASE: `/explore/`,
-  EXPLORE_FULL: `/explore/transaction/2024/4/`,
+  // manually needs to be chanegd :bummer
+  EXPLORE_FULL: `/explore/transaction/2017/4/`,
   EXPLORE_TRANSACTION_BASE: `/explore/transaction/`,
   EXPLORE_INSURANCE_BASE: `/explore/insurance/`,
-  EXPLORE_INSURANCE_FULL: `/explore/insurance/2024/4/`,
+  EXPLORE_INSURANCE_FULL: `/explore/user/2017/4/`,
   FUN_FACTS: "/fun-facts/",
   ARTICLES: "/articles/",
   CONVERSATIONS: "/conversations/",

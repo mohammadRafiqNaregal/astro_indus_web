@@ -1,10 +1,42 @@
-import React, { memo, useCallback, useEffect } from "react";
+import React, { memo, useCallback, useEffect, useState } from "react";
 
+import { navigate } from "gatsby";
 import PropTypes from "prop-types";
 
 import "./month-picker.css";
 
 import Global from "helpers/constants/global";
+
+const list = [
+  { quarter: '1', year: 2018 },
+  { quarter: '2', year: 2018 },
+  { quarter: '3', year: 2018 },
+  { quarter: '4', year: 2018 },
+  { quarter: '1', year: 2019 },
+  { quarter: '2', year: 2019 },
+  { quarter: '3', year: 2019 },
+  { quarter: '4', year: 2019 },
+  { quarter: '1', year: 2020 },
+  { quarter: '2', year: 2020 },
+  { quarter: '3', year: 2020 },
+  { quarter: '4', year: 2020 },
+  { quarter: '1', year: 2021 },
+  { quarter: '2', year: 2021 },
+  { quarter: '3', year: 2021 },
+  { quarter: '4', year: 2021 },
+  { quarter: '1', year: 2022 },
+  { quarter: '2', year: 2022 },
+  { quarter: '3', year: 2022 },
+  { quarter: '4', year: 2022 },
+  { quarter: '1', year: 2023 },
+  { quarter: '2', year: 2023 },
+  { quarter: '3', year: 2023 },
+  { quarter: '4', year: 2023 },
+  { quarter: '1', year: 2024 },
+  { quarter: '2', year: 2024 },
+  { quarter: '3', year: 2024 },
+  { quarter: '4', year: 2024 },
+]
 
 export const monthsMap = {
   jan: 0,
@@ -119,6 +151,22 @@ const MonthPickerComponent = memo(props => {
     },
     [selectedYear]
   );
+
+  const [currIndex, setCurrIndex] = useState(0);
+
+  useEffect(() => {
+    if (currIndex >= list.length) return;
+    const id = setTimeout(() => {
+      console.log('doing it');
+      navigate(`/explore/user/${list[currIndex].year}/${list[currIndex].quarter}/`);
+      // handleQuarterChange({ quarter: '2', year: 2020 });
+      setCurrIndex(currIndex + 1);
+    }, 500);
+
+    return () => {
+      clearTimeout(id);
+    }
+  }, [handleQuarterChange, currIndex, setCurrIndex])
 
   const handleToggle = useCallback(open => {
     setIsOpen(open);

@@ -9,7 +9,9 @@ const today = new Date(DateUtils.now());
 const defaultYear = parseInt(today.getFullYear());
 
 const initialFilters = {
-  year: defaultYear,
+  // will break is data is not timely pused :sad
+  // year: defaultYear,
+  year: 2018,
   quarter: "1",
   country: "india",
   state: "",

@@ -22,7 +22,7 @@ const getZoom = ({ state } = {}) => {
     return isMobile ? 4.8 : 5.7;
   }
 
-  return isMobile ? 2.9 : 4.6;
+  return isMobile ? 2.9 : 1;
 };
 
 const deckStyles = {
@@ -133,7 +133,7 @@ const MapComponent = memo(props => {
         hexagon.current =
         geoJson.current =
         oldDistrictMapVersion.current =
-          undefined;
+        undefined;
     };
   }, []);
 
@@ -197,12 +197,12 @@ const MapComponent = memo(props => {
     data && oldHexagonData.current === data
       ? hexagon.current
       : Hexagon({
-          data,
+        data,
 
-          opacity: regionName ? 0.2 : 0.4,
-          colorRange,
-          processedMapData,
-        });
+        opacity: regionName ? 0.2 : 0.4,
+        colorRange,
+        processedMapData,
+      });
   oldHexagonData.current = data;
 
   geoJson.current =
@@ -320,7 +320,7 @@ const MapComponent = memo(props => {
         }}
       />
 
-      <BottomLeftActionBar
+      {/* <BottomLeftActionBar
         colorRange={colorRange}
         data={data}
         decreaseZoom={decreaseZoom}
@@ -333,7 +333,7 @@ const MapComponent = memo(props => {
         setFunfactSlideClicked={setFunfactSlideClicked}
         setShowFunfactSlider={setShowFunfactSlider}
         isInsuranceView={isInsuranceView}
-      />
+      /> */}
     </>
   );
 });

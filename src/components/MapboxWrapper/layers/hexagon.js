@@ -36,6 +36,8 @@ const percentileToColor = {
 
 let columnsMap, percentiles;
 
+let maxElevationValue = {};
+
 let oldUrl = "";
 const generatePromise = url => {
   if (oldUrl === url) {
@@ -57,12 +59,20 @@ const Hexagon = props => {
     coverage = 0.9,
     opacity = 0.5,
     radius = 7500,
-    intensity = 3500,
+    intensity = 50,
     extruded = true,
     processedMapData,
   } = props;
 
   let data = generatePromise(dataUrl);
+  console.log({ dataUrl })
+
+  const [_, _year, _quarter] = dataUrl.match(/country\/india\/(\d{4})\/(\d{1}).json/);
+  const year = Number(_year);
+  const quarter = Number(_quarter) - 1;
+  const e = 50 * (16 * (year - 2010) + quarter);
+  const elevationRange = [0, e]
+  console.log({ year, quarter }, elevationRange)
 
   return new HexagonLayer({
     data,
@@ -74,6 +84,8 @@ const Hexagon = props => {
       columnsMap = processedData?.data?.columnsMap;
       percentiles = processedData?.meta?.percentiles;
 
+      // console.log({ processedData: processedData?.data?.data });
+
       return processedData?.data?.data || [];
     },
     colorRange,
@@ -82,7 +94,7 @@ const Hexagon = props => {
     useDevicePixels: false,
     radius,
 
-    elevationRange: [0, 100],
+    elevationRange,
     elevationScale: intensity,
     extruded,
 
@@ -93,9 +105,19 @@ const Hexagon = props => {
     },
     getElevationValue: d => {
       let max = 0;
+      // console.log(d)
       d.forEach(el => {
+        // max += el[columnsMap.metric];
         if (max < el[columnsMap.metric]) max = el[columnsMap.metric];
       });
+      // return 500 + Math.random() * 500;
+      // maxElevationValue = max > maxElevationValue ? max : maxElevationValue;
+      // console.log(`maxElevationValue`, maxElevationValue, Math.sqrt(max));
+
+      if (!maxElevationValue[year]) maxElevationValue[year] = {};
+      if (!maxElevationValue[year][quarter]) maxElevationValue[year][quarter] = 0
+      if (max > maxElevationValue[year][quarter]) maxElevationValue[year][quarter] = max;
+      window.maxElevationValue = maxElevationValue;
       return Math.sqrt(max);
     },
     getColorValue: d => {
@@ -116,9 +138,9 @@ const Hexagon = props => {
     pickable: false,
     material,
 
-    transitions: {
-      getElevationValue: 1000,
-    },
+    // transitions: {
+    //   getElevationValue: 200,
+    // },
   });
 };
 

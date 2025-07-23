@@ -136,15 +136,15 @@ function ExploreComponent(props) {
 
   const obj = allStatesGeoJson
     ? parseUrl(
-        props["*"],
-        {
-          yearsQuarters: pageContext.initData,
-          states: allStatesGeoJson,
-          viewTypes: exploreConstants.viewTypes,
-        },
-        skipValidation.current,
-        isInsuranceView
-      )
+      props["*"],
+      {
+        yearsQuarters: pageContext.initData,
+        states: allStatesGeoJson,
+        viewTypes: exploreConstants.viewTypes,
+      },
+      skipValidation.current,
+      isInsuranceView
+    )
     : null;
 
   const isMobile = CommonService.isMobile;
@@ -327,33 +327,6 @@ function ExploreComponent(props) {
                 </>
               )
             ) : null}
-          </div>
-
-          <div
-            className={`exploreComponents__container ${showFunfactSlider ? "explore-funfact-visible" : ""} 
-            ${funfactSlideClicked ? "explore-funfact-clicked" : ""}  ${isInsuranceView ? "insurance-view" : ""}`}
-          >
-            <div
-              className={`exploreComponents__container__wrap ${funfactSlideClicked ? "explore-funfact-clicked" : ""}`}
-            >
-              {CommonService.isWindow ? (
-                <RightPane
-                  endpoints={endpoints}
-                  filters={filters}
-                  filtersForApi={filtersForApi}
-                  isInsuranceView={isInsuranceView}
-                />
-              ) : null}
-            </div>
-          </div>
-
-          <div
-            className={`exploreComponents-rightpane-toggle ${
-              showFunfactSlider && funfactSlideClicked ? "explore-funfact-clicked" : ""
-            }`}
-            onClick={handleRightpaneToggleClick}
-          >
-            <img alt="toggle slider" src={leftArrow} />
           </div>
         </div>
       </div>

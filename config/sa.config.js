@@ -117,7 +117,7 @@ const SyncAssetConfig = {
   },
   uploadDir: publicDir,
   saveFile,
-  loglevel: 'verbose'
+  loglevel: 'verbose',
 };
 
 module.exports = SyncAssetConfig;
